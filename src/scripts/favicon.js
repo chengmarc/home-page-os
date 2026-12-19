@@ -269,6 +269,7 @@ function iconArtShell() {
 	const sharp = document.createElement('img');  sharp.className = 'icon-sharp'; sharp.alt = ''; sharp.decoding = 'async';
 	sharp.addEventListener('load', () => sizeSharp(sharp));
 	tile.appendChild(bloom); tile.appendChild(sharp); edge.appendChild(tile); wrap.appendChild(edge);
+	if (canPrepaint) bakeBloom(tile, bloom);
 	return { wrap, bloom, sharp };
 }
 
@@ -383,6 +384,55 @@ function paintShades(dpr) {
 if (canPrepaint) {
 	shadeIcons();
 	window.addEventListener('resize', shadeIcons);
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Pre-drawn colour plate
+// ─────────────────────────────────────────────────────────────────────
+// The plate (.icon-bloom) is the favicon scaled up and blurred, a CSS filter
+// on every tile, redone whenever a tile is repainted: each opening and
+// scroll of All Apps, a hundred tiles at a time. But once blurred it is
+// nearly flat, so it is drawn once per image instead, a quarter of the
+// tile's size, into the tile's canvas (.icon-bloom-baked), which the browser
+// stretches over the tile at no cost; icons.css says when each shows. The
+// canvas runs the stylesheet's own --bloom-scale and --bloom-filter, in the
+// order CSS does: white under the favicon, then the filter, which comes
+// before the scale and so is scaled with it. A cross-origin favicon can be
+// drawn so; it only can't be read back, which this never does.
+const BLOOM_TILE = 68;   // px: the tile size assumed for one not laid out yet
+const BLOOM_RES  = 4;    // device px of the tile per canvas px
+let bloomStyle = null;
+
+function bakeBloom(tile, bloom) {
+	const canvas = document.createElement('canvas');
+	canvas.className = 'icon-bloom-baked';
+	tile.appendChild(canvas);
+	bloom.addEventListener('load', () => {
+		try { paintBloom(canvas, bloom, tile.offsetWidth || BLOOM_TILE); tile.classList.add('bloom-baked'); }
+		catch (_) { tile.classList.remove('bloom-baked'); }   // the CSS filter draws it, as before
+	});
+}
+
+function paintBloom(canvas, img, tileW) {
+	if (!bloomStyle) {
+		const css = getComputedStyle(document.documentElement);
+		bloomStyle = { scale: parseFloat(css.getPropertyValue('--bloom-scale')), filter: css.getPropertyValue('--bloom-filter').trim() };
+	}
+	const { scale, filter } = bloomStyle;
+	const n = Math.max(4, Math.ceil(tileW * (window.devicePixelRatio || 1) / BLOOM_RES));
+	// The <img> box as CSS draws it, before its scale: white, and the favicon
+	// over it at object-fit: cover. An image with no size (some SVGs) fills it.
+	const w = Math.ceil(n * scale);
+	const box = Object.assign(document.createElement('canvas'), { width: w, height: w }), bx = box.getContext('2d');
+	bx.fillStyle = '#fff'; bx.fillRect(0, 0, w, w);
+	const iw = img.naturalWidth || w, ih = img.naturalHeight || w, s = Math.max(w / iw, w / ih);
+	bx.drawImage(img, (w - iw * s) / 2, (w - ih * s) / 2, iw * s, ih * s);
+	// Then filtered, scaled up about the centre, on the tile's own white.
+	canvas.width = canvas.height = n;
+	const x = canvas.getContext('2d');
+	x.fillStyle = '#fff'; x.fillRect(0, 0, n, n);
+	x.filter = scalePx(filter, scale * n / tileW);
+	x.drawImage(box, (n - w) / 2, (n - w) / 2);
 }
 
 // Tile for the link at `url`. An icon saved on an earlier visit goes on at

@@ -132,7 +132,25 @@ html:not(.shade-ready) .dock-icon:hover    .icon-art { filter: var(--icon-shadow
 .shade-ready .dock-icon:hover    .icon-art::after  { opacity: 1; visibility: inherit; transition: opacity 0.18s ease; }
 /* Colour plate = the favicon blown up and blurred until it is nearly
    flat. A milder blur leaves a smeared halo that frames the logo
-   like a second tile. */
+   like a second tile. The filter runs before the scale, so on screen
+   the blur is 16px × 2.4.
+   That blur, on every tile, was most of what repainting All Apps cost.
+   So favicon.js draws each plate once, from these same values, into a
+   small canvas (.icon-bloom-baked) that the browser stretches over the
+   tile, and marks the tile .bloom-baked. Until then, and in a browser
+   without canvas filters, the <img> with its CSS filter draws it. */
+:root {
+    --bloom-scale: 2.4;
+    --bloom-filter: blur(16px) saturate(1.6);
+}
+.icon-bloom-baked {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+    display: none;
+}
+.bloom-baked .icon-bloom-baked { display: block; }
+.bloom-baked .icon-bloom { display: none; }
 .icon-bloom {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
@@ -140,8 +158,8 @@ html:not(.shade-ready) .dock-icon:hover    .icon-art { filter: var(--icon-shadow
     /* Opaque white under the bloom: where the favicon is transparent,
        the plate stays light instead of showing the wallpaper. */
     background: #fff;
-    transform: scale(2.4);
-    filter: blur(16px) saturate(1.6);
+    transform: scale(var(--bloom-scale));
+    filter: var(--bloom-filter);
     z-index: 0; pointer-events: none;
 }
 /* Crisp favicon at 80%, drawn flat onto the plate. No shadow of its

@@ -6,12 +6,14 @@
 const SETTINGS_STORE = 'webos_settings';
 
 // Built-in wallpapers, in src/wallpapers/, with a 320x180 thumbnail of each
-// under the same name in src/thumbs/ for the Settings swatches. Names are
+// under the same name in src/thumbs/ for the Settings swatches, and a blurred
+// copy in src/wallpapers/blurred/ for All Apps. Names are
 // places, so they stay untranslated. High Sierra is the default, set in
 // styles/base.css itself; an unknown saved id (such as an older preset)
 // falls back to it.
 const WALLPAPER_DIR = 'src/wallpapers/';
 const THUMB_DIR     = 'src/thumbs/';
+const BLURRED_DIR   = 'src/wallpapers/blurred/';
 const WALLPAPERS = [
 	{ id: 'el-capitan',  name: 'El Capitan',  file: '10.11_el_capitan.jpg' },
 	{ id: 'high-sierra', name: 'High Sierra', file: '10.13_high_sierra.jpg' },
@@ -48,8 +50,13 @@ function applyWallpaper() {
 	const w = currentWallpaper();
 	const root = document.documentElement;
 	root.classList.toggle('custom-wallpaper', w !== DEFAULT_WALLPAPER);
-	if (w === DEFAULT_WALLPAPER) root.style.removeProperty('--wallpaper');
-	else root.style.setProperty('--wallpaper', wallpaperUrl(WALLPAPER_DIR + w.file) + ' top center / cover');
+	if (w === DEFAULT_WALLPAPER) {
+		root.style.removeProperty('--wallpaper');
+		root.style.removeProperty('--wallpaper-blurred');
+	} else {
+		root.style.setProperty('--wallpaper', wallpaperUrl(WALLPAPER_DIR + w.file) + ' top center / cover');
+		root.style.setProperty('--wallpaper-blurred', wallpaperUrl(BLURRED_DIR + w.file) + ' top center / cover');
+	}
 }
 
 function renderWallpapers() {

@@ -8,3 +8,6 @@ packaging/icons/*.png linguist-generated
 
 # promo/generator/render.py, from index.html: the README's screenshots, also the site's og:image
 docs/screenshots/*.png linguist-generated
+
+# packaging/blur_wallpapers.py, from src/wallpapers/: All Apps' blurred backgrounds
+src/wallpapers/blurred/*.jpg linguist-generated

@@ -9,9 +9,9 @@
     position: fixed; inset: 0;
     z-index: 900;   /* over the menu bar, dock and windows; under Welcome */
     display: flex; flex-direction: column;
-    /* The blurred wallpaper below bleeds past the edges. clip, not hidden:
-       hidden still lets a script scroll into the bleed, sliding the whole
-       launcher up. */
+    /* The icons start a little larger than the screen (.lp-body). clip, not
+       hidden: hidden still lets a script scroll what overflows into view,
+       sliding the whole launcher up. */
     overflow: clip;
     color: #fff;
     opacity: 0;
@@ -19,21 +19,21 @@
     transition: opacity 0.22s ease, visibility 0s linear 0.22s;
 }
 .all-apps.open { opacity: 1; visibility: visible; transition: opacity 0.22s ease; }
-/* Behind it, its own blurred copy of the wallpaper, opaque, as Launchpad
-   shows only the wallpaper. Not a backdrop-filter over the live page: at
-   this size Chrome lets a faint unblurred copy of what's under it (desktop
-   icons, the menu bar, the wallpaper's detail) show through the blur. A
-   blurred static image is also cheaper: drawn once, not every frame.
-   Bled 80px past each edge, so the blur doesn't fade at the borders. */
+/* Behind it, a blurred copy of the wallpaper, opaque, as Launchpad shows
+   only the wallpaper. Not a backdrop-filter over the live page: at this size
+   Chrome lets a faint unblurred copy of what's under it (desktop icons, the
+   menu bar, the wallpaper's detail) show through the blur. Not a filter
+   either: a blur this wide, redrawn on every frame of the fade, was the
+   costliest part of opening. The copy is blurred ahead of time, by
+   packaging/blur_wallpapers.py, small, and stretched to the screen. */
 .all-apps::before {
     content: '';
-    position: absolute; inset: -80px;
+    position: absolute; inset: 0;
     z-index: -1;
-    background: url('../wallpapers/10.13_high_sierra.jpg') top center / cover;
-    filter: blur(36px) saturate(150%);
+    background: url('../wallpapers/blurred/10.13_high_sierra.jpg') top center / cover;
     pointer-events: none;
 }
-.custom-wallpaper .all-apps::before { background: var(--wallpaper); }
+.custom-wallpaper .all-apps::before { background: var(--wallpaper-blurred); }
 /* The dim over it, so white labels read on any wallpaper. Its own layer:
    the element's background would paint under ::before, not over it. */
 .all-apps::after {
