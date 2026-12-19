@@ -24,13 +24,13 @@ function readBrowserBookmarks() {
 		const linksUnder = n => isLink(n) ? [toLink(n)] : (n.children || []).flatMap(linksUnder);
 
 		const desktopIcons = [], blocks = [], loose = [], seen = new Set();
-		(bar.children || []).forEach((n, i) => {
+		(bar.children || []).forEach(n => {
 			if (isLink(n)) {
 				if (seen.has(n.url)) return;
 				seen.add(n.url);
 				const { label, url } = toLink(n);
 				loose.push({ label, url });
-				desktopIcons.push({ key: 'icon-' + domainFrom(url).replace(/\./g, '-') + '-' + i, label, url });
+				desktopIcons.push({ label, url });
 			} else if (n.children) {
 				blocks.push({ title: n.title, links: linksUnder(n) });
 			}
@@ -44,13 +44,13 @@ function readBrowserBookmarks() {
 	});
 }
 
-// A synced icon whose URL is already on the desktop keeps that icon's key and
-// grid cell; the rest are left unplaced, for replaceState to put in free cells.
+// A synced icon whose URL is already on the desktop keeps that icon's grid
+// cell; the rest are left unplaced, for replaceState to put in free cells.
 function keepIconPositions(cfg) {
 	const current = new Map(S.desktopIcons.map(i => [i.url, i]));
 	cfg.desktopIcons.forEach(icon => {
 		const old = current.get(icon.url);
-		if (old) { icon.key = old.key; icon.x = old.x; icon.row = old.row; }
+		if (old) { icon.x = old.x; icon.row = old.row; }
 	});
 	return cfg;
 }

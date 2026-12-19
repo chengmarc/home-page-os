@@ -32,12 +32,10 @@ function clearFaviconCache() {
 	try { localStorage.removeItem(FAVICON_STORE); } catch (_) {}
 }
 
-// Time limits. A cached URL loaded before, so it gets the shortest: a miss
-// just falls back to the full lookup. The site's own files should answer fast
-// if they answer at all — a blocked host never will. icon.horse typically
-// answers in ~1.5s. Google gets the most room, but the backups don't wait for
-// it: they start once Google has taken HEDGE_DELAY without a usable answer.
-const CACHE_TIMEOUT  = 500;
+// Time limits. The site's own files should answer fast if they answer at
+// all — a blocked host never will. icon.horse typically answers in ~1.5s.
+// Google gets the most room, but the backups don't wait for it: they start
+// once Google has taken HEDGE_DELAY without a usable answer.
 const SITE_TIMEOUT   = 1000;
 const HORSE_TIMEOUT  = 3000;
 const GOOGLE_TIMEOUT = 5000;
@@ -147,18 +145,18 @@ const largest = icons => icons.reduce((best, i) => (i && (!best || i.width > bes
 // ─────────────────────────────────────────────────────────────────────
 // Icon lookup
 // ─────────────────────────────────────────────────────────────────────
-// Resolve the icon for the page at `pageUrl` onto the tile's sharp <img>.
-// The caller has already shown the gray placeholder; `onFail` re-asserts it
-// when nothing loads.
+// Look up the icon for the page at `pageUrl` and put it on the tile's sharp
+// <img>. iconArt calls this only when no saved icon is showing; the caller
+// has already shown the gray placeholder, and `onFail` re-asserts it when
+// nothing loads.
 //
-//   1. Saved icon from a prior visit, if it still loads.
-//   2. Google, on the chosen gstatic domain, asked about both the full page
+//   1. Google, on the chosen gstatic domain, asked about both the full page
 //      URL and the site's origin. The page answer tells product pages apart
 //      from their host (Gmail vs. Google, Flights vs. Google); the origin
 //      answer covers deep pages that only get 32px (youtube.com/feed/...).
 //      The larger wins, the page on a tie; a GOOGLE_MAX page answer is taken
 //      at once. At SHARP_MIN or above: done.
-//   3. Otherwise the backups — icon.horse, /favicon.ico, /apple-touch-icon.png
+//   2. Otherwise the backups — icon.horse, /favicon.ico, /apple-touch-icon.png
 //      — and the largest of those and Google's small answer wins (Google on a
 //      tie). They are requested as soon as Google is ruled out, or after
 //      HEDGE_DELAY if Google is still out, so a slow Google costs little.
@@ -174,15 +172,6 @@ async function applyFavicon(sharp, pageUrl, onFail) {
 		try { localStorage.setItem(FAVICON_STORE, JSON.stringify(faviconCache)); } catch (_) {}
 	};
 
-	// 1. Saved icon. Verify it still loads (a cached URL can 404 after a
-	// redesign) before committing.
-	const cached = faviconCache[key];
-	if (cached) {
-		const icon = await loadIcon(cached, CACHE_TIMEOUT);
-		if (icon && !isGooglePlaceholder(cached, icon)) { sharp.src = cached; return; }
-		delete faviconCache[key];
-	}
-
 	let host, origin;
 	try { ({ hostname: host, origin } = new URL(pageUrl)); } catch (_) { onFail && onFail(); return; }
 
@@ -196,7 +185,7 @@ async function applyFavicon(sharp, pageUrl, onFail) {
 	]));
 	const hedge = setTimeout(startBackups, HEDGE_DELAY);
 
-	// 2. Google: the page, and the origin unless that is the same URL.
+	// 1. Google: the page, and the origin unless that is the same URL.
 	const originUrl = origin + '/';
 	const valid = a => (a && !isGooglePlaceholder(a.url, a)) ? a : null;
 	const askGoogle = async base => {
@@ -220,7 +209,7 @@ async function applyFavicon(sharp, pageUrl, onFail) {
 	clearTimeout(hedge);
 	if (google && google.width >= SHARP_MIN) { show(google); return; }
 
-	// 3. Backups, compared with Google's small answer if there was one.
+	// 2. Backups, compared with Google's small answer if there was one.
 	const best = largest([google, ...await startBackups()]);
 	if (best) { show(best); return; }
 
@@ -396,24 +385,30 @@ if (canPrepaint) {
 	window.addEventListener('resize', shadeIcons);
 }
 
-// Tile for the link at `url`: gray placeholder first, then the resolved icon.
-// An icon saved on an earlier visit goes on at once instead: All Apps builds
-// its tiles again on every opening, and waiting for the check (step 1 of
-// applyFavicon) flashed the placeholder, in Firefox for a good tenth of a
-// second. Should it no longer load, the placeholder stands in while the
-// lookup runs. The bloom follows the sharp layer, except for the placeholder's
-// mark.
+// Tile for the link at `url`. An icon saved on an earlier visit goes on at
+// once, and the tile's own image is its check: should it no longer load (a
+// site redesigned), or turn out to be Google's 16px globe (saved by an older
+// version), it is forgotten and the placeholder stands in while applyFavicon
+// looks again. With nothing saved, the lookup starts at once, from the
+// placeholder. The bloom follows the sharp layer, except for the
+// placeholder's mark.
 function iconArt(url) {
 	const { wrap, bloom, sharp } = iconArtShell();
-	const saved = faviconCache[iconKey(url)];
-	if (saved) { sharp.src = saved; bloom.src = saved; }
-	else showPlaceholderIcon(bloom, sharp);
-	sharp.addEventListener('error', () => showPlaceholderIcon(bloom, sharp));
-	applyFavicon(sharp, url, () => showPlaceholderIcon(bloom, sharp));
+	const key = iconKey(url);
+	const placeholder = () => showPlaceholderIcon(bloom, sharp);
+	const lookup = () => applyFavicon(sharp, url, placeholder);
+	// Set while the saved icon is the one on the tile: the lookup only runs
+	// once it is gone.
+	let saved = faviconCache[key];
+	const stale = () => { saved = null; delete faviconCache[key]; placeholder(); lookup(); };
+	sharp.addEventListener('error', () => saved ? stale() : placeholder());
 	sharp.addEventListener('load', () => {
 		if (sharp.src.endsWith(PLACEHOLDER_GLYPH)) return;
+		if (saved && isGooglePlaceholder(saved, { width: sharp.naturalWidth, height: sharp.naturalHeight })) { stale(); return; }
 		if (bloom.src !== sharp.src) bloom.src = sharp.src;
 	});
+	if (saved) sharp.src = bloom.src = saved;
+	else { placeholder(); lookup(); }
 	return wrap;
 }
 

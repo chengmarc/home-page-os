@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────
 // Grid — where desktop icons sit on this screen. It knows cells, not what
-// the icons are: callers hand it the icons ({ key, x, row }) and get back
+// the icons are: callers hand it the icons ({ url, x, row }) and get back
 // cells and pixels. state.js saves where icons are; desktop.js draws them.
 // ─────────────────────────────────────────────────────────────────────
 // The desktop grid in px, read from its custom properties in desktop.css:
@@ -71,7 +71,7 @@ function cellAt(px, py) {
 	};
 }
 
-// Where each of `icons` shows on this screen, by key. Only the display moves; the
+// Where each of `icons` shows on this screen, by URL. Only the display moves; the
 // saved cells stay, for a screen they fit on. On a screen too small for
 // them, each side keeps its order:
 //   • too narrow: the side's icons slide in together, as far as the
@@ -86,7 +86,7 @@ function layoutIcons(icons) {
 	const xs = placed.map(i => i.x);
 	const inL = Math.max(0, -half - Math.min(0, ...xs));        // how far the left side slides right
 	const inR = Math.max(0, Math.max(-1, ...xs) - (half - 1));  // and the right side, left
-	const want = placed.map(i => ({ key: i.key, x: i.x < 0 ? i.x + inL : i.x - inR, row: i.row, left: i.x < 0 }));
+	const want = placed.map(i => ({ url: i.url, x: i.x < 0 ? i.x + inL : i.x - inR, row: i.row, left: i.x < 0 }));
 	[true, false].forEach(left => {
 		const side = want.filter(c => c.left === left);
 		if (!side.some(c => c.row >= rows)) return;
@@ -100,7 +100,7 @@ function layoutIcons(icons) {
 	let spill = 0;
 	want.forEach(i => {
 		const fits = i.x >= -half && i.x < half && i.row >= 0 && i.row < rows;
-		if (fits && !taken.has(id(i.x, i.row))) { taken.add(id(i.x, i.row)); at.set(i.key, { x: i.x, row: i.row }); }
+		if (fits && !taken.has(id(i.x, i.row))) { taken.add(id(i.x, i.row)); at.set(i.url, { x: i.x, row: i.row }); }
 		else astray.push(i);
 	});
 	astray.forEach(i => {
@@ -113,7 +113,7 @@ function layoutIcons(icons) {
 			}
 		// Every cell taken: rows below the last, for a taller screen.
 		if (!best) { best = { x: -half + spill % (half * 2), row: rows + Math.floor(spill / (half * 2)) }; spill++; }
-		taken.add(id(best.x, best.row)); at.set(i.key, best);
+		taken.add(id(best.x, best.row)); at.set(i.url, best);
 	});
 	return at;
 }

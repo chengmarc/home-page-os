@@ -9,12 +9,17 @@ const STORE = 'webos_v1';
 
 let S = {};
 
-// Every icon gets a cell (grid.js): one saved from the left edge (`col`, as
-// older saves and config.js do) is read as from the centre on this screen,
-// and one with none takes the first free cell.
+// An icon is known by its URL, so the desktop has each URL once: an imported
+// config may repeat one, and the first is kept. The `key` that older saves
+// and configs carry is no longer read. Every icon gets a cell (grid.js): one
+// saved from the left edge (`col`, as older saves and configs do) is read as
+// from the centre on this screen, and one with none takes the first free cell.
 function ensureIconPositions() {
+	const seen = new Set();
+	S.desktopIcons = S.desktopIcons.filter(i => !seen.has(i.url) && seen.add(i.url));
 	const { half } = gridSize();
 	S.desktopIcons.forEach(i => {
+		delete i.key;
 		if (i.x == null && i.col != null) i.x = i.col - half;   // from the left edge, read on this screen
 		delete i.col;
 	});

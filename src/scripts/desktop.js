@@ -2,8 +2,8 @@
 // Desktop icon element factory
 // ─────────────────────────────────────────────────────────────────────
 function makeIconEl(item) {
-	return el('a', { class: 'desktop-icon', href: item.url, target: '_blank', rel: 'noopener noreferrer', data: { key: item.key } },
-		el('button', { class: 'icon-delete', text: '✕', data: { key: item.key } }),
+	return el('a', { class: 'desktop-icon', href: item.url, target: '_blank', rel: 'noopener noreferrer', data: { url: item.url } },
+		el('button', { class: 'icon-delete', text: '✕', data: { url: item.url } }),
 		el('div', { class: 'icon-img-wrap' }, iconArt(item.url)),
 		el('span', { class: 'desktop-icon-label', text: item.label }),
 	);
@@ -19,7 +19,7 @@ function renderDesktopIcons() {
 	const g = gridSize();
 	const at = layoutIcons(S.desktopIcons);
 	S.desktopIcons.forEach(item => {
-		const cell = at.get(item.key);
+		const cell = at.get(item.url);
 		if (!cell) return;
 		const a = makeIconEl(item);
 		Object.assign(a.style, { position: 'absolute', left: cellLeft(cell.x, g) + 'px', top: cellTop(cell.row, g) + 'px' });
@@ -110,7 +110,7 @@ function setupDesktopClicks(openApp) {
 	$('desktopGrid').addEventListener('click', e => {
 		const del  = e.target.closest('.icon-delete');
 		const icon = e.target.closest('.desktop-icon');
-		if (del)  { e.preventDefault(); e.stopPropagation(); removeDesktopIcon(del.dataset.key); return; }
+		if (del)  { e.preventDefault(); e.stopPropagation(); removeDesktopIcon(del.dataset.url); return; }
 		if (desktopEditing && icon) e.preventDefault();
 	});
 
@@ -131,8 +131,8 @@ function setupDesktopClicks(openApp) {
 // ─────────────────────────────────────────────────────────────────────
 // Desktop icon mutations
 // ─────────────────────────────────────────────────────────────────────
-function removeDesktopIcon(key) {
-	S.desktopIcons = S.desktopIcons.filter(i => i.key !== key);
+function removeDesktopIcon(url) {
+	S.desktopIcons = S.desktopIcons.filter(i => i.url !== url);
 	saveState(); renderDesktopIcons();
 }
 
@@ -141,10 +141,9 @@ const isOnDesktop = url => S.desktopIcons.some(i => i.url === url);
 const isInDock    = url => S.dock.some(i => i !== 'separator' && i.url === url);
 
 function addDesktopIcon(label, url) {
-	const domain = domainFrom(url);
 	if (isOnDesktop(url)) return false;
 	const { x, row } = nextFreeCell(S.desktopIcons);
-	S.desktopIcons.push({ key: 'icon-' + domain.replace(/\./g, '-') + '-' + Date.now(), label, url, x, row });
+	S.desktopIcons.push({ label, url, x, row });
 	saveState(); renderDesktopIcons(); return true;
 }
 
@@ -161,8 +160,8 @@ function addDockLink(label, url) {
 	if (!isInDock(url)) S.dock.push({ label, url });
 }
 
-function moveDesktopIconToDock(key) {
-	const idx = S.desktopIcons.findIndex(i => i.key === key);
+function moveDesktopIconToDock(url) {
+	const idx = S.desktopIcons.findIndex(i => i.url === url);
 	if (idx < 0) return;
 	const [icon] = S.desktopIcons.splice(idx, 1);
 	addDockLink(icon.label, icon.url);
@@ -183,7 +182,7 @@ function moveDockItemToDesktop(dockIdx) {
 // ─────────────────────────────────────────────────────────────────────
 function setupDesktopIconDrag() {
 	const desktop = $('desktop');
-	let active = false, srcKey = null, dragClone = null, dragEl = null, ghostEl = null;
+	let active = false, srcUrl = null, dragClone = null, dragEl = null, ghostEl = null;
 	let target = null, overDock = false, shown = null;   // shown: where each icon is on screen
 	const placeGhost = () => { ghostEl.style.left = cellLeft(target.x) + 'px'; ghostEl.style.top = cellTop(target.row) + 'px'; };
 
@@ -193,12 +192,12 @@ function setupDesktopIconDrag() {
 		if (!icon || e.target.closest('.icon-delete')) return;
 		e.preventDefault();
 
-		srcKey = icon.dataset.key;
+		srcUrl = icon.dataset.url;
 		dragEl = icon; active = true;
 
 		// From where it shows, which on a small screen may not be its own cell.
 		shown  = layoutIcons(S.desktopIcons);
-		target = { ...(shown.get(srcKey) || { x: 0, row: 0 }) };
+		target = { ...(shown.get(srcUrl) || { x: 0, row: 0 }) };
 
 		const r = icon.getBoundingClientRect();
 		dragClone = makeDragClone(icon, r);
@@ -240,22 +239,22 @@ function setupDesktopIconDrag() {
 	function endDesktopDrag() {
 		if (!active) return;
 		active = false;
-		const fKey = srcKey, to = target, fOverDock = overDock, was = shown && shown.get(srcKey);
+		const fUrl = srcUrl, to = target, fOverDock = overDock, was = shown && shown.get(srcUrl);
 		dragClone && dragClone.remove(); dragClone = null;
 		if (dragEl) { dragEl.style.opacity = ''; dragEl = null; }
 		if (ghostEl) { ghostEl.remove(); ghostEl = null; }
 		$('dock').classList.remove('drop-target');
-		srcKey = null; target = null; overDock = false;
+		srcUrl = null; target = null; overDock = false;
 
-		if (!fKey) return;
-		if (fOverDock) { moveDesktopIconToDock(fKey); return; }
-		const src = S.desktopIcons.find(i => i.key === fKey);
+		if (!fUrl) return;
+		if (fOverDock) { moveDesktopIconToDock(fUrl); return; }
+		const src = S.desktopIcons.find(i => i.url === fUrl);
 		if (!src || !to || !was || (was.x === to.x && was.row === to.row)) return;
 		// The icon showing in that cell, if any, trades places: it takes the
 		// cell the dragged one was showing in.
-		let tgtKey = null;
-		shown.forEach((c, key) => { if (key !== fKey && c.x === to.x && c.row === to.row) tgtKey = key; });
-		const tgt = tgtKey && S.desktopIcons.find(i => i.key === tgtKey);
+		let tgtUrl = null;
+		shown.forEach((c, url) => { if (url !== fUrl && c.x === to.x && c.row === to.row) tgtUrl = url; });
+		const tgt = tgtUrl && S.desktopIcons.find(i => i.url === tgtUrl);
 		if (tgt) { tgt.x = was.x; tgt.row = was.row; }
 		src.x = to.x; src.row = to.row;
 		shown = null;
