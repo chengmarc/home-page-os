@@ -93,8 +93,8 @@
 .about-panel .about-badges img { display: block; height: 46px; width: auto; }
 .about-panel .icon-link { width: 38px; height: 38px; }
 .about-panel .icon-link img { width: 20px; height: 20px; }
-/* The store label, twice the size of the others. */
-.about-panel .card-bottom .icon-group-label { font-size: 1.24rem; letter-spacing: 3px; line-height: 1.2; }
+/* The store label, larger than the others. */
+.about-panel .card-bottom .icon-group-label { font-size: 1rem; letter-spacing: 2.5px; line-height: 1.2; }
 .about-panel .card-bottom .icon-group { gap: 12px; }
 
 /* The copyright, under the tagline. */
