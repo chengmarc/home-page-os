@@ -32,4 +32,4 @@ If you click **Settings → Browser Sync → Sync Now** or turn on **Settings �
 
 ## Contact
 
-Questions: marccheng@outlook.com · Source code: https://github.com/chengmarc/chengmarc.github.io
+Questions: marccheng@outlook.com · Source code: https://github.com/chengmarc/home-page-os

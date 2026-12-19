@@ -67,13 +67,13 @@ promo/out/store/promo-1400x560.png
 ## Additional fields
 
 ### Official URL
-chengmarc.com
+home.chengmarc.com
 
 ### Home Page URL
-https://github.com/chengmarc/chengmarc.github.io
+https://github.com/chengmarc/home-page-os
 
 ### Support URL
-https://github.com/chengmarc/chengmarc.github.io/issues
+https://github.com/chengmarc/home-page-os/issues
 
 ## Privacy
 
@@ -84,7 +84,7 @@ Replaces the new tab page with a desktop built from, and kept in sync with, the 
 `bookmarks` — optional, requested at runtime. Read when the user clicks Settings → Browser Sync → Sync Now, or, if they turn on Settings → Browser Sync → Always sync with browser, each time the new tab page opens and whenever a bookmark changes, to rebuild the new tab desktop and folders from their Bookmarks bar. Bookmarks are read only, never changed, and never leave the browser.
 
 ### Privacy policy URL
-https://github.com/chengmarc/chengmarc.github.io/blob/main/promo/listing/PRIVACY.md
+https://github.com/chengmarc/home-page-os/blob/main/promo/listing/PRIVACY.md
 
 # Edge Add-ons
 
@@ -96,10 +96,10 @@ The name and summary aren't fields here: the store takes them from `name` and `d
 Productivity
 
 ### Website
-https://chengmarc.com/
+https://home.chengmarc.com/
 
 ### Support contact detail
-https://github.com/chengmarc/chengmarc.github.io/issues
+https://github.com/chengmarc/home-page-os/issues
 
 ## Privacy
 
@@ -107,7 +107,7 @@ https://github.com/chengmarc/chengmarc.github.io/issues
 Replaces the new tab page with a desktop built from, and kept in sync with, the user's browser bookmarks.
 
 ### Privacy policy URL
-https://github.com/chengmarc/chengmarc.github.io/blob/main/promo/listing/PRIVACY.md
+https://github.com/chengmarc/home-page-os/blob/main/promo/listing/PRIVACY.md
 
 ## Store listings
 
@@ -226,7 +226,7 @@ Bookmarks, Tabs
 Leave blank: optional, and anything here is shown publicly.
 
 ### Website
-https://github.com/chengmarc/chengmarc.github.io/issues
+https://github.com/chengmarc/home-page-os/issues
 
 ## Images
 
@@ -247,4 +247,4 @@ privacy, search, google, youtube, facebook, reddit, twitter, whatsapp, social me
 Leave blank: there is no GitHub Sponsors page.
 
 ### Home page
-https://chengmarc.com/
+https://home.chengmarc.com/
