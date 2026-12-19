@@ -19,7 +19,7 @@ promo/
                     the promo tiles and Edge's logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
     portfolio.png   a square tile for a job profile's portfolio
-docs/badges/        store badges shown in the README
+src/badges/         store badges, in the README and the About window
 docs/screenshots/   the screenshots again, for the README and the site's og:image
 ```
 
@@ -36,7 +36,7 @@ python packaging/build.py
 
 A change there means the icon was edited without rerunning its generator. Commit the new images.
 
-Produces `dist/home-page-os-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons) and `dist/home-page-os-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in `packaging/manifest.json` before each store upload.
+Produces `dist/home-page-os-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons) and `dist/home-page-os-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in `packaging/manifest.json` before each store upload, and the same number in `#aboutVersion` in `index.html` (the About window shows it; the build stops if they differ).
 
 In the packaged copy, the page title is set to "New Tab". The Firefox build also sets the homepage to the same page, because Firefox opens new windows on the homepage rather than the new tab page.
 

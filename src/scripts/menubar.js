@@ -165,5 +165,23 @@ function setupCalendar() {
 // About panel
 // ─────────────────────────────────────────────────────────────────────
 function setupAboutPanel() {
-	registerWindow('about', { el: $('aboutPanel'), bar: $('aboutBar'), menuItem: $('mbBrand') });
+	registerWindow('about', { el: $('aboutPanel'), bar: $('aboutBar'), menuItem: $('mbBrand'), onOpen: fillAboutPanel });
+}
+
+// The rows that describe this browser and this desktop, filled on each open
+// so the app count is current.
+function fillAboutPanel() {
+	$('aboutBrowser').textContent = browserName();
+	const links = (S.bookmarkSections || []).flatMap(sec => sec.blocks || []).flatMap(b => b.links || []);
+	$('aboutApps').textContent = links.length.toLocaleString(LANG);
+}
+
+// "Chrome 143", "Firefox 146"… from the user agent. Edge and Opera also say
+// Chrome, so they're looked for first.
+function browserName() {
+	const ua = navigator.userAgent;
+	const found = [['Edge', /Edg(?:e|A|iOS)?\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/],
+		['Chrome', /(?:Chrome|CriOS)\/(\d+)/], ['Safari', /Version\/(\d+(?:\.\d+)?).*Safari/]]
+		.find(([, re]) => re.test(ua));
+	return found ? found[0] + ' ' + ua.match(found[1])[1] : t('about.unknown');
 }

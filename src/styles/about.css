@@ -1,13 +1,13 @@
 /* ===================================================================
-   About panel — the profile card, opened from ✦ About This OS in the
-   menu bar. Every selector is scoped under .about-panel so the card
+   About panel — opened from ✦ About This OS in the menu bar: the app
+   and what's running, the developer, and where to get it. Every selector is scoped under .about-panel so the card
    styles never touch the desktop. Content is authored as static HTML
    in index.html so it renders even with scripts stripped.
    =================================================================== */
 .about-panel {
     position: fixed;
     top: 0; left: 0;
-    max-width: 860px;
+    max-width: 760px;
     width: calc(100vw - 48px);
     /* Spring-in on open: scale only here; opacity lives on .card (same
        element as backdrop-filter) so the blur is composited throughout
@@ -33,67 +33,41 @@
 .about-panel.open .card { opacity: 1; transition: opacity 0.28s ease; }
 
 
-/* Hero: app icon + product name, laid out like macOS "About This Mac". */
-.about-panel .about-hero {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    padding: 40px 48px 36px;
-}
+/* Hero: the app icon beside its name, version and tagline, as on macOS's
+   About This Mac; what's running sits at the far end, as two stats. */
+.about-panel .about-hero { display: flex; align-items: center; gap: 24px; padding: 22px 40px 24px; }
+.about-panel .about-hero-head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 24px; }
 /* No shadow or glow of our own: app-icon.svg draws its own contact and
    ambient shadow, and anything more lifts it off the window. */
 .about-panel .about-app-icon {
-    width: 112px; height: 112px;
+    width: 84px; height: 84px;
     flex-shrink: 0;
+    margin: -4px 0 -4px -4px;
 }
 .about-panel .about-hero-text { min-width: 0; }
-.about-panel .about-product { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; color: var(--color-name); line-height: 1.1; }
-.about-panel .about-tagline { font-size: 0.95rem; color: var(--color-subtitle); margin-top: 8px; line-height: 1.4; }
-.about-panel .about-meta { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
-.about-panel .about-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.about-panel .about-chip {
-    display: inline-flex;
-    align-items: center;
-    height: 30px;
-    padding: 0 14px;
-    border-radius: 999px;
-    background: var(--control-bg);
-    border: 1px solid var(--control-border);
-    color: var(--color-name);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background 0.18s ease, transform 0.18s ease;
+.about-panel .about-product {
+    display: flex; align-items: center; gap: 12px; white-space: nowrap;
+    font-size: 1.8rem; font-weight: 600; letter-spacing: -0.01em; color: var(--color-name); line-height: 1.1;
 }
-.about-panel .about-chip:hover { background: var(--control-bg-hover); transform: translateY(-1px); }
-.about-panel .about-meta-note { font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-body); }
+.about-panel .about-tagline { font-size: 0.95rem; color: var(--color-subtitle); margin-top: 6px; line-height: 1.4; }
 
 .about-panel .card-top   { display: flex; align-items: stretch; }
-.about-panel .card-left  { width: 360px; flex-shrink: 0; padding: 32px 40px 32px 48px; }
-.about-panel .card-vsep  { width: 1px; background: var(--color-sep); margin: 28px 0; flex-shrink: 0; }
-.about-panel .card-right { flex: 1; padding: 32px 48px 32px 40px; display: flex; align-items: center; }
-.about-panel .card-hsep  { height: 1px; background: var(--color-sep); margin: 0 36px; }
-.about-panel .card-bottom{ padding: 22px 48px 28px; }
+.about-panel .card-left  { width: 300px; flex-shrink: 0; padding: 24px 32px 24px 40px; display: flex; flex-direction: column; justify-content: center; }
+.about-panel .card-vsep  { width: 1px; background: var(--color-sep); margin: 20px 0; flex-shrink: 0; }
+.about-panel .card-right { flex: 1; padding: 24px 40px 24px 32px; display: flex; align-items: center; }
+.about-panel .card-hsep  { height: 1px; background: var(--color-sep); margin: 0 28px; }
+.about-panel .card-bottom{ padding: 18px 40px 22px; }
 
-.about-panel .icon-strip { display: flex; align-items: center; flex-wrap: wrap; }
 .about-panel .icon-group { display: flex; flex-direction: column; gap: 8px; padding: 0 24px; }
 .about-panel .icon-group:first-child { padding-left: 0; }
-.about-panel .section-label,
-.about-panel .icon-group-label,
-.about-panel .contact-label { font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; color: var(--color-subtitle); }
-.about-panel .section-label { color: var(--color-body); margin-bottom: 10px; }
+.about-panel .about-specs dt,
+.about-panel .icon-group-label { font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; color: var(--color-subtitle); }
 .about-panel .icons { display: flex; flex-wrap: nowrap; gap: 8px; }
-.about-panel .strip-sep { color: var(--text-4); font-size: 1.2rem; font-weight: 200; line-height: 1; margin-top: 22px; flex-shrink: 0; }
 
 .about-panel h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--color-name); margin-bottom: 4px; line-height: 1.1; }
-.about-panel .name-alt { font-size: 0.8rem; color: var(--color-subtitle); letter-spacing: 3px; text-transform: uppercase; font-weight: 400; margin-bottom: 20px; }
+.about-panel .name-alt { font-size: 0.8rem; color: var(--color-subtitle); letter-spacing: 3px; text-transform: uppercase; font-weight: 400; margin-bottom: 14px; }
 .about-panel .note { font-size: 0.85rem; color: var(--color-body); line-height: 1.6; }
 
-.about-panel .contact { display: flex; flex-direction: column; gap: 6px; }
-.about-panel .contact-row { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
-.about-panel .contact-label { flex-shrink: 0; width: 72px; }
-.about-panel .contact-email { font-size: 0.72rem; color: var(--color-body); }
-.about-panel .contact-row:hover .contact-email { color: var(--color-subtitle); }
 
 .about-panel .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--control-bg); border: 1px solid var(--control-border); transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; text-decoration: none; flex-shrink: 0; }
 .about-panel .icon-link:hover { background: var(--control-bg-hover); transform: translateY(-3px); box-shadow: 0 6px 18px var(--k-15); }
@@ -103,3 +77,44 @@
    filter would flatten it to a featureless square, so desaturate instead —
    drops the color to gray while keeping the fan glyph readable. */
 .about-panel .icon-link img.icon-img-filtered { border-radius: 4px; filter: grayscale(1); }
+
+/* What's running, under the version: label over value, in a row. */
+/* The two stats, each set off by a hairline on its left. */
+.about-panel .about-specs { display: flex; flex-shrink: 0; }
+.about-panel .about-specs > div { padding: 4px 0 4px 24px; margin-left: 24px; border-left: 1px solid var(--color-sep); }
+.about-panel .about-specs > div:first-child { margin-left: 0; }
+.about-panel .about-specs dt { white-space: nowrap; }
+.about-panel .about-specs dd { margin-top: 6px; font-size: 1.05rem; font-weight: 600; color: var(--color-name); white-space: nowrap; }
+
+/* The store badges, in the strip where the social groups were. */
+.about-panel .about-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.about-panel .about-badges a { display: block; border-radius: 10px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.about-panel .about-badges a:hover { transform: translateY(-3px); box-shadow: 0 6px 18px var(--k-15); }
+.about-panel .about-badges img { display: block; height: 46px; width: auto; }
+.about-panel .icon-link { width: 38px; height: 38px; }
+.about-panel .icon-link img { width: 20px; height: 20px; }
+/* The store label, twice the size of the others. */
+.about-panel .card-bottom .icon-group-label { font-size: 1.24rem; letter-spacing: 3px; line-height: 1.2; }
+.about-panel .card-bottom .icon-group { gap: 12px; }
+
+/* The copyright, under the tagline. */
+.about-panel .about-legal { margin-top: 6px; font-size: 0.72rem; color: var(--color-body); }
+/* Email, GitHub and LinkedIn, under the name. */
+.about-panel .about-social { margin-top: 6px; }
+
+/* The version, as a tag beside the name. */
+.about-panel .about-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    letter-spacing: 0;
+    border-radius: 999px;
+    background: var(--control-bg);
+    border: 1px solid var(--control-border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-name);
+}
+.about-panel .about-tag::before { content: 'v'; opacity: 0.55; margin-right: 1px; }

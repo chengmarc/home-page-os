@@ -218,17 +218,29 @@
 			</div>
 
 			<div class="about-hero">
-				<img class="about-app-icon" src="src/app-icon.svg" alt="" width="112" height="112">
-				<div class="about-hero-text">
-					<p class="about-product">Home Page OS</p>
-					<p class="about-tagline" data-i18n="about.tagline">A new era of web browsing.</p>
-					<div class="about-meta">
-						<div class="about-chips">
-							<a href="https://chromewebstore.google.com/detail/bookmark-os/mbfmccadkfdnhojahjehknphgmjkehkp" target="_blank" rel="noopener" class="about-chip">Chrome</a>
-							<a href="https://microsoftedge.microsoft.com/addons/detail/apjbdkedomhbdmknfhcfiniipcjedibc" target="_blank" rel="noopener" class="about-chip">Edge</a>
-							<a href="https://addons.mozilla.org/en-US/firefox/addon/homepage-os/" target="_blank" rel="noopener" class="about-chip">Firefox</a>
-						</div>
-						<span class="about-meta-note" data-i18n="about.meta">Open source · CC0</span>
+				<div class="about-hero-head">
+					<img class="about-app-icon" src="src/app-icon.svg" alt="" width="96" height="96">
+					<div class="about-hero-text">
+						<p class="about-product">Home Page OS <span class="about-tag" id="aboutVersion">2.0.2</span></p>
+						<p class="about-tagline" data-i18n="about.tagline">A new era of web browsing.</p>
+						<p class="about-legal">© 2026 chengmarc. <span data-i18n="about.rights">All rights reserved.</span></p>
+					</div>
+				</div>
+				<dl class="about-specs">
+					<div><dt data-i18n="about.browser">Browser</dt><dd id="aboutBrowser">—</dd></div>
+					<div><dt data-i18n="about.apps">Installed Apps</dt><dd id="aboutApps">—</dd></div>
+				</dl>
+			</div>
+
+			<div class="card-hsep"></div>
+
+			<div class="card-bottom">
+				<div class="icon-group">
+					<span class="icon-group-label" data-i18n="about.install">Get it for your browser</span>
+					<div class="about-badges">
+						<a href="https://chromewebstore.google.com/detail/bookmark-os/mbfmccadkfdnhojahjehknphgmjkehkp" target="_blank" rel="noopener"><img src="src/badges/badge-chrome.svg" alt="Available in the Chrome Web Store" width="214" height="50"></a>
+						<a href="https://addons.mozilla.org/en-US/firefox/addon/homepage-os/" target="_blank" rel="noopener"><img src="src/badges/badge-firefox.svg" alt="Available on Firefox Add-ons" width="193" height="50"></a>
+						<a href="https://microsoftedge.microsoft.com/addons/detail/apjbdkedomhbdmknfhcfiniipcjedibc" target="_blank" rel="noopener"><img src="src/badges/badge-edge.svg" alt="Available on Microsoft Edge Add-ons" width="176" height="50"></a>
 					</div>
 				</div>
 			</div>
@@ -237,101 +249,20 @@
 
 			<div class="card-top">
 				<div class="card-left">
-					<p class="section-label" data-i18n="about.developer">Developer</p>
 					<h1>Marc Cheng</h1>
 					<p class="name-alt">Zhongmang Cheng</p>
-					<div class="contact">
-						<a href="mailto:marccheng@outlook.com" class="contact-row">
-							<span class="contact-label" data-i18n="about.industry">Industry</span>
-							<span class="contact-email">marccheng@outlook.com</span>
-						</a>
-						<a href="mailto:marc.cheng@alumni.utoronto.ca" class="contact-row">
-							<span class="contact-label" data-i18n="about.research">Research</span>
-							<span class="contact-email">marc.cheng@alumni.utoronto.ca</span>
-						</a>
-					</div>
+					<nav class="about-social" aria-label="Social links">
+						<div class="icons">
+							<a href="mailto:marccheng@outlook.com" class="icon-link" aria-label="Email" title="marccheng@outlook.com"><img src="src/social/email.svg" alt="Email"></a>
+							<a href="https://github.com/chengmarc" target="_blank" rel="noopener me" class="icon-link" aria-label="GitHub"><img src="src/social/github.svg" alt="GitHub"></a>
+							<a href="https://www.linkedin.com/in/chengmarc/" target="_blank" rel="noopener me" class="icon-link" aria-label="LinkedIn"><img src="src/social/linkedin.svg" alt="LinkedIn"></a>
+						</div>
+					</nav>
 				</div>
 				<div class="card-vsep"></div>
 				<div class="card-right">
-					<p class="note" data-i18n="about.note">Hi there, I’m the developer who built this lightweight web OS. The idea was simple: to access my bookmarks using ANY browser on ANY computer, without logging in to a stupid FUCKING account. To learn more about me, you’re welcome to click one of the icons below.</p>
+					<p class="note" data-i18n="about.note">Hi there, I’m the developer who built this lightweight web OS. The idea was simple: to access my bookmarks using ANY browser on ANY computer, without logging in to a stupid FUCKING account. To learn more about me, you’re welcome to click one of the icons on the left.</p>
 				</div>
-			</div>
-
-			<div class="card-hsep"></div>
-
-			<div class="card-bottom">
-				<nav class="icon-strip" aria-label="Social links" data-i18n-aria="about.social">
-
-					<div class="icon-group">
-						<span class="icon-group-label" data-i18n="about.career">Career & Research</span>
-						<div class="icons">
-							<a href="https://www.linkedin.com/in/chengmarc/" target="_blank" rel="noopener me" class="icon-link" aria-label="LinkedIn">
-								<img src="src/social/linkedin.svg" alt="LinkedIn">
-							</a>
-							<a href="https://github.com/chengmarc" target="_blank" rel="noopener me" class="icon-link" aria-label="GitHub">
-								<img src="src/social/github.svg" alt="GitHub">
-							</a>
-							<a href="https://orcid.org/0009-0008-1783-514X" target="_blank" rel="noopener me" class="icon-link" aria-label="ORCID">
-								<img src="src/social/orcid.svg" alt="ORCID">
-							</a>
-							<a href="https://www.researchgate.net/profile/Zhongmang-Cheng" target="_blank" rel="noopener me" class="icon-link" aria-label="ResearchGate">
-								<img src="src/social/researchgate.svg" alt="ResearchGate">
-							</a>
-						</div>
-					</div>
-
-					<span class="strip-sep">|</span>
-
-					<div class="icon-group">
-						<span class="icon-group-label" data-i18n="about.life">Life</span>
-						<div class="icons">
-							<a href="https://www.instagram.com/marcc.cheng/" target="_blank" rel="noopener me" class="icon-link" aria-label="Instagram">
-								<img src="src/social/instagram.svg" alt="Instagram">
-							</a>
-							<a href="https://space.bilibili.com/1351785" target="_blank" rel="noopener me" class="icon-link" aria-label="Bilibili">
-								<img src="src/social/bilibili.svg" alt="Bilibili">
-							</a>
-							<a href="https://www.xiaohongshu.com/user/profile/5fea4e03000000000100ad52" target="_blank" rel="noopener me" class="icon-link" aria-label="Xiaohongshu">
-								<img src="src/social/xiaohongshu.svg" alt="Xiaohongshu">
-							</a>
-							<a href="src/social/wechat.jpg" target="_blank" rel="noopener" class="icon-link" aria-label="WeChat">
-								<img src="src/social/wechat.svg" alt="WeChat">
-							</a>
-						</div>
-					</div>
-
-					<span class="strip-sep">|</span>
-
-					<div class="icon-group">
-						<span class="icon-group-label" data-i18n="about.crypto">Crypto</span>
-						<div class="icons">
-							<a href="https://x.com/chengmarc_" target="_blank" rel="noopener me" class="icon-link" aria-label="X">
-								<img src="src/social/x.svg" alt="X">
-							</a>
-							<a href="https://farcaster.xyz/chengmarc" target="_blank" rel="noopener me" class="icon-link" aria-label="Farcaster">
-								<img src="src/social/farcaster.svg" alt="Farcaster">
-							</a>
-							<a href="https://paragraph.com/@chengmarc" target="_blank" rel="noopener me" class="icon-link" aria-label="Paragraph">
-								<img src="src/social/paragraph.png" alt="Paragraph" class="icon-img-filtered">
-							</a>
-						</div>
-					</div>
-
-					<span class="strip-sep">|</span>
-
-					<div class="icon-group">
-						<span class="icon-group-label" data-i18n="about.gaming">Gaming</span>
-						<div class="icons">
-							<a href="https://steamcommunity.com/id/everwith/" target="_blank" rel="noopener me" class="icon-link" aria-label="Steam">
-								<img src="src/social/steam.svg" alt="Steam">
-							</a>
-							<a href="https://discord.gg/PGE98Tu5j4" target="_blank" rel="noopener" class="icon-link" aria-label="Discord">
-								<img src="src/social/discord.svg" alt="Discord">
-							</a>
-						</div>
-					</div>
-
-				</nav>
 			</div>
 
 		</div>

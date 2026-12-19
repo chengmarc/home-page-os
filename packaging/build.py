@@ -71,6 +71,12 @@ def main() -> None:
     DIST.mkdir()
     base = json.loads((PACKAGING / 'manifest.json').read_text(encoding='utf-8'))
     version = base['version']
+    # The About window shows the version as static text, so the site has it
+    # without the manifest: refuse to build when the two disagree.
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    shown = re.search(r'id="aboutVersion">([^<]*)<', html)
+    if not shown or shown.group(1) != version:
+        raise SystemExit(f'index.html shows version {shown and shown.group(1)!r}, manifest.json has {version!r}: update #aboutVersion')
     targets = {
         'chrome':  base,
         'firefox': {
