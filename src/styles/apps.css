@@ -30,7 +30,7 @@
     content: '';
     position: absolute; inset: 0;
     z-index: -1;
-    background: url('../wallpapers/blurred/10.13_high_sierra.jpg') top center / cover;
+    background: url('../blurred/10.13_high_sierra.jpg') top center / cover;
     pointer-events: none;
 }
 .custom-wallpaper .all-apps::before { background: var(--wallpaper-blurred); }

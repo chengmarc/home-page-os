@@ -3,7 +3,7 @@
     pip install pillow
     python packaging/blur_wallpapers.py
 
-Writes src/wallpapers/blurred/<name>.jpg for each wallpaper: the look the
+Writes src/blurred/<name>.jpg for each wallpaper: the look the
 launcher had as a live `filter: blur(36px) saturate(150%)` over the full
 photo, drawn once. A blur this strong leaves nothing fine, so 160px wide is
 enough: the browser stretches it to the screen and it looks the same, and
@@ -19,7 +19,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src' / 'wallpapers'
-OUT = SRC / 'blurred'
+OUT = ROOT / 'src' / 'blurred'
 BLUR = 36          # px on the screen, as the CSS had it
 SATURATE = 1.5     # saturate(150%)
 SCREEN = (1440, 960)

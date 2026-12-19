@@ -7,13 +7,13 @@ const SETTINGS_STORE = 'webos_settings';
 
 // Built-in wallpapers, in src/wallpapers/, with a 320x180 thumbnail of each
 // under the same name in src/thumbs/ for the Settings swatches, and a blurred
-// copy in src/wallpapers/blurred/ for All Apps. Names are
+// copy in src/blurred/ for All Apps. Names are
 // places, so they stay untranslated. High Sierra is the default, set in
 // styles/base.css itself; an unknown saved id (such as an older preset)
 // falls back to it.
 const WALLPAPER_DIR = 'src/wallpapers/';
 const THUMB_DIR     = 'src/thumbs/';
-const BLURRED_DIR   = 'src/wallpapers/blurred/';
+const BLURRED_DIR   = 'src/blurred/';
 const WALLPAPERS = [
 	{ id: 'el-capitan',  name: 'El Capitan',  file: '10.11_el_capitan.jpg' },
 	{ id: 'high-sierra', name: 'High Sierra', file: '10.13_high_sierra.jpg' },

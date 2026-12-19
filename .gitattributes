@@ -10,4 +10,4 @@ packaging/icons/*.png linguist-generated
 docs/screenshots/*.png linguist-generated
 
 # packaging/blur_wallpapers.py, from src/wallpapers/: All Apps' blurred backgrounds
-src/wallpapers/blurred/*.jpg linguist-generated
+src/blurred/*.jpg linguist-generated
