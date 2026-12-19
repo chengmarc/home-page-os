@@ -401,11 +401,17 @@ if (canPrepaint) {
 // drawn so; it only can't be read back, which this never does.
 const BLOOM_TILE = 68;   // px: the tile size assumed for one not laid out yet
 const BLOOM_RES  = 4;    // device px of the tile per canvas px
+// How far the canvas reaches past the tile on each side, as a share of the
+// tile: its edge stays outside the tile's mask, so no scaling, sub-pixel
+// position or animation can let the tile's white show along it.
+const BLOOM_BLEED = 0.1;
 let bloomStyle = null;
 
 function bakeBloom(tile, bloom) {
 	const canvas = document.createElement('canvas');
 	canvas.className = 'icon-bloom-baked';
+	const bleed = BLOOM_BLEED * 100;
+	Object.assign(canvas.style, { left: -bleed + '%', top: -bleed + '%', width: 100 + 2 * bleed + '%', height: 100 + 2 * bleed + '%' });
 	tile.appendChild(canvas);
 	bloom.addEventListener('load', () => {
 		try { paintBloom(canvas, bloom, tile.offsetWidth || BLOOM_TILE); tile.classList.add('bloom-baked'); }
@@ -419,19 +425,22 @@ function paintBloom(canvas, img, tileW) {
 		bloomStyle = { scale: parseFloat(css.getPropertyValue('--bloom-scale')), filter: css.getPropertyValue('--bloom-filter').trim() };
 	}
 	const { scale, filter } = bloomStyle;
-	const n = Math.max(4, Math.ceil(tileW * (window.devicePixelRatio || 1) / BLOOM_RES));
-	// The <img> box as CSS draws it, before its scale: white, and the favicon
+	// The canvas covers the tile and its bleed: n canvas px for `span` px.
+	const span = tileW * (1 + 2 * BLOOM_BLEED);
+	const n = Math.max(4, Math.ceil(span * (window.devicePixelRatio || 1) / BLOOM_RES)), k = n / span;
+	// The <img> box as CSS draws it, at its scale: white, and the favicon
 	// over it at object-fit: cover. An image with no size (some SVGs) fills it.
-	const w = Math.ceil(n * scale);
+	const w = Math.ceil(tileW * scale * k);
 	const box = Object.assign(document.createElement('canvas'), { width: w, height: w }), bx = box.getContext('2d');
 	bx.fillStyle = '#fff'; bx.fillRect(0, 0, w, w);
 	const iw = img.naturalWidth || w, ih = img.naturalHeight || w, s = Math.max(w / iw, w / ih);
 	bx.drawImage(img, (w - iw * s) / 2, (w - ih * s) / 2, iw * s, ih * s);
-	// Then filtered, scaled up about the centre, on the tile's own white.
+	// Then filtered, about the centre, on the tile's own white. The filter
+	// comes before the scale in CSS, so it is scaled too.
 	canvas.width = canvas.height = n;
 	const x = canvas.getContext('2d');
 	x.fillStyle = '#fff'; x.fillRect(0, 0, n, n);
-	x.filter = scalePx(filter, scale * n / tileW);
+	x.filter = scalePx(filter, scale * k);
 	x.drawImage(box, (n - w) / 2, (n - w) / 2);
 }
 

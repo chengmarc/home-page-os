@@ -143,9 +143,11 @@ html:not(.shade-ready) .dock-icon:hover    .icon-art { filter: var(--icon-shadow
     --bloom-scale: 2.4;
     --bloom-filter: blur(16px) saturate(1.6);
 }
+/* Its place and size, a little past the tile on each side, are set by
+   favicon.js, which paints that much (BLOOM_BLEED); the tile's mask clips
+   it. */
 .icon-bloom-baked {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
+    position: absolute;
     z-index: 0; pointer-events: none;
     display: none;
 }
