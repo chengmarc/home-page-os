@@ -1,13 +1,15 @@
 /* ===================================================================
-   About panel — opened from ✦ About This OS in the menu bar: the app
-   and what's running, the developer, and where to get it. Every selector is scoped under .about-panel so the card
-   styles never touch the desktop. Content is authored as static HTML
-   in index.html so it renders even with scripts stripped.
+   About panel — opened from ✦ About This OS in the menu bar. Two tabs:
+   the app (what's running, and where to get it), then the developer.
+   Nothing on a page is boxed off by hairlines; space alone groups it.
+   Every selector is scoped under .about-panel so the card styles never
+   touch the desktop. Content is authored as static HTML in index.html
+   so it renders even with scripts stripped.
    =================================================================== */
 .about-panel {
     position: fixed;
     top: 0; left: 0;
-    max-width: 760px;
+    max-width: 680px;
     width: calc(100vw - 48px);
     /* Spring-in on open: scale only here; opacity lives on .card (same
        element as backdrop-filter) so the blur is composited throughout
@@ -33,74 +35,71 @@
 .about-panel.open .card { opacity: 1; transition: opacity 0.28s ease; }
 
 
-/* Hero: the app icon beside its name, version and tagline, as on macOS's
-   About This Mac; what's running sits at the far end, as two stats. */
-.about-panel .about-hero { display: flex; align-items: center; gap: 24px; padding: 22px 40px 24px; }
-.about-panel .about-hero-head { flex: 1; min-width: 0; display: flex; align-items: center; gap: 24px; }
+/* The tabs: a segmented control, centred under the title bar. */
+.about-panel .about-tabs { display: flex; justify-content: center; padding: 6px 0 0; }
+.about-panel .about-tab {
+    padding: 5px 18px;
+    font: inherit; font-size: 0.8rem; font-weight: 600;
+    color: var(--color-subtitle);
+    background: none;
+    border: 1px solid var(--control-border);
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+.about-panel .about-tab + .about-tab { border-left: 0; }
+.about-panel .about-tab:first-child { border-radius: 8px 0 0 8px; }
+.about-panel .about-tab:last-child  { border-radius: 0 8px 8px 0; }
+.about-panel .about-tab:hover { color: var(--color-name); background: var(--control-bg-hover); }
+.about-panel .about-tab:active { background: var(--control-border); }
+.about-panel .about-tab[aria-selected="true"] { background: var(--control-bg); color: var(--color-name); cursor: default; }
+.about-panel .about-tab:focus-visible { outline: 2px solid var(--color-name); outline-offset: 2px; position: relative; }
+
+/* Both pages in one grid cell: the window is as tall as the taller page,
+   so it doesn't jump when the tab changes. The other page is inert. */
+.about-panel .about-pages { display: grid; padding: 30px 44px 34px; }
+.about-panel .about-page { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 28px; transition: opacity 0.14s ease; }
+.about-panel .about-page[inert] { visibility: hidden; opacity: 0; transition: opacity 0.14s ease, visibility 0s 0.14s; }
+
+/* The app: its icon beside its name, version and tagline, what's running,
+   and the copyright, as on macOS's About This Mac. */
+.about-panel .about-hero { display: flex; align-items: center; gap: 28px; }
 /* No shadow or glow of our own: app-icon.svg draws its own contact and
    ambient shadow, and anything more lifts it off the window. */
-.about-panel .about-app-icon {
-    width: 84px; height: 84px;
-    flex-shrink: 0;
-    margin: -4px 0 -4px -4px;
-}
+.about-panel .about-app-icon { width: 128px; height: 128px; flex-shrink: 0; margin: -7px 0 -7px -7px; }
 .about-panel .about-hero-text { min-width: 0; }
 .about-panel .about-product {
     display: flex; align-items: center; gap: 12px; white-space: nowrap;
     font-size: 1.8rem; font-weight: 600; letter-spacing: -0.01em; color: var(--color-name); line-height: 1.1;
 }
 .about-panel .about-tagline { font-size: 0.95rem; color: var(--color-subtitle); margin-top: 6px; line-height: 1.4; }
+/* What's running: a label and its value a row each, like the Chip and
+   Memory rows on macOS. */
+.about-panel .about-specs { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin-top: 12px; font-size: 0.8rem; line-height: 1.4; }
+.about-panel .about-specs dt { font-weight: 600; color: var(--color-name); white-space: nowrap; }
+.about-panel .about-specs dd { color: var(--color-body); white-space: nowrap; }
+.about-panel .about-legal { margin-top: 12px; font-size: 0.72rem; color: var(--color-subtitle); }
+.about-panel .about-legal a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px; transition: color 0.15s ease, text-decoration-color 0.15s ease; }
+.about-panel .about-legal a:hover { color: var(--color-name); text-decoration-color: currentColor; }
 
-.about-panel .card-top   { display: flex; align-items: stretch; }
-.about-panel .card-left  { width: 300px; flex-shrink: 0; padding: 24px 32px 24px 40px; display: flex; flex-direction: column; justify-content: center; }
-.about-panel .card-vsep  { width: 1px; background: var(--color-sep); margin: 20px 0; flex-shrink: 0; }
-.about-panel .card-right { flex: 1; padding: 24px 40px 24px 32px; display: flex; align-items: center; }
-.about-panel .card-hsep  { height: 1px; background: var(--color-sep); margin: 0 28px; }
-.about-panel .card-bottom{ padding: 18px 40px 22px; }
-
-.about-panel .icon-group { display: flex; flex-direction: column; gap: 8px; padding: 0 24px; }
-.about-panel .icon-group:first-child { padding-left: 0; }
-.about-panel .about-specs dt,
-.about-panel .icon-group-label { font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; color: var(--color-subtitle); }
-.about-panel .icons { display: flex; flex-wrap: nowrap; gap: 8px; }
-
-.about-panel h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--color-name); margin-bottom: 4px; line-height: 1.1; }
-.about-panel .name-alt { font-size: 0.8rem; color: var(--color-subtitle); letter-spacing: 3px; text-transform: uppercase; font-weight: 400; margin-bottom: 14px; }
-.about-panel .note { font-size: 0.85rem; color: var(--color-body); line-height: 1.6; }
-
-
-.about-panel .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--control-bg); border: 1px solid var(--control-border); transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; text-decoration: none; flex-shrink: 0; }
-.about-panel .icon-link:hover { background: var(--control-bg-hover); transform: translateY(-3px); box-shadow: 0 6px 18px var(--k-15); }
-.about-panel .icon-link img,
-.about-panel .icon-link svg { width: 22px; height: 22px; display: block; filter: brightness(0) invert(0.3); }
-/* Paragraph is an opaque blue tile (not a transparent glyph): the silhouette
-   filter would flatten it to a featureless square, so desaturate instead —
-   drops the color to gray while keeping the fan glyph readable. */
-.about-panel .icon-link img.icon-img-filtered { border-radius: 4px; filter: grayscale(1); }
-
-/* What's running, under the version: label over value, in a row. */
-/* The two stats, each set off by a hairline on its left. */
-.about-panel .about-specs { display: flex; flex-shrink: 0; }
-.about-panel .about-specs > div { padding: 4px 0 4px 24px; margin-left: 24px; border-left: 1px solid var(--color-sep); }
-.about-panel .about-specs > div:first-child { margin-left: 0; }
-.about-panel .about-specs dt { white-space: nowrap; }
-.about-panel .about-specs dd { margin-top: 6px; font-size: 1.05rem; font-weight: 600; color: var(--color-name); white-space: nowrap; }
-
-/* The store badges, in the strip where the social groups were. */
+/* Where to get it: a small label over the store badges. */
+.about-panel .about-get { display: flex; flex-direction: column; gap: 14px; }
+.about-panel .about-label { font-size: 0.8rem; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; color: var(--color-subtitle); }
 .about-panel .about-badges { display: flex; gap: 10px; flex-wrap: wrap; }
 .about-panel .about-badges a { display: block; border-radius: 10px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
 .about-panel .about-badges a:hover { transform: translateY(-3px); box-shadow: 0 6px 18px var(--k-15); }
 .about-panel .about-badges img { display: block; height: 46px; width: auto; }
-.about-panel .icon-link { width: 38px; height: 38px; }
-.about-panel .icon-link img { width: 20px; height: 20px; }
-/* The store label, larger than the others. */
-.about-panel .card-bottom .icon-group-label { font-size: 1rem; letter-spacing: 2.5px; line-height: 1.2; }
-.about-panel .card-bottom .icon-group { gap: 12px; }
 
-/* The copyright, under the tagline. */
-.about-panel .about-legal { margin-top: 6px; font-size: 0.72rem; color: var(--color-body); }
-/* Email, GitHub and LinkedIn, under the name. */
-.about-panel .about-social { margin-top: 6px; }
+/* The developer: name and links on the left (the note points to them
+   there), the note beside them. */
+.about-panel .about-dev { display: flex; gap: 40px; align-items: center; height: 100%; }
+.about-panel .about-dev-id { flex: none; }
+.about-panel h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--color-name); margin-bottom: 6px; line-height: 1.1; }
+.about-panel .name-alt { font-size: 0.8rem; color: var(--color-subtitle); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; }
+.about-panel .note { flex: 1; font-size: 0.95rem; color: var(--color-body); line-height: 1.7; }
+.about-panel .icons { display: flex; flex-wrap: nowrap; gap: 10px; }
+.about-panel .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: var(--control-bg); border: 1px solid var(--control-border); transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; text-decoration: none; flex-shrink: 0; }
+.about-panel .icon-link:hover { background: var(--control-bg-hover); transform: translateY(-3px); box-shadow: 0 6px 18px var(--k-15); }
+.about-panel .icon-link img { width: 24px; height: 24px; display: block; filter: brightness(0) invert(0.3); }
 
 /* The version, as a tag beside the name. */
 .about-panel .about-tag {

@@ -217,54 +217,54 @@
 				<h2 data-i18n="about.title">About This OS</h2>
 			</div>
 
-			<div class="about-hero">
-				<div class="about-hero-head">
-					<img class="about-app-icon" src="app-icon.svg" alt="" width="96" height="96">
-					<div class="about-hero-text">
-						<p class="about-product">Home Page OS <span class="about-tag" id="aboutVersion">2.0.3</span></p>
-						<p class="about-tagline" data-i18n="about.tagline">A new era of web browsing.</p>
-						<p class="about-legal">© 2026 chengmarc. <span data-i18n="about.rights">All rights reserved.</span></p>
-					</div>
-				</div>
-				<dl class="about-specs">
-					<div><dt data-i18n="about.browser">Browser</dt><dd id="aboutBrowser">—</dd></div>
-					<div><dt data-i18n="about.apps">Installed Apps</dt><dd id="aboutApps">—</dd></div>
-				</dl>
+			<!-- Two tabs, as a segmented control: the app (and where to get it), then the developer. Both pages share one
+			     grid cell, so the window keeps the taller one's height whichever is showing. -->
+			<div class="about-tabs" role="tablist" data-i18n-aria="about.title" aria-label="About This OS">
+				<button class="about-tab" role="tab" id="aboutTabApp" aria-controls="aboutPageApp" aria-selected="true" data-i18n="about.system">System</button>
+				<button class="about-tab" role="tab" id="aboutTabDev" aria-controls="aboutPageDev" aria-selected="false" tabindex="-1" data-i18n="about.developer">Developer</button>
 			</div>
 
-			<div class="card-hsep"></div>
-
-			<div class="card-top">
-				<div class="card-left">
-					<h1>Marc Cheng</h1>
-					<p class="name-alt">Zhongmang Cheng</p>
-					<nav class="about-social" aria-label="Social links">
-						<div class="icons">
-							<a href="mailto:marccheng@outlook.com" class="icon-link" aria-label="Email" title="marccheng@outlook.com"><img src="social/email.svg" alt="Email"></a>
-							<a href="https://github.com/chengmarc" target="_blank" rel="noopener me" class="icon-link" aria-label="GitHub"><img src="social/github.svg" alt="GitHub"></a>
-							<a href="https://www.linkedin.com/in/chengmarc/" target="_blank" rel="noopener me" class="icon-link" aria-label="LinkedIn"><img src="social/linkedin.svg" alt="LinkedIn"></a>
+			<div class="about-pages">
+				<section class="about-page" id="aboutPageApp" role="tabpanel" aria-labelledby="aboutTabApp">
+					<div class="about-hero">
+						<img class="about-app-icon" src="app-icon.svg" alt="" width="96" height="96">
+						<div class="about-hero-text">
+							<p class="about-product">Home Page OS <span class="about-tag" id="aboutVersion">2.0.3</span></p>
+							<p class="about-tagline" data-i18n="about.tagline">A new era of web browsing.</p>
+							<dl class="about-specs">
+								<dt data-i18n="about.browser">Browser</dt><dd id="aboutBrowser">—</dd>
+								<dt data-i18n="about.apps">Installed Apps</dt><dd id="aboutApps">—</dd>
+							</dl>
+							<p class="about-legal">© 2026 <a href="https://chengmarc.com/" target="_blank" rel="noopener me">chengmarc</a>. <span data-i18n="about.rights">All rights reserved.</span></p>
 						</div>
-					</nav>
-				</div>
-				<div class="card-vsep"></div>
-				<div class="card-right">
-					<p class="note" data-i18n="about.note">Hi there, I’m the developer who built this lightweight web OS. The idea was simple: to access my bookmarks using ANY browser on ANY computer, without logging in to a stupid FUCKING account. To learn more about me, you’re welcome to click one of the icons on the left.</p>
-				</div>
-			</div>
-
-			<div class="card-hsep"></div>
-
-			<div class="card-bottom">
-				<div class="icon-group">
-					<span class="icon-group-label" data-i18n="about.install">Get it for your browser</span>
-					<div class="about-badges">
-						<a href="https://chromewebstore.google.com/detail/bookmark-os/mbfmccadkfdnhojahjehknphgmjkehkp" target="_blank" rel="noopener"><img src="badges/badge-chrome.svg" alt="Available in the Chrome Web Store" width="214" height="50"></a>
-						<a href="https://addons.mozilla.org/en-US/firefox/addon/homepage-os/" target="_blank" rel="noopener"><img src="badges/badge-firefox.svg" alt="Available on Firefox Add-ons" width="193" height="50"></a>
-						<a href="https://microsoftedge.microsoft.com/addons/detail/apjbdkedomhbdmknfhcfiniipcjedibc" target="_blank" rel="noopener"><img src="badges/badge-edge.svg" alt="Available on Microsoft Edge Add-ons" width="176" height="50"></a>
 					</div>
-				</div>
-			</div>
+					<div class="about-get">
+						<span class="about-label" data-i18n="about.install">Get it for your browser</span>
+						<div class="about-badges">
+							<a href="https://chromewebstore.google.com/detail/bookmark-os/mbfmccadkfdnhojahjehknphgmjkehkp" target="_blank" rel="noopener"><img src="badges/badge-chrome.svg" alt="Available in the Chrome Web Store" width="214" height="50"></a>
+							<a href="https://addons.mozilla.org/en-US/firefox/addon/homepage-os/" target="_blank" rel="noopener"><img src="badges/badge-firefox.svg" alt="Available on Firefox Add-ons" width="193" height="50"></a>
+							<a href="https://microsoftedge.microsoft.com/addons/detail/apjbdkedomhbdmknfhcfiniipcjedibc" target="_blank" rel="noopener"><img src="badges/badge-edge.svg" alt="Available on Microsoft Edge Add-ons" width="176" height="50"></a>
+						</div>
+					</div>
+				</section>
 
+				<section class="about-page" id="aboutPageDev" role="tabpanel" aria-labelledby="aboutTabDev" inert>
+					<div class="about-dev">
+						<div class="about-dev-id">
+							<h1>Marc Cheng</h1>
+							<p class="name-alt">Zhongmang Cheng</p>
+							<nav class="about-social" aria-label="Social links">
+								<div class="icons">
+									<a href="mailto:marccheng@outlook.com" class="icon-link" aria-label="Email" title="marccheng@outlook.com"><img src="social/email.svg" alt="Email"></a>
+									<a href="https://github.com/chengmarc" target="_blank" rel="noopener me" class="icon-link" aria-label="GitHub"><img src="social/github.svg" alt="GitHub"></a>
+									<a href="https://www.linkedin.com/in/chengmarc/" target="_blank" rel="noopener me" class="icon-link" aria-label="LinkedIn"><img src="social/linkedin.svg" alt="LinkedIn"></a>
+								</div>
+							</nav>
+						</div>
+						<p class="note" data-i18n="about.note">Hi there, I’m the developer who built this lightweight web OS. The idea was simple: to access my bookmarks using ANY browser on ANY computer, without logging in to a stupid FUCKING account. To learn more about me, you’re welcome to click one of the icons on the left.</p>
+					</div>
+				</section>
+			</div>
 		</div>
 	</div>
 	<script type="application/ld+json">

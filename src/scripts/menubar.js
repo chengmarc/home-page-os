@@ -166,6 +166,35 @@ function setupCalendar() {
 // ─────────────────────────────────────────────────────────────────────
 function setupAboutPanel() {
 	registerWindow('about', { el: $('aboutPanel'), bar: $('aboutBar'), menuItem: $('mbBrand'), onOpen: fillAboutPanel });
+	setupAboutTabs();
+}
+
+// The two tabs: pressing one picks it at once, as macOS's segmented controls
+// do, not on release; a click (Enter or Space too) does the same. With a tab
+// focused, the arrow keys, Home and End move between them, as in any tab list. The page not showing is
+// inert (about.css hides it but keeps its height).
+function setupAboutTabs() {
+	const tabs = [...document.querySelectorAll('#aboutPanel [role="tab"]')];
+	const select = (tab, focus) => {
+		for (const t of tabs) {
+			const on = t === tab;
+			t.setAttribute('aria-selected', on);
+			t.tabIndex = on ? 0 : -1;
+			$(t.getAttribute('aria-controls')).inert = !on;
+		}
+		if (focus) tab.focus();
+	};
+	for (const tab of tabs) {
+		tab.addEventListener('pointerdown', e => { if (e.button === 0) select(tab); });
+		tab.addEventListener('click', () => select(tab));
+		tab.addEventListener('keydown', e => {
+			const i = tabs.indexOf(tab), n = tabs.length;
+			const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+			if (to === undefined) return;
+			e.preventDefault();
+			select(tabs[to % n], true);
+		});
+	}
 }
 
 // The rows that describe this browser and this desktop, filled on each open
