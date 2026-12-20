@@ -1,5 +1,7 @@
 # Releasing the browser extension
 
+> **Status:** `2.0.3` is unreleased — bumped in `packaging/manifest.json` and `src/index.html`, not yet uploaded to any store. Update this line when `2.0.3` is released.
+
 Packages the website as a **New Tab** extension for Chrome, Edge and Firefox. The extension ships the same `src/` (including `index.html`) as the site; these folders add the manifest, icons and store material.
 
 ```
