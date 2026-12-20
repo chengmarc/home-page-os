@@ -4,7 +4,7 @@ promo/out/, by where each goes.
     pip install playwright && playwright install chromium
     python promo/generator/render.py [--no-store]
 
-Writes, from index.html, the images the three stores share (none kept in git):
+Writes, from src/index.html, the images the three stores share (none kept in git):
     promo/out/store/screenshot-1-desktop.png    1280x800, High Sierra, the desktop
     promo/out/store/screenshot-2-apps.png       1280x800, Tahoe, All Apps open
     promo/out/store/screenshot-3-settings.png   1280x800, El Capitan, Settings open
@@ -96,7 +96,7 @@ CHECKS = """([settingsKey, stateKey, wallpaper]) => [
     SETTINGS_STORE === settingsKey || `settings.js stores settings under ${SETTINGS_STORE}, not ${settingsKey}`,
     STORE === stateKey || `state.js stores the desktop under ${STORE}, not ${stateKey}`,
     WALLPAPERS.some(w => w.id === wallpaper) || `settings.js has no wallpaper "${wallpaper}"`,
-    !!document.getElementById('welcome') || 'index.html has no #welcome window',
+    !!document.getElementById('welcome') || 'src/index.html has no #welcome window',
     typeof openWindow === 'function' || 'windows.js has no openWindow()',
     typeof openAllApps === 'function' || 'apps.js has no openAllApps()',
 ].filter(r => r !== true)"""
@@ -111,7 +111,7 @@ def capture(browser, size, wallpaper, open_=None, state=None, show_country=True)
         'state': state, 'settingsKey': SETTINGS_KEY, 'stateKey': STATE_KEY,
     }))
     page.route('https://ipwho.is/**', lambda r: r.fulfill(json=FAKE_PLACE))
-    page.goto((ROOT / 'index.html').as_uri())
+    page.goto((ROOT / 'src' / 'index.html').as_uri())
     changed = page.evaluate(CHECKS, [SETTINGS_KEY, STATE_KEY, wallpaper])
     if changed:
         raise SystemExit('render.py no longer matches the page:\n  ' + '\n  '.join(changed))

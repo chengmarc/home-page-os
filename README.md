@@ -16,4 +16,4 @@
 
 ## Try it locally
 
-Clone the repository. Open `index.html` directly in a browser. That's the whole setup.
+Clone the repository. Open `src/index.html` directly in a browser. That's the whole setup.

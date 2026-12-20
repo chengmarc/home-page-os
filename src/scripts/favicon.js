@@ -224,8 +224,8 @@ async function applyFavicon(sharp, pageUrl, onFail) {
 // the lookup runs, and kept if it finds nothing. Two files, not one: the bloom
 // gets the plain gray plate, the sharp layer the white mark on a transparent
 // ground. A bloom made from the mark would blow its white up into a pale wash.
-const PLACEHOLDER_PLATE = 'src/icons/placeholder.svg';
-const PLACEHOLDER_GLYPH = 'src/icons/placeholder-glyph.svg';
+const PLACEHOLDER_PLATE = 'icons/placeholder.svg';
+const PLACEHOLDER_GLYPH = 'icons/placeholder-glyph.svg';
 
 function showPlaceholderIcon(bloom, sharp) {
 	bloom.src = PLACEHOLDER_PLATE;

@@ -1,6 +1,6 @@
 """Package the site as a New Tab browser extension.
 
-The extension ships the exact same index.html and src/ as the website —
+The extension ships the exact same src/ (index.html included) as the website —
 this script only adds a manifest and icons, then zips one package per store:
 
     dist/home-page-os-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
@@ -21,6 +21,7 @@ PACKAGING = Path(__file__).resolve().parent
 ROOT = PACKAGING.parent
 DIST = ROOT / 'dist'
 BUILD = ROOT / 'build'
+SRC = ROOT / 'src'
 
 # Firefox needs a stable add-on ID and, for new AMO listings, a declaration of
 # what data leaves the browser. Icons are looked up by sending each bookmark's
@@ -37,7 +38,7 @@ GECKO = {
 # chrome_url_overrides alone only covers new tabs. Pointing the homepage at the
 # same page makes new windows (and the Home button) open Home Page OS too.
 # Chrome already uses the new tab page for new windows and doesn't need this.
-FIREFOX_HOMEPAGE = {'homepage': 'index.html'}
+FIREFOX_HOMEPAGE = {'homepage': 'src/index.html'}
 
 
 def stage(target: str, manifest: dict) -> Path:
@@ -47,11 +48,10 @@ def stage(target: str, manifest: dict) -> Path:
 
     # A new tab page should read "New Tab" in the tab strip, not the
     # website's SEO title.
-    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    html = (SRC / 'index.html').read_text(encoding='utf-8')
     html = re.sub(r'<title>.*?</title>', '<title>New Tab</title>', html, count=1)
-    (out / 'index.html').write_text(html, encoding='utf-8')
-
-    shutil.copytree(ROOT / 'src', out / 'src')
+    shutil.copytree(SRC, out / 'src')
+    (out / 'src' / 'index.html').write_text(html, encoding='utf-8')
 
     shutil.copytree(PACKAGING / 'icons', out / 'icons')
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -73,10 +73,10 @@ def main() -> None:
     version = base['version']
     # The About window shows the version as static text, so the site has it
     # without the manifest: refuse to build when the two disagree.
-    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    html = (SRC / 'index.html').read_text(encoding='utf-8')
     shown = re.search(r'id="aboutVersion">([^<]*)<', html)
     if not shown or shown.group(1) != version:
-        raise SystemExit(f'index.html shows version {shown and shown.group(1)!r}, manifest.json has {version!r}: update #aboutVersion')
+        raise SystemExit(f'src/index.html shows version {shown and shown.group(1)!r}, manifest.json has {version!r}: update #aboutVersion')
     targets = {
         'chrome':  base,
         'firefox': {

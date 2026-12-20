@@ -11,9 +11,9 @@ const SETTINGS_STORE = 'webos_settings';
 // places, so they stay untranslated. High Sierra is the default, set in
 // styles/base.css itself; an unknown saved id (such as an older preset)
 // falls back to it.
-const WALLPAPER_DIR = 'src/wallpapers/';
-const THUMB_DIR     = 'src/thumbs/';
-const BLURRED_DIR   = 'src/blurred/';
+const WALLPAPER_DIR = 'wallpapers/';
+const THUMB_DIR     = 'thumbs/';
+const BLURRED_DIR   = 'blurred/';
 const WALLPAPERS = [
 	{ id: 'el-capitan',  name: 'El Capitan',  file: '10.11_el_capitan.jpg' },
 	{ id: 'high-sierra', name: 'High Sierra', file: '10.13_high_sierra.jpg' },

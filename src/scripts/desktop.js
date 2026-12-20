@@ -45,8 +45,8 @@ function setupDesktopRelayout() {
 // The built-in apps a dock item can be ({ app: id }): icon and title key.
 // What a click does is in app.js.
 const DOCK_APP_INFO = {
-	allApps:  { icon: 'src/icons/all-apps.svg', title: 'apps.title' },
-	settings: { icon: 'src/icons/settings.svg', title: 'menu.settings' },
+	allApps:  { icon: 'icons/all-apps.svg', title: 'apps.title' },
+	settings: { icon: 'icons/settings.svg', title: 'menu.settings' },
 };
 
 function renderDock() {

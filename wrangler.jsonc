@@ -1,14 +1,12 @@
-// Home Page OS on Cloudflare: a Worker that only serves this folder's files
+// Home Page OS on Cloudflare: a Worker that only serves the files in src/
 // (static assets, no script), at home.chengmarc.com. Workers Builds deploys it
 // on every push to main (dashboard Build settings: no build command, deploy
 // command `npx wrangler deploy`, root /); running that command by hand does
 // the same.
-// .assetsignore keeps what isn't the site (packaging, store material, the
-// build output, repo files) off the web.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "home-page-os",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "." },
+  "assets": { "directory": "src" },
   "routes": [{ "pattern": "home.chengmarc.com", "custom_domain": true }]
 }

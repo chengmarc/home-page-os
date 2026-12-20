@@ -1,6 +1,6 @@
 # Releasing the browser extension
 
-Packages the website as a **New Tab** extension for Chrome, Edge and Firefox. The extension ships the same `index.html` and `src/` as the site; these folders add the manifest, icons and store material.
+Packages the website as a **New Tab** extension for Chrome, Edge and Firefox. The extension ships the same `src/` (including `index.html`) as the site; these folders add the manifest, icons and store material.
 
 ```
 packaging/
@@ -36,7 +36,7 @@ python packaging/build.py
 
 A change there means the icon was edited without rerunning its generator. Commit the new images.
 
-Produces `dist/home-page-os-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons) and `dist/home-page-os-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in `packaging/manifest.json` before each store upload, and the same number in `#aboutVersion` in `index.html` (the About window shows it; the build stops if they differ).
+Produces `dist/home-page-os-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons) and `dist/home-page-os-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in `packaging/manifest.json` before each store upload, and the same number in `#aboutVersion` in `src/index.html` (the About window shows it; the build stops if they differ).
 
 In the packaged copy, the page title is set to "New Tab". The Firefox build also sets the homepage to the same page, because Firefox opens new windows on the homepage rather than the new tab page.
 
