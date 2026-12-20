@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Home Page OS",
+    "description": "The extension's name; a brand, the same in every language."
+  },
+  "appDescription": {
+    "message": "Tu única página de inicio: tus marcadores, sincronizados con tu navegador, como un escritorio en cada pestaña nueva. Sin cuenta.",
+    "description": "The store summary and the extensions page's description; at most 132 characters."
+  }
+}

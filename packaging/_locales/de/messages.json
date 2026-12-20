@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Home Page OS",
+    "description": "The extension's name; a brand, the same in every language."
+  },
+  "appDescription": {
+    "message": "Die einzige Startseite, die du brauchst: deine Lesezeichen, synchron mit dem Browser, als Schreibtisch in jedem Tab. Ohne Konto.",
+    "description": "The store summary and the extensions page's description; at most 132 characters."
+  }
+}

@@ -1,6 +1,6 @@
 # Chrome Web Store
 
-The name and summary aren't fields here: the store takes them from `name` and `description` in packaging/manifest.json.
+The name and summary aren't fields here: the store takes them, in each language, from packaging/_locales/ (`appName` and `appDescription`), which packaging/manifest.json points to. That folder is also how the store knows which languages the extension supports.
 
 ## Product details
 
@@ -42,11 +42,23 @@ The name and summary aren't fields here: the store takes them from `name` and `d
 • Les dossiers deviennent des apps, les favoris isolés vont sur le bureau, et tout se met à jour quand vous modifiez vos favoris.
 • Pas de compte. L’extension lit vos favoris sans jamais les modifier, et tout reste dans votre navigateur.
 
+#### Português
+• A barra de favoritos só comporta alguns sites, e o resto acaba esquecido em pastas.
+• O Home Page OS coloca todos eles na sua nova aba, organizados como a mesa de um Mac.
+• As pastas viram apps, os favoritos soltos ficam na mesa, e tudo se atualiza quando você muda seus favoritos.
+• Sem conta. Ele só lê seus favoritos, nunca os altera, e tudo fica no seu navegador.
+
+#### Русский
+• На панели закладок помещается всего несколько сайтов, а остальные теряются в папках.
+• Home Page OS выводит все ваши закладки на новую вкладку и раскладывает их, как рабочий стол Mac.
+• Папки становятся приложениями, закладки вне папок лежат на рабочем столе, и всё обновляется, когда вы меняете закладки.
+• Без аккаунта. Расширение только читает закладки, никогда их не меняет, и всё остаётся в вашем браузере.
+
 ### Category
 Functionality & UI
 
 ### Language
-English
+English (the listing's default; the package's other languages come from packaging/_locales/)
 
 ## Graphic assets
 
@@ -88,7 +100,7 @@ https://github.com/chengmarc/home-page-os/blob/main/promo/listing/PRIVACY.md
 
 # Edge Add-ons
 
-The name and summary aren't fields here: the store takes them from `name` and `description` in packaging/manifest.json.
+The name and summary aren't fields here: the store takes them, in each language, from packaging/_locales/ (`appName` and `appDescription`), which packaging/manifest.json points to. That folder is also how the store knows which languages the extension supports.
 
 ## Properties
 
@@ -149,6 +161,18 @@ https://github.com/chengmarc/home-page-os/blob/main/promo/listing/PRIVACY.md
 • Les dossiers deviennent des apps, les favoris isolés vont sur le bureau, et tout se met à jour quand vous modifiez vos favoris.
 • Pas de compte. L’extension lit vos favoris sans jamais les modifier, et tout reste dans votre navigateur.
 
+#### Português
+• A barra de favoritos só comporta alguns sites, e o resto acaba esquecido em pastas.
+• O Home Page OS coloca todos eles na sua nova aba, organizados como a mesa de um Mac.
+• As pastas viram apps, os favoritos soltos ficam na mesa, e tudo se atualiza quando você muda seus favoritos.
+• Sem conta. Ele só lê seus favoritos, nunca os altera, e tudo fica no seu navegador.
+
+#### Русский
+• На панели закладок помещается всего несколько сайтов, а остальные теряются в папках.
+• Home Page OS выводит все ваши закладки на новую вкладку и раскладывает их, как рабочий стол Mac.
+• Папки становятся приложениями, закладки вне папок лежат на рабочем столе, и всё обновляется, когда вы меняете закладки.
+• Без аккаунта. Расширение только читает закладки, никогда их не меняет, и всё остаётся в вашем браузере.
+
 ### Extension logo (300x300)
 promo/out/store/logo-300x300.png
 
@@ -179,7 +203,7 @@ homepage-os (addons.mozilla.org/firefox/addon/homepage-os/)
 ### Summary (250 characters max)
 The only home page you need. Your bookmarks, synced from your browser, laid out as a desktop on every new tab. No account needed.
 
-The same sentence is the extension's `description` in packaging/manifest.json.
+The same sentence is the extension's English description, `appDescription` in packaging/_locales/en/messages.json.
 
 ### Description
 
@@ -218,6 +242,18 @@ The same sentence is the extension's `description` in packaging/manifest.json.
 • Home Page OS affiche tous vos favoris dans le nouvel onglet, rangés comme un bureau de Mac.
 • Les dossiers deviennent des apps, les favoris isolés vont sur le bureau, et tout se met à jour quand vous modifiez vos favoris.
 • Pas de compte. L’extension lit vos favoris sans jamais les modifier, et tout reste dans votre navigateur.
+
+#### Português
+• A barra de favoritos só comporta alguns sites, e o resto acaba esquecido em pastas.
+• O Home Page OS coloca todos eles na sua nova aba, organizados como a mesa de um Mac.
+• As pastas viram apps, os favoritos soltos ficam na mesa, e tudo se atualiza quando você muda seus favoritos.
+• Sem conta. Ele só lê seus favoritos, nunca os altera, e tudo fica no seu navegador.
+
+#### Русский
+• На панели закладок помещается всего несколько сайтов, а остальные теряются в папках.
+• Home Page OS выводит все ваши закладки на новую вкладку и раскладывает их, как рабочий стол Mac.
+• Папки становятся приложениями, закладки вне папок лежат на рабочем столе, и всё обновляется, когда вы меняете закладки.
+• Без аккаунта. Расширение только читает закладки, никогда их не меняет, и всё остаётся в вашем браузере.
 
 ### Categories
 Bookmarks, Tabs

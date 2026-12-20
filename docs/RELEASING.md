@@ -1,12 +1,13 @@
 # Releasing the browser extension
 
-> **Status:** `2.0.3` is unreleased — bumped in `packaging/manifest.json` and `src/index.html`, not yet uploaded to any store. Update this line when `2.0.3` is released.
+> **Status:** `2.1.0` is unreleased — bumped in `packaging/manifest.json` and `src/index.html`, not yet uploaded to any store. Update this line when `2.1.0` is released.
 
 Packages the website as a **New Tab** extension for Chrome, Edge and Firefox. The extension ships the same `src/` (including `index.html`) as the site; these folders add the manifest, icons and store material.
 
 ```
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge); build.py adds Firefox's gecko settings
+  _locales/         the name and description in each language i18n.js speaks; the stores list languages from it
   build.py          stages the packages in build/ and zips them into dist/
   render_icons.py   renders icons/ and Edge's store logo from src/app-icon.svg
   icons/            16/32/48/128 px

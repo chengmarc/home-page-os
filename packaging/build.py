@@ -1,7 +1,8 @@
 """Package the site as a New Tab browser extension.
 
 The extension ships the exact same src/ (index.html included) as the website —
-this script only adds a manifest and icons, then zips one package per store:
+this script only adds a manifest, its translations (_locales/) and icons, then
+zips one package per store:
 
     dist/home-page-os-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
     dist/home-page-os-firefox-<ver>.zip     Firefox Add-ons (AMO)
@@ -22,6 +23,10 @@ ROOT = PACKAGING.parent
 DIST = ROOT / 'dist'
 BUILD = ROOT / 'build'
 SRC = ROOT / 'src'
+# The name and description in each language the page speaks. The stores list
+# a package's languages from this folder, not from the page's own i18n.js.
+LOCALES = PACKAGING / '_locales'
+DESCRIPTION_MAX = 132   # Chrome's limit, which the stores enforce
 
 # Firefox needs a stable add-on ID and, for new AMO listings, a declaration of
 # what data leaves the browser. Icons are looked up by sending each bookmark's
@@ -41,6 +46,19 @@ GECKO = {
 FIREFOX_HOMEPAGE = {'homepage': 'src/index.html'}
 
 
+def check_locales() -> None:
+    """Every language in src/scripts/i18n.js has its _locales/ entry, and each description fits."""
+    page = re.findall(r"^\t'([\w-]+)': \{", (SRC / 'scripts' / 'i18n.js').read_text(encoding='utf-8'), re.M)
+    have = {d.name for d in LOCALES.iterdir() if d.is_dir()}
+    missing = [code for code in page if code.replace('-', '_') not in have]
+    if missing:
+        raise SystemExit(f'i18n.js speaks {missing} but packaging/_locales/ has no folder for them')
+    for folder in sorted(LOCALES.iterdir()):
+        text = json.loads((folder / 'messages.json').read_text(encoding='utf-8'))['appDescription']['message']
+        if len(text) > DESCRIPTION_MAX:
+            raise SystemExit(f'_locales/{folder.name}: the description is {len(text)} characters, over {DESCRIPTION_MAX}')
+
+
 def stage(target: str, manifest: dict) -> Path:
     out = BUILD / target
     shutil.rmtree(out, ignore_errors=True)
@@ -54,6 +72,7 @@ def stage(target: str, manifest: dict) -> Path:
     (out / 'src' / 'index.html').write_text(html, encoding='utf-8')
 
     shutil.copytree(PACKAGING / 'icons', out / 'icons')
+    shutil.copytree(LOCALES, out / '_locales')
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     return out
 
@@ -77,6 +96,7 @@ def main() -> None:
     shown = re.search(r'id="aboutVersion">([^<]*)<', html)
     if not shown or shown.group(1) != version:
         raise SystemExit(f'src/index.html shows version {shown and shown.group(1)!r}, manifest.json has {version!r}: update #aboutVersion')
+    check_locales()
     targets = {
         'chrome':  base,
         'firefox': {
