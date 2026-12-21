@@ -8,7 +8,76 @@
 
 ## To do
 
-- **SEO.** Optimize the site for search.
+- **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO direction" below. No changes made to the site yet.
 - **Outreach.** Find YouTubers and other content creators who might cover Home Page OS, and draft a message to each.
   The agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
   user's approval.
+
+## SEO direction
+
+Agreed with the user on 2026-12-21 after research into Google's 2025–2026 guidance and what similar projects do. Read
+this before any SEO work, so the next session does not redo the research. The user prefers discussing direction over a
+fixed checklist of steps.
+
+### Positioning
+
+In order of priority:
+
+1. **The macOS look.** Lead with it. Generic "replace the new tab page" is crowded (Bonjourr, Momentum, Tabliss and
+   hundreds of others), so do not compete there head-on.
+2. **A whole OS in one HTML page.** The secondary angle. It speaks to developers and tinkerers, who share and link
+   on their own, which is how discovery without outreach happens.
+3. **Privacy: no account, nothing leaves the browser.** Third. Many small no-account new tab extensions already say
+   this, so it supports the other two rather than standing alone.
+
+### Competitors (as of 2026-12)
+
+- **macOS-style new tab:** Mac New Tab by Amith-B (about 10K Chrome users, 4.9 stars, dock and a Launchpad-like
+  bookmark view; the closest rival), Sequoia Tab, xtab, ArchiTab, Favorites Start Page ("Big Sur inspired"). Small
+  players, so the niche is winnable.
+- **macOS in the browser:** many GitHub demos (StarKnightt/macos-web is even "a macOS desktop in a single HTML file").
+  Most are toys with fake apps. The difference to stress: Home Page OS is the macOS desktop you use every day, built
+  from your real bookmarks.
+- **Privacy / no account:** Openmarks, mtab, PureStart, Zero Startpage and others. Crowded.
+
+### Principles
+
+- **Stand out by what others using AI can't copy**, not by volume: the product itself (it is a working desktop the
+  moment the page loads), the user's own story and opinions, and original data from real tests (for example measured
+  load time and memory of popular new tab pages, with the method published).
+- **Few, genuinely useful pages.** Google's scaled content abuse policy (enforced hard in the 2026 core updates) hits
+  mass-made "X vs Y" and "alternatives" pages. Its May 2026 guide on optimizing for AI features says it is "still SEO"
+  and that making many pages for query variants is a violation.
+- **Skip:** `llms.txt` (Google ignores it; large studies found no effect on AI citations), FAQ markup (FAQ rich
+  results ended May 2026), the keywords meta tag, made-up or self-serving ratings.
+- **Measure, then change.** Once Search Console is set up, decide from its query data rather than guessing.
+- **The user's story is theirs to write.** The agent may shape and polish it but must not invent it. Uses: a short
+  "why I built this" on the page, and a build write-up on making an OS in one HTML file.
+
+### Found in the audit (2026-12-21)
+
+Fixed on 2026-12-21: the broken `og:image` and JSON-LD images (now `src/og-image.jpg`, written by
+`promo/generator/render.py`), `robots.txt` with a `Sitemap:` line, `sitemap.xml`, a descriptive `<title>` and
+description led by the macOS look, `og:site_name`, `alternateName`, the keywords tag removed. `robots.txt`,
+`sitemap.xml`, `og-image.jpg` and `screenshot.jpg` are web-only: `WEB_ONLY` in `packaging/build.py` keeps them out of
+the extension.
+
+Also on 2026-12-21, by the user's decision: **on a phone, the website is a marketing page, not the app**
+(`styles/landing.css`, the `<main class="landing">` block in `index.html`, `landing.*` strings in `i18n.js`). Google
+indexes the phone view, which until then showed only the sample bookmarks' names. The extension never shows it: a
+narrow extension window keeps the icon grid (`html.is-ext`, set in `util.js`). "Home Page OS" in the landing page is
+the page's only `<h1>`.
+
+Still open:
+
+- The page picks one of eight languages with JavaScript, so Google only sees English. Per-language URLs with real
+  translations and `hreflang` are the biggest structural opportunity.
+- `WebApplication` JSON-LD has no `aggregateRating` or `review`, which Google requires for a software rich result.
+- Search Console is not known to be set up for `home.chengmarc.com`; ask the user.
+
+### Risks to settle before pushing the macOS angle
+
+- Say "macOS-style" or "inspired by macOS", never anything implying Apple made or endorses it ("macOS" is Apple's
+  trademark; stores check this).
+- `src/wallpapers/` holds what look like Apple's own macOS wallpapers (El Capitan to Tahoe), which are copyrighted.
+  More exposure means more risk; the user decides what to do about them, and they should not be used in promotion.

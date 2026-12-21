@@ -39,6 +39,11 @@ GECKO = {
     'data_collection_permissions': {'required': ['bookmarksInfo']},
 }
 
+# Files in src/ that only the website needs: search engines and link previews
+# read them from home.chengmarc.com, the phone landing page shows screenshot.jpg,
+# and a new tab page has no use for them.
+WEB_ONLY = {'robots.txt', 'sitemap.xml', 'og-image.jpg', 'screenshot.jpg'}
+
 # Firefox opens new windows on the homepage, not the new tab page, so
 # chrome_url_overrides alone only covers new tabs. Pointing the homepage at the
 # same page makes new windows (and the Home button) open Home Page OS too.
@@ -68,7 +73,7 @@ def stage(target: str, manifest: dict) -> Path:
     # website's SEO title.
     html = (SRC / 'index.html').read_text(encoding='utf-8')
     html = re.sub(r'<title>.*?</title>', '<title>New Tab</title>', html, count=1)
-    shutil.copytree(SRC, out / 'src')
+    shutil.copytree(SRC, out / 'src', ignore=lambda folder, names: WEB_ONLY & set(names) if Path(folder) == SRC else set())
     (out / 'src' / 'index.html').write_text(html, encoding='utf-8')
 
     shutil.copytree(PACKAGING / 'icons', out / 'icons')

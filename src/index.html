@@ -4,19 +4,19 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta name="robots" content="index, follow">
-	<title>Home Page OS</title>
-	<meta name="description" content="Home Page OS, the only home page you need: your bookmarks, synced from your browser, laid out as a desktop. Open source, no account needed.">
-	<meta name="keywords" content="Home Page OS, bookmark manager, bookmarks, startpage, start page, new tab page, browser homepage, web desktop, macOS desktop, browser extension, Chrome, Edge, Firefox, open source">
+	<title>Home Page OS · A macOS-style desktop for your bookmarks</title>
+	<meta name="description" content="A macOS-style desktop on every new tab: your bookmarks become apps, with a dock, an app grid and windows. Free and open source, no account needed.">
 	<meta name="author" content="Marc Cheng">
 	<link rel="canonical" href="https://home.chengmarc.com/">
 	<link rel="icon" type="image/svg+xml" href="app-icon.svg">
 	<meta property="og:type" content="website">
-	<meta property="og:title" content="Home Page OS">
-	<meta property="og:description" content="The only home page you need: your bookmarks, synced from your browser, laid out as a desktop. Open source, no account needed.">
-	<meta property="og:image" content="https://home.chengmarc.com/docs/screenshots/screenshot-1-desktop.png">
+	<meta property="og:site_name" content="Home Page OS">
+	<meta property="og:title" content="Home Page OS · A macOS-style desktop for your bookmarks">
+	<meta property="og:description" content="A macOS-style desktop on every new tab: your bookmarks become apps, with a dock, an app grid and windows. Free and open source, no account needed.">
+	<meta property="og:image" content="https://home.chengmarc.com/og-image.jpg">
 	<meta property="og:image:width" content="1280">
-	<meta property="og:image:height" content="800">
-	<meta property="og:image:alt" content="Home Page OS: a macOS-style desktop of bookmarks in the browser">
+	<meta property="og:image:height" content="640">
+	<meta property="og:image:alt" content="Home Page OS: a macOS-style desktop of bookmarks in the browser, beside its name and store badges">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:site" content="@chengmarc_">
 	<meta property="og:url" content="https://home.chengmarc.com/">
@@ -34,6 +34,7 @@
 	<link rel="stylesheet" href="styles/apps.css">
 	<link rel="stylesheet" href="styles/settings.css">
 	<link rel="stylesheet" href="styles/about.css">
+	<link rel="stylesheet" href="styles/landing.css">
 	<link rel="stylesheet" href="styles/mobile.css">
 	<style>
 		/* Boot splash — a plain dark cover over the first paint, so the page
@@ -55,6 +56,32 @@
 	</style>
 </head>
 <body>
+	<main class="landing" id="landing">
+		<div class="landing-inner">
+			<header class="landing-head">
+				<img src="app-icon.svg" alt="" width="60" height="60">
+				<h1>Home Page OS</h1>
+			</header>
+			<p class="landing-era" data-i18n="about.tagline">A new era of web browsing.</p>
+			<p class="landing-title" data-i18n="landing.title">A macOS-style desktop for your bookmarks.</p>
+			<p class="landing-lead" data-i18n="landing.lead">Every new tab opens on a desktop where your bookmarks are apps, with a menu bar, a dock, an app grid and windows. It follows your browser’s Bookmarks bar: folders become app categories, links become icons.</p>
+			<img class="landing-shot" src="screenshot.jpg" alt="The Home Page OS desktop: bookmarks as app icons, a menu bar on top and a dock below" width="960" height="600" loading="lazy">
+			<ul class="landing-points">
+				<li><strong data-i18n="landing.p1Title">Feels like macOS</strong><span data-i18n="landing.p1">Menu bar, dock, app grid and glass windows, in any browser on any computer.</span></li>
+				<li><strong data-i18n="landing.p2Title">A whole OS in one page</strong><span data-i18n="landing.p2">Plain HTML, CSS and JavaScript, with no framework and no server behind it. It opens instantly on every new tab.</span></li>
+				<li><strong data-i18n="landing.p3Title">No account</strong><span data-i18n="landing.p3">Nothing to sign up for. Your desktop is stored in your browser, not on a server.</span></li>
+			</ul>
+			<section class="landing-get">
+				<p data-i18n="landing.computer">Home Page OS is made for computers. Get it for Chrome, Firefox or Edge, or open this page on your computer to try it.</p>
+				<div class="landing-badges">
+					<a href="https://chromewebstore.google.com/detail/bookmark-os/mbfmccadkfdnhojahjehknphgmjkehkp" target="_blank" rel="noopener"><img src="badges/badge-chrome.svg" alt="Available in the Chrome Web Store" width="214" height="50"></a>
+					<a href="https://addons.mozilla.org/en-US/firefox/addon/homepage-os/" target="_blank" rel="noopener"><img src="badges/badge-firefox.svg" alt="Available on Firefox Add-ons" width="193" height="50"></a>
+					<a href="https://microsoftedge.microsoft.com/addons/detail/apjbdkedomhbdmknfhcfiniipcjedibc" target="_blank" rel="noopener"><img src="badges/badge-edge.svg" alt="Available on Microsoft Edge Add-ons" width="176" height="50"></a>
+				</div>
+			</section>
+			<footer class="landing-foot">© 2026 <a href="https://chengmarc.com/" target="_blank" rel="noopener me">chengmarc</a>. <span data-i18n="about.rights">All rights reserved.</span></footer>
+		</div>
+	</main>
 	<div id="boot"><div class="boot-spinner"></div><div class="boot-text" data-i18n="boot">System Booting</div></div>
 	<div class="menu-bar">
 		<div class="menu-left">
@@ -252,7 +279,7 @@
 					<div class="about-dev">
 						<div class="about-dev-id">
 							<img class="about-photo" src="social/photo.jpg" alt="Marc Cheng" width="125" height="125">
-							<h1>Marc Cheng</h1>
+							<p class="about-dev-name">Marc Cheng</p>
 							<p class="name-alt">Zhongmang Cheng</p>
 							<nav class="about-social" aria-label="Social links">
 								<div class="icons">
@@ -278,6 +305,7 @@
 					"@id": "https://home.chengmarc.com/#website",
 					"url": "https://home.chengmarc.com/",
 					"name": "Home Page OS",
+					"alternateName": "home.chengmarc.com",
 					"inLanguage": "en",
 					"publisher": { "@id": "https://chengmarc.com/#person" }
 				},
@@ -286,12 +314,12 @@
 					"@id": "https://home.chengmarc.com/#home-page-os",
 					"name": "Home Page OS",
 					"url": "https://home.chengmarc.com/",
-					"description": "The only home page you need. Your bookmarks, synced from your browser, laid out as a desktop on every new tab.",
-					"applicationCategory": "UtilitiesApplication",
+					"description": "A macOS-style desktop on every new tab. Your bookmarks, synced from your browser, become apps on a desktop with a dock, an app grid and windows. Free, open source, no account.",
+					"applicationCategory": "BrowserApplication",
 					"operatingSystem": "Any (web browser)",
 					"browserRequirements": "Requires JavaScript",
-					"image": "https://home.chengmarc.com/src/app-icon.svg",
-					"screenshot": "https://home.chengmarc.com/docs/screenshots/screenshot-1-desktop.png",
+					"image": "https://home.chengmarc.com/app-icon.svg",
+					"screenshot": "https://home.chengmarc.com/screenshot.jpg",
 					"license": "https://creativecommons.org/publicdomain/zero/1.0/",
 					"isAccessibleForFree": true,
 					"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -307,7 +335,12 @@
 					"@type": "Person",
 					"@id": "https://chengmarc.com/#person",
 					"name": "Marc Cheng",
-					"url": "https://chengmarc.com/"
+					"url": "https://chengmarc.com/",
+					"image": "https://home.chengmarc.com/social/photo.jpg",
+					"sameAs": [
+						"https://github.com/chengmarc",
+						"https://www.linkedin.com/in/chengmarc/"
+					]
 				}
 			]
 		}

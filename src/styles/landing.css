@@ -1,0 +1,64 @@
+/* ===================================================================
+   Landing — what a phone sees on the website. A new tab page is for
+   computers, so below 768px the website drops the OS and shows this
+   instead: what Home Page OS is, a screenshot, and where to get it.
+   It is static HTML, so search engines (which index the phone view)
+   read it as the page. Hidden everywhere else; mobile.css shows it, and
+   never in the extension (html.is-ext, set by util.js), where a narrow
+   window keeps its icons. The look follows the store promo tiles: High
+   Sierra's dusk colours on dark, the vision line in the icon's gradient.
+   =================================================================== */
+.landing { display: none; }
+
+.landing {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    color: #fff;
+    background:
+        radial-gradient(circle at 8% 4%, rgba(95, 145, 205, .45), transparent 42%),
+        radial-gradient(circle at 20% 100%, rgba(225, 115, 25, .42), transparent 50%),
+        #15110e;
+    background-attachment: fixed;
+}
+.landing-inner {
+    max-width: 460px;
+    margin-inline: auto;
+    padding: calc(40px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+}
+
+.landing-head { display: flex; align-items: center; gap: 14px; }
+.landing-head img { width: 60px; height: 60px; flex: none; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .45)); }
+.landing h1 { font-size: 1.7rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
+
+.landing-era {
+    margin-top: 30px;
+    font-size: 1.15rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.2;
+    background: linear-gradient(90deg, #a79fff, #ff7cbc 55%, #ffb07a);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.landing-title { margin-top: 6px; font-size: 2.2rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; }
+.landing-lead { margin-top: 16px; font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, .74); text-wrap: pretty; }
+
+.landing-shot {
+    display: block; width: 100%; height: auto; margin-top: 28px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 40px rgba(0, 0, 0, .5);
+}
+
+.landing-points { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 18px; }
+.landing-points li { display: flex; flex-direction: column; gap: 3px; padding-left: 14px; border-left: 2px solid rgba(255, 255, 255, .18); }
+.landing-points strong { font-size: 1rem; font-weight: 600; }
+.landing-points span { font-size: .9rem; line-height: 1.45; color: rgba(255, 255, 255, .64); text-wrap: pretty; }
+
+.landing-get { margin-top: 36px; }
+.landing-get p { font-size: .9rem; line-height: 1.45; color: rgba(255, 255, 255, .74); text-wrap: pretty; }
+.landing-badges { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; }
+.landing-badges a { display: block; border-radius: 10px; }
+.landing-badges img { display: block; height: 46px; width: auto; }
+
+.landing-foot { margin-top: 40px; font-size: .78rem; color: rgba(255, 255, 255, .45); }
+.landing-foot a { color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 2px; }

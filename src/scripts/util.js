@@ -1,6 +1,11 @@
 // ─────────────────────────────────────────────────────────────────────
 // DOM and URL helpers — no app state; every other script builds on these
 // ─────────────────────────────────────────────────────────────────────
+// The extension's own page (chrome-extension:, moz-extension:…) rather than
+// the website: a narrow window there keeps the OS instead of the phone
+// landing page (landing.css, mobile.css).
+if (/-extension:$/.test(location.protocol)) document.documentElement.classList.add('is-ext');
+
 const clone = obj => JSON.parse(JSON.stringify(obj));
 const $ = id => document.getElementById(id);
 

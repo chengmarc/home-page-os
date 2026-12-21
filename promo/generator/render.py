@@ -14,10 +14,14 @@ and the promo tiles, laid out by promo.html around a desktop captured here:
     promo/out/store/promo-1400x560.png   the marquee: the pitch, beside screenshot 1 with the same window
     promo/out/social-preview.png         GitHub's preview of the repository, uploaded in its
                                          Settings: the marquee's layout at 1280x640
+    src/og-image.jpg                     the same, as the site's link preview (og:image);
+                                         web only, the extension build leaves it out
+    src/screenshot.jpg                   screenshot 1 at 960x600, for the website's phone
+                                         landing page (web only too; needs Pillow)
 and portfolio.html's square tile for a job profile's portfolio:
     promo/out/portfolio.png              1080x1080, screenshot 1 with the same window
 and copies the screenshots into docs/screenshots/, which git keeps: the README
-shows them, and the site's og:image is the first.
+shows them.
 
 With --no-store, only the social preview and the portfolio tile, from the
 screenshot 1 in docs/screenshots/, in a few seconds.
@@ -144,9 +148,10 @@ def capture(browser, size, wallpaper, open_=None, state=None, show_country=True)
     return png
 
 
-def promo(browser, out, layout, size, desktop_png):
+def promo(browser, out, layout, size, desktop_png, jpeg=None):
     """promo.html at `size`, with `desktop_png` as the desktop it shows,
-    saved at `out` (a path relative to the repository)."""
+    saved at `out` (a path relative to the repository), and also as a JPEG
+    at `jpeg` when given."""
     width, height = size
     page = browser.new_page(viewport={'width': width, 'height': height})
     page.goto((GENERATOR / 'promo.html').as_uri() + '?' + layout)
@@ -156,8 +161,21 @@ def promo(browser, out, layout, size, desktop_png):
     })""", 'data:image/png;base64,' + base64.b64encode(desktop_png).decode())
     page.evaluate('document.fonts.ready')
     page.screenshot(path=str(ROOT / out))
+    if jpeg:
+        page.screenshot(path=str(ROOT / jpeg), type='jpeg', quality=82)
+        print('wrote ' + jpeg)
     page.close()
     print('wrote ' + out)
+
+
+def site_screenshot(png):
+    """Screenshot 1 at 960x600 as src/screenshot.jpg, for the website's phone
+    landing page and its structured data (web only, like og-image.jpg)."""
+    from io import BytesIO
+    from PIL import Image
+    Image.open(BytesIO(png)).convert('RGB').resize((960, 600), Image.LANCZOS).save(
+        ROOT / 'src' / 'screenshot.jpg', quality=80, optimize=True, progressive=True)
+    print('wrote src/screenshot.jpg')
 
 
 def page_shot(browser, out, page_name, size):
@@ -188,10 +206,12 @@ def main():
                 (STORE / name).write_bytes(shots[name])
                 (README_SHOTS / name).write_bytes(shots[name])
                 print('wrote promo/out/store/' + name + ', docs/screenshots/' + name)
+            site_screenshot(shots['screenshot-1-desktop.png'])
             tile_desktop = capture(browser, TILE_DESKTOP, 'high-sierra', show_country=False)
             promo(browser, 'promo/out/store/promo-440x280.png', 'small', (440, 280), tile_desktop)
             promo(browser, 'promo/out/store/promo-1400x560.png', 'marquee', (1400, 560), shots['screenshot-1-desktop.png'])
-        promo(browser, 'promo/out/social-preview.png', 'social', (1280, 640), shots['screenshot-1-desktop.png'])
+        promo(browser, 'promo/out/social-preview.png', 'social', (1280, 640), shots['screenshot-1-desktop.png'],
+              jpeg='src/og-image.jpg')
         page_shot(browser, 'promo/out/portfolio.png', 'portfolio.html', (1080, 1080))
         browser.close()
 

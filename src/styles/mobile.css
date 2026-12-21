@@ -1,8 +1,11 @@
 /* ===================================================================
-   Mobile — drop the desktop metaphor entirely: no menu bar, dock, windows,
-   or About panel. All that's left is the desktop icons, flattened out
-   of their absolute col/row positions into a simple 3-wide grid. Purely a
-   CSS reshape of the same markup; the JS still renders icons the same way.
+   Mobile — on the website, a phone gets the landing page (landing.css)
+   instead of the OS: a new tab page is for computers. In the extension
+   (html.is-ext), a narrow window drops the desktop metaphor instead: no
+   menu bar, dock, windows, or About panel, only the desktop icons,
+   flattened out of their absolute col/row positions into a simple 3-wide
+   grid. Purely a CSS reshape of the same markup; the JS still renders
+   icons the same way.
    =================================================================== */
 
 @media (max-width: 768px) {
@@ -14,6 +17,10 @@
     .cal-popover,
     .welcome,
     .desktop-icon-ghost { display: none !important; }
+
+    html:not(.is-ext) #boot,
+    html:not(.is-ext) .desktop { display: none !important; }
+    html:not(.is-ext) .landing { display: block; }
 
     /* The desktop becomes the scrolling surface for the grid; contain the
        overscroll so dragging the grid doesn't rubber-band the whole page. */
