@@ -39,10 +39,10 @@ GECKO = {
     'data_collection_permissions': {'required': ['bookmarksInfo']},
 }
 
-# Files in src/ that only the website needs: search engines and link previews
-# read them from home.chengmarc.com, the phone landing page shows screenshot.jpg,
-# and a new tab page has no use for them.
-WEB_ONLY = {'robots.txt', 'sitemap.xml', 'og-image.jpg', 'screenshot.jpg'}
+# Files in src/ that only the website needs (build_site.py): search engines
+# and link previews read them from home.chengmarc.com, the phone landing page
+# shows screenshot.jpg, and a new tab page has no use for them.
+WEB_ONLY = {'robots.txt', 'og-image.jpg', 'screenshot.jpg'}
 
 # Firefox opens new windows on the homepage, not the new tab page, so
 # chrome_url_overrides alone only covers new tabs. Pointing the homepage at the
@@ -91,8 +91,10 @@ def pack(folder: Path, zip_path: Path) -> None:
 
 
 def main() -> None:
-    shutil.rmtree(DIST, ignore_errors=True)
-    DIST.mkdir()
+    # Only this script's own packages: dist/site/ is the website (build_site.py).
+    DIST.mkdir(exist_ok=True)
+    for old in DIST.glob('home-page-os-*.zip'):
+        old.unlink()
     base = json.loads((PACKAGING / 'manifest.json').read_text(encoding='utf-8'))
     version = base['version']
     # The About window shows the version as static text, so the site has it

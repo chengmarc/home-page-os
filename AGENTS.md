@@ -68,10 +68,18 @@ indexes the phone view, which until then showed only the sample bookmarks' names
 narrow extension window keeps the icon grid (`html.is-ext`, set in `util.js`). "Home Page OS" in the landing page is
 the page's only `<h1>`.
 
+Language pages (2026-12-21): the website is built, not served from `src/` directly. `packaging/build_site.py`
+builds `dist/site/` (not in git): a page per language (`/`, `/en/`, `/zh-CN/`, `/es/`…) with its words, `<title>`,
+description, canonical and `hreflang` already in the HTML, `robots.txt` and `sitemap.xml` at the root, and every
+other file of `src/` under `assets/` (the pages use a relative `<base href>`, so `dist/site/` also opens from disk). `src/` itself stays flat, shared by
+the extension and the site; the user considered and declined Koi Pond's `extension/` `shared/` `site/` split, since
+here both use the same page. `src/index.html` and `i18n.js` stay the single source (the user insisted on this);
+never commit generated pages. Page titles and descriptions are the `meta.title` and `meta.description` strings in
+`i18n.js`. `/en/` exists by the user's choice; its canonical is `/`. Workers Builds runs the script before deploying
+(build command `python3 packaging/build_site.py`).
+
 Still open:
 
-- The page picks one of eight languages with JavaScript, so Google only sees English. Per-language URLs with real
-  translations and `hreflang` are the biggest structural opportunity.
 - `WebApplication` JSON-LD has no `aggregateRating` or `review`, which Google requires for a software rich result.
 - Search Console is not known to be set up for `home.chengmarc.com`; ask the user.
 

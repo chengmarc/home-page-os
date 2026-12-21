@@ -113,6 +113,8 @@ const STRINGS = {
 		"about.unknown": "Unknown",
 		"about.note": "Hi there, I’m the developer who built this lightweight web OS. The idea was simple: to access my bookmarks using ANY browser on ANY computer, without logging in to a stupid FUCKING account. To learn more about me, you’re welcome to click one of the icons on the left.",
 		"about.rights": "All rights reserved.",
+		"meta.title": "Home Page OS · A macOS-style desktop for your bookmarks",
+		"meta.description": "A macOS-style desktop on every new tab: your bookmarks become apps, with a dock, an app grid and windows. Free and open source, no account needed.",
 		"landing.title": "A macOS-style desktop for your bookmarks.",
 		"landing.lead": "Every new tab opens on a desktop where your bookmarks are apps, with a menu bar, a dock, an app grid and windows. It follows your browser’s Bookmarks bar: folders become app categories, links become icons.",
 		"landing.p1Title": "Feels like macOS",
@@ -228,6 +230,8 @@ const STRINGS = {
 		"about.unknown": "未知",
 		"about.note": "你好，这个轻量级网页操作系统是我开发的。初衷很简单：在任何电脑的任何浏览器上都能打开我的书签，而不用去登录什么该死的破账号。想进一步了解我，欢迎点击左侧的图标。",
 		"about.rights": "保留所有权利。",
+		"meta.title": "Home Page OS · 为你的书签打造的 macOS 风格桌面",
+		"meta.description": "每个新标签页都是一个 macOS 风格的桌面：你的书签变成 App，还有 Dock、App 网格和窗口。免费开源，无需账号。",
 		"landing.title": "为你的书签打造的 macOS 风格桌面。",
 		"landing.lead": "每个新标签页都会打开一个桌面，你的书签就是上面的 App，还有菜单栏、Dock、App 网格和窗口。它跟随浏览器的书签栏：文件夹变成 App 分类，链接变成图标。",
 		"landing.p1Title": "macOS 般的体验",
@@ -343,6 +347,8 @@ const STRINGS = {
 		"about.unknown": "Desconocido",
 		"about.note": "Hola, desarrollé este sistema operativo web ligero. La idea era sencilla: acceder a mis marcadores desde CUALQUIER navegador en CUALQUIER ordenador, sin tener que iniciar sesión en una puta cuenta de mierda. Si quieres saber más sobre mí, haz clic en uno de los iconos de la izquierda.",
 		"about.rights": "Todos los derechos reservados.",
+		"meta.title": "Home Page OS · Un escritorio estilo macOS para tus marcadores",
+		"meta.description": "Un escritorio estilo macOS en cada pestaña nueva: tus marcadores se convierten en apps, con Dock, cuadrícula de apps y ventanas. Gratis, de código abierto y sin cuenta.",
 		"landing.title": "Un escritorio estilo macOS para tus marcadores.",
 		"landing.lead": "Cada pestaña nueva se abre en un escritorio donde tus marcadores son apps, con barra de menús, Dock, cuadrícula de apps y ventanas. Sigue la barra de marcadores de tu navegador: las carpetas se convierten en categorías de apps y los enlaces en iconos.",
 		"landing.p1Title": "Se siente como macOS",
@@ -458,6 +464,8 @@ const STRINGS = {
 		"about.unknown": "不明",
 		"about.note": "こんにちは。この軽量なウェブOSを作った開発者です。目的はシンプルで、どのパソコンのどのブラウザからでも、クソみたいなアカウントにいちいちログインせずにブックマークを開けるようにすることでした。私についてもっと知りたい方は、左のアイコンをクリックしてください。",
 		"about.rights": "All rights reserved.",
+		"meta.title": "Home Page OS · ブックマークのための macOS 風デスクトップ",
+		"meta.description": "新しいタブを macOS 風のデスクトップに。ブックマークがアプリになり、Dock、アプリ一覧、ウインドウも使えます。無料・オープンソース、アカウント不要。",
 		"landing.title": "ブックマークのための macOS 風デスクトップ。",
 		"landing.lead": "新しいタブを開くたびにデスクトップが現れ、ブックマークがアプリとして並びます。メニューバー、Dock、アプリ一覧、ウインドウも揃っています。ブラウザのブックマークバーと連動し、フォルダはアプリのカテゴリに、リンクはアイコンになります。",
 		"landing.p1Title": "macOS のような使い心地",
@@ -573,6 +581,8 @@ const STRINGS = {
 		"about.unknown": "Unbekannt",
 		"about.note": "Hallo, ich habe dieses schlanke Web-OS entwickelt. Die Idee war einfach: meine Lesezeichen in JEDEM Browser auf JEDEM Computer aufrufen, ohne mich bei einem verdammten Scheiß-Konto anmelden zu müssen. Wenn du mehr über mich erfahren willst, klick einfach auf eines der Symbole links.",
 		"about.rights": "Alle Rechte vorbehalten.",
+		"meta.title": "Home Page OS · Ein Desktop im macOS-Stil für deine Lesezeichen",
+		"meta.description": "Ein Desktop im macOS-Stil in jedem neuen Tab: Deine Lesezeichen werden zu Apps, mit Dock, App-Raster und Fenstern. Kostenlos, Open Source, ohne Konto.",
 		"landing.title": "Ein Desktop im macOS-Stil für deine Lesezeichen.",
 		"landing.lead": "Jeder neue Tab öffnet einen Desktop, auf dem deine Lesezeichen Apps sind, mit Menüleiste, Dock, App-Raster und Fenstern. Er folgt der Lesezeichenleiste deines Browsers: Ordner werden zu App-Kategorien, Links zu Symbolen.",
 		"landing.p1Title": "Fühlt sich an wie macOS",
@@ -688,6 +698,8 @@ const STRINGS = {
 		"about.unknown": "Inconnu",
 		"about.note": "Bonjour, j’ai développé ce système d’exploitation web léger. L’idée était simple : accéder à mes favoris depuis N’IMPORTE QUEL navigateur, sur N’IMPORTE QUEL ordinateur, sans me connecter à un putain de compte à la con. Pour en savoir plus sur moi, cliquez sur l’une des icônes à gauche.",
 		"about.rights": "Tous droits réservés.",
+		"meta.title": "Home Page OS · Un bureau façon macOS pour vos favoris",
+		"meta.description": "Un bureau façon macOS à chaque nouvel onglet : vos favoris deviennent des apps, avec un Dock, une grille d’apps et des fenêtres. Gratuit, open source, sans compte.",
 		"landing.title": "Un bureau façon macOS pour vos favoris.",
 		"landing.lead": "Chaque nouvel onglet s’ouvre sur un bureau où vos favoris sont des apps, avec une barre des menus, un Dock, une grille d’apps et des fenêtres. Il suit la barre de favoris de votre navigateur : les dossiers deviennent des catégories d’apps, les liens des icônes.",
 		"landing.p1Title": "Comme sur macOS",
@@ -802,6 +814,8 @@ const STRINGS = {
 		"about.unknown": "Desconhecido",
 		"about.note": "Olá! Sou o desenvolvedor que criou este sistema operacional web leve. A ideia era simples: acessar meus favoritos em QUALQUER navegador, em QUALQUER computador, sem precisar entrar numa porra de conta idiota. Para saber mais sobre mim, clique em um dos ícones à esquerda.",
 		"about.rights": "Todos os direitos reservados.",
+		"meta.title": "Home Page OS · Uma área de trabalho estilo macOS para seus favoritos",
+		"meta.description": "Uma área de trabalho estilo macOS em cada nova aba: seus favoritos viram apps, com Dock, grade de apps e janelas. Gratuito, de código aberto e sem conta.",
 		"landing.title": "Uma área de trabalho estilo macOS para seus favoritos.",
 		"landing.lead": "Cada nova aba abre uma área de trabalho onde seus favoritos são apps, com barra de menus, Dock, grade de apps e janelas. Ela acompanha a barra de favoritos do seu navegador: pastas viram categorias de apps, links viram ícones.",
 		"landing.p1Title": "Parece macOS",
@@ -916,6 +930,8 @@ const STRINGS = {
 		"about.unknown": "Неизвестно",
 		"about.note": "Привет! Я разработчик этой лёгкой веб-ОС. Идея была простой: открывать свои закладки в ЛЮБОМ браузере на ЛЮБОМ компьютере, не входя ни в какой дурацкий, БЛЯДЬ, аккаунт. Чтобы узнать обо мне больше, нажмите на один из значков слева.",
 		"about.rights": "Все права защищены.",
+		"meta.title": "Home Page OS · Рабочий стол в стиле macOS для ваших закладок",
+		"meta.description": "Рабочий стол в стиле macOS в каждой новой вкладке: закладки становятся приложениями, с Dock, сеткой приложений и окнами. Бесплатно, с открытым кодом, без аккаунта.",
 		"landing.title": "Рабочий стол в стиле macOS для ваших закладок.",
 		"landing.lead": "Каждая новая вкладка открывает рабочий стол, где ваши закладки — это приложения, со строкой меню, Dock, сеткой приложений и окнами. Он следует за панелью закладок браузера: папки становятся категориями приложений, ссылки — значками.",
 		"landing.p1Title": "Как в macOS",
@@ -930,10 +946,14 @@ const STRINGS = {
 
 let LANG = 'en';
 
-// The first of the browser's languages we have; every Chinese variant
-// (zh-TW and zh-HK included) gets Simplified, the only Chinese offered, and
-// every Portuguese one (pt-PT included) gets Brazilian, the only Portuguese.
+// The page's own language on the website's language pages (/zh-CN/…, whose
+// <html> carries data-page-lang: packaging/build_site.py), else the first of
+// the browser's languages we have; every Chinese variant (zh-TW and zh-HK
+// included) gets Simplified, the only Chinese offered, and every Portuguese
+// one (pt-PT included) gets Brazilian, the only Portuguese.
 function browserLanguage() {
+	const page = document.documentElement.dataset.pageLang;
+	if (STRINGS[page]) return page;
 	for (const tag of navigator.languages || [navigator.language || 'en']) {
 		const l = String(tag).toLowerCase();
 		if (l.startsWith('zh')) return 'zh-CN';
