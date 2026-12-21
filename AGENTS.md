@@ -8,7 +8,6 @@
 
 ## To do
 
-- **About panel revamp.** The current layout is a bit crowded.
 - **SEO.** Optimize the site for search.
 - **Outreach.** Find YouTubers and other content creators who might cover Home Page OS, and draft a message to each.
   The agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
