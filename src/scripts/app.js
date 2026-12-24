@@ -47,6 +47,7 @@ setupAllApps(() => settings.autoSync, () => settings.startView === 'allApps');
 setupAboutPanel();
 setupSettings(applyConfig);
 setupSync(applyConfig, firstRun);
+[$('allAppsScroll'), $('settingsBody')].forEach(attachScrollbar);
 if (settings.startView === 'allApps') openAllApps();   // under the boot splash, so it's there when that lifts
 
 // ─────────────────────────────────────────────────────────────────────

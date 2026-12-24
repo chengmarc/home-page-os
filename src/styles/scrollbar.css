@@ -1,0 +1,36 @@
+/* ===================================================================
+   Scroll bar — ours, in All Apps and the windows (scrollbar.js), after
+   macOS's: a thin capsule over the content that fades when idle, and
+   widens under the pointer. The browser's own is hidden only once the
+   script has put ours in its place.
+   =================================================================== */
+.has-scrollbar { scrollbar-width: none; }
+.has-scrollbar::-webkit-scrollbar { display: none; }   /* Safari before 18.2 */
+.scrollbar-host { position: relative; }
+
+/* Its top and height are the box's (scrollbar.js). Wider than the thumb,
+   so that it's easy to catch. */
+.scrollbar {
+    position: absolute; right: 0;
+    width: 16px;
+    padding: 4px 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    touch-action: none;
+    user-select: none; -webkit-user-select: none;
+}
+.scrollbar.show { opacity: 1; transition-duration: 0.12s; }
+.scrollbar-thumb {
+    width: 7px;
+    margin: 0 4px 0 auto;
+    border-radius: 999px;
+    background: var(--scrollbar-color, var(--k-30));
+    transition: width 0.15s ease, background 0.15s ease;
+}
+.scrollbar:hover .scrollbar-thumb,
+.scrollbar.dragging .scrollbar-thumb { width: 10px; background: var(--scrollbar-color-active, var(--k-45)); }
+
+/* On All Apps' dark ground, light */
+.all-apps { --scrollbar-color: var(--w-35); --scrollbar-color-active: var(--w-55); }
+/* In a window the bar ends above the rounded corner (--radius-glass). */
+.window-glass > .scrollbar { padding-bottom: 14px; }

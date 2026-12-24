@@ -120,11 +120,6 @@
 .lp-scroll {
     flex: 1; min-height: 0;
     overflow-y: auto;
-    /* Room for the scrollbar on both sides, so the sections stay centred
-       under the top bar, which has none. */
-    scrollbar-gutter: stable both-edges;
-    scrollbar-width: thin;
-    scrollbar-color: var(--w-35) transparent;
 }
 .lp-inner {
     max-width: 1200px;
