@@ -1,5 +1,5 @@
 /* ===================================================================
-   Settings panel — language, wallpaper, browser sync, privacy and
+   Settings panel — language, wallpaper, startup, browser sync, privacy and
    backup, opened from the menu bar or the dock. A floating window like
    About, positioned with left/top. The language picker sits in the title
    bar; below it is one column: the wallpapers in one row, then each
@@ -16,8 +16,9 @@
 }
 .settings-panel.open { scale: 1; pointer-events: auto; }
 .settings-card {
+    display: flex; flex-direction: column;
     max-height: calc(100vh - 76px);
-    overflow-y: auto;
+    overflow: hidden;
     color: var(--text);
     opacity: 0;
     /* The glass goes once the window has faded out (base.css). */
@@ -28,7 +29,9 @@
 .settings-lang { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--text-2); }
 .settings-bar .settings-select { cursor: pointer; }
 
-.settings-card { padding-bottom: 4px; }
+/* Only the sections scroll; the title bar stays put above them. */
+.settings-bar { flex-shrink: 0; }
+.settings-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 4px; }
 /* Each section is a grouped box, as in System Settings on macOS 26/27: its
    title sits above the box in bold, and the box (the ::before, drawn under
    the rows) starts just below it, so the title's height sets --box-top. */
@@ -113,6 +116,7 @@
     appearance: none; -webkit-appearance: none;
     cursor: pointer;
 }
+.settings-btn[hidden], .settings-select[hidden] { display: none; }
 .settings-select:hover { background-color: var(--control-bg-hover); }
 .settings-select option { background: #fff; color: var(--text); }
 .settings-btn.danger:hover { background: rgba(229,53,43,0.10); }

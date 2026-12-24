@@ -6,7 +6,7 @@ Home Page OS replaces your browser's new tab page with a desktop of your bookmar
 
 ## What stays on your device
 
-Your desktop icons, dock, bookmark folders, and a cache of site icons are saved in your browser's local storage for this extension. They never leave your browser unless you use **Export**, which saves a file to your own computer. **Import** reads a file you choose; nothing is uploaded. **Sync** reads your browser's Bookmarks bar and saves a copy into the same local storage; it never changes your browser bookmarks.
+Your desktop icons, dock, bookmark folders, and a cache of site icons are saved in your browser's local storage for this extension. They never leave your browser unless you use **Export**, which saves a file to your own computer. **Import** reads a file you choose; nothing is uploaded. **Sync** reads your browser's Bookmarks bar, or another bookmarks folder you choose, and saves a copy into the same local storage; it never changes your browser bookmarks.
 
 ## What the new tab page requests from other services
 
@@ -28,7 +28,7 @@ These services have their own privacy policies. Home Page OS does not send them 
 
 The extension requests **no browser permissions at install**. It cannot read your browsing history or the content of other tabs.
 
-If you click **Settings → Browser Sync → Sync Now** or turn on **Settings → Browser Sync → Always sync with browser**, it asks for the optional **bookmarks** permission so it can read your Bookmarks bar. It only reads bookmarks, and never modifies them: once when you click Sync Now, or, while always-on sync is turned on, each time a new tab opens and whenever a bookmark changes. You can turn always-on sync off in Settings. You can revoke the permission at any time from your browser's extension settings.
+If you click **Settings → Browser Sync → Sync Now** or **Choose…**, or turn on **Settings → Browser Sync → Always sync with browser**, it asks for the optional **bookmarks** permission so it can read your Bookmarks bar, or the bookmarks folder you choose instead. It only reads bookmarks, and never modifies them: to list your folders in Settings, once when you click Sync Now, or, while always-on sync is turned on, each time a new tab opens and whenever a bookmark changes. You can turn always-on sync off in Settings. You can revoke the permission at any time from your browser's extension settings.
 
 ## Contact
 

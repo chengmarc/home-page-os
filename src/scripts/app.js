@@ -43,10 +43,11 @@ setupEvents();
 startClock();
 startStatus(settings.showLocation);
 setupCalendar();
-setupAllApps(() => settings.autoSync);
+setupAllApps(() => settings.autoSync, () => settings.startView === 'allApps');
 setupAboutPanel();
 setupSettings(applyConfig);
 setupSync(applyConfig, firstRun);
+if (settings.startView === 'allApps') openAllApps();   // under the boot splash, so it's there when that lifts
 
 // ─────────────────────────────────────────────────────────────────────
 // Boot splash — a flat cover over the first-run assembly. It lifts on a

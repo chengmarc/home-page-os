@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────
-// Settings — wallpaper, language, the country switch, and backup:
+// Settings — wallpaper, language, start view, the country switch, and backup:
 // Import, Export and Restore Defaults. Settings are saved apart from the
 // desktop state, so Import and Restore Defaults leave them alone.
 // ─────────────────────────────────────────────────────────────────────
@@ -24,7 +24,10 @@ const WALLPAPERS = [
 ];
 const DEFAULT_WALLPAPER = WALLPAPERS.find(w => w.id === 'high-sierra');
 
-let settings = { wallpaper: DEFAULT_WALLPAPER.id, autoSync: false, showLocation: true, language: 'auto' };
+// startView: what the page opens on, 'desktop' or 'allApps'.
+// syncFolder: the bookmarks folder to sync, { id, title }, or null for the
+// Bookmarks bar (sync.js). The title is only for saying which one is gone.
+let settings = { wallpaper: DEFAULT_WALLPAPER.id, autoSync: false, syncFolder: null, startView: 'desktop', showLocation: true, language: 'auto' };
 
 function loadSettings() {
 	try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_STORE)) || {}); } catch (_) {}
@@ -89,6 +92,8 @@ function renderLanguageSelect() {
 function showSettings() {
 	renderWallpapers();
 	$('showLocationToggle').checked = settings.showLocation;
+	$('startViewSelect').value = settings.startView;
+	renderSyncFolders();
 }
 
 // `onConfig` puts a whole new config on the desktop (app.js's applyConfig):
@@ -96,6 +101,9 @@ function showSettings() {
 // by sync.js.
 function setupSettings(onConfig) {
 	applyWallpaper();
+	// Changed in another tab: take it in, or this one would go on syncing the
+	// old folder, and write its old settings back on the next change here.
+	window.addEventListener('storage', e => { if (e.key === SETTINGS_STORE) loadSettings(); });
 
 	const panel = $('settingsPanel');
 	$('mbSettings').addEventListener('click', e => { e.stopPropagation(); toggleWindow('settings'); });
@@ -113,6 +121,11 @@ function setupSettings(onConfig) {
 		saveSettings(); applyLanguage(settings.language);
 	});
 	onLanguageChange(() => { renderLanguageSelect(); renderWallpapers(); });
+
+	$('startViewSelect').addEventListener('change', e => {
+		settings.startView = e.target.value;
+		saveSettings();
+	});
 
 	$('showLocationToggle').addEventListener('change', e => {
 		settings.showLocation = e.target.checked;

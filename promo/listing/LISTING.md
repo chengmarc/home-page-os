@@ -93,7 +93,7 @@ https://github.com/chengmarc/home-page-os/issues
 Replaces the new tab page with a desktop built from, and kept in sync with, the user's browser bookmarks.
 
 ### Permission justification
-`bookmarks` — optional, requested at runtime. Read when the user clicks Settings → Browser Sync → Sync Now, or, if they turn on Settings → Browser Sync → Always sync with browser, each time the new tab page opens and whenever a bookmark changes, to rebuild the new tab desktop and folders from their Bookmarks bar. Bookmarks are read only, never changed, and never leave the browser.
+`bookmarks` — optional, requested at runtime. Read when the user clicks Settings → Browser Sync → Sync Now, or, if they turn on Settings → Browser Sync → Always sync with browser, each time the new tab page opens and whenever a bookmark changes, to rebuild the new tab desktop and folders from their Bookmarks bar, or from another bookmarks folder they choose in Settings. Also read to list their folders in that setting. Bookmarks are read only, never changed, and never leave the browser.
 
 ### Privacy policy URL
 https://github.com/chengmarc/home-page-os/blob/main/promo/listing/PRIVACY.md

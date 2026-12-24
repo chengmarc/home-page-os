@@ -21,6 +21,7 @@ let swallowClick  = false;  // the click that ends the pointerdown which closed 
 let toastTimer    = null;
 let lastAddCat    = 0;      // where Install App adds, until another is picked
 let syncIsOn      = () => false;   // handed in by setupAllApps
+let isStartView   = () => false;   // likewise
 
 function cats() { return S.bookmarkSections[0].blocks; }
 const isAllAppsOpen = () => $('allApps').classList.contains('open');
@@ -392,8 +393,11 @@ function openCategorySheet(bi) {
 // ── Wiring ────────────────────────────────────────────────────────────
 // isSyncOn: whether Always sync with browser is on, so the sheets can say
 // edits will be replaced (settings.js, which knows, loads after this file).
-function setupAllApps(isSyncOn) {
+// startsHere: whether the page opens on All Apps, which then stays open
+// behind an app opened from it, as the desktop does.
+function setupAllApps(isSyncOn, startsHere) {
 	syncIsOn = isSyncOn;
+	isStartView = startsHere;
 	const root   = $('allApps');
 	const scroll = $('allAppsScroll');
 	const search = $('appsSearch');
@@ -445,7 +449,7 @@ function setupAllApps(isSyncOn) {
 		if (app) {
 			const link = cats()[+app.dataset.bi].links[+app.dataset.li];
 			if (pickMode) { e.preventDefault(); addToDesktop(link); }
-			else closeAllApps();   // the link opens itself in a new tab
+			else if (!isStartView()) closeAllApps();   // the link opens itself in a new tab
 			return;
 		}
 		// Empty space closes the launcher, as in Launchpad.
