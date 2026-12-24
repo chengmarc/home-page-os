@@ -1,6 +1,6 @@
 # Home Page OS — Privacy Policy
 
-_Last updated: 2026-11-20_
+_Last updated: 2026-12-24_
 
 Home Page OS replaces your browser's new tab page with a desktop of your bookmarks. It has no account, no analytics, no ads, and no server of its own. The developer never receives any of your data.
 

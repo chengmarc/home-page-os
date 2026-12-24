@@ -80,7 +80,7 @@ def translate(html: str, table: dict, en: dict) -> str:
 
     def attrs(m):
         tag = m.group(0)
-        for data, attr in (('title', 'title'), ('placeholder', 'placeholder'), ('aria', 'aria-label')):
+        for data, attr in (('title', 'title'), ('placeholder', 'placeholder'), ('aria', 'aria-label'), ('alt', 'alt')):
             k = re.search(rf'\sdata-i18n-{data}="([^"]+)"', tag)
             if not k:
                 continue
@@ -90,7 +90,7 @@ def translate(html: str, table: dict, en: dict) -> str:
             else:
                 tag = tag[:-1] + f' {attr}="{value}">'
         return tag
-    return re.sub(r'<[^>]*\sdata-i18n-(?:title|placeholder|aria)="[^"]*"[^>]*>', attrs, html)
+    return re.sub(r'<[^>]*\sdata-i18n-(?:title|placeholder|aria|alt)="[^"]*"[^>]*>', attrs, html)
 
 
 def page(src_html: str, strings: dict, lang: str, at: str) -> str:

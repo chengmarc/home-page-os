@@ -43,10 +43,24 @@ function normalizeBookmarks() {
 			if (Array.isArray(row)) row.forEach(l => l && flat.push(l));
 			else if (row) flat.push(row);
 		});
-		blocks.push({ title: b.title, links: flat });
+		const sample = sampleOf(b, flat);
+		blocks.push({ title: b.title, ...(sample !== undefined && { sample }), links: flat });
 	}));
 	S.bookmarkSections = [{ blocks }];
 }
+
+// The sample categories (config.js) carry `sample`, a name i18n.js translates,
+// so they read in whatever language the page is in. Renaming one empties it,
+// and its title is then the user's own; categories made or synced never have
+// it. Desktops saved before 2.1.0 don't say, so there a category still just as
+// it came is recognized by its title and links.
+function sampleOf(block, links) {
+	if (block.sample !== undefined) return 'sample.' + block.sample in STRINGS.en ? block.sample : '';
+	const urls = ls => ls.map(l => l.url).join('\n');
+	const same = CFG.bookmarkSections[0].blocks.find(b => b.title === block.title && urls(b.links) === urls(links));
+	return same && same.sample;
+}
+const categoryTitle = c => c.sample ? t('sample.' + c.sample) : c.title;
 
 // All Apps and Settings are dock items like any other ({ app: id }), so they
 // can be moved, but never deleted. A dock saved or imported without them gets

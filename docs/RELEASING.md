@@ -41,7 +41,7 @@ A change there means the icon was edited without rerunning its generator. Commit
 
 Produces `dist/home-page-os-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons) and `dist/home-page-os-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in `packaging/manifest.json` before each store upload, and the same number in `#aboutVersion` in `src/index.html` (the About window shows it; the build stops if they differ).
 
-In the packaged copy, the page title is set to "New Tab". The Firefox build also sets the homepage to the same page, because Firefox opens new windows on the homepage rather than the new tab page.
+In the packaged copy, the page title is set to "New Tab" (the page then puts it in its own language, `meta.newTab` in `i18n.js`). The Firefox build also sets the homepage to the same page, because Firefox opens new windows on the homepage rather than the new tab page.
 
 ## Test locally
 

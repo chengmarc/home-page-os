@@ -60,10 +60,10 @@ function appTile(link, bi, li, onDesk) {
 }
 
 // Everything the tiles are built from: the categories and their links, which
-// links are on the desktop (their ✓), and the words of the current language.
+// links are on the desktop (their ✓), and the language.
 // While it's the same, the tiles already built are the tiles there'd be.
 const appsBuiltFrom = () => JSON.stringify([cats(), S.desktopIcons.map(i => i.url),
-	t('apps.more'), t('apps.emptyCategory'), t('apps.noResults')]);
+	LANG]);
 let appsBuilt = null;
 
 function renderAllApps() {
@@ -79,7 +79,7 @@ function renderAllApps() {
 		if (!c.links.length) grid.appendChild(el('div', { class: 'lp-empty-cat', text: t('apps.emptyCategory') }));
 		inner.appendChild(el('section', { class: 'lp-section', data: { bi } },
 			el('header', { class: 'lp-head', draggable: true, data: { bi } },
-				el('h3', { text: c.title }),
+				el('h3', { text: categoryTitle(c) }),
 				el('span', { class: 'lp-count', text: c.links.length }),
 				el('button', { class: 'lp-more', type: 'button', text: '⋯', title: t('apps.more'), data: { bi } }),
 				el('span', { class: 'lp-rule' })),
@@ -207,7 +207,7 @@ function deleteApp(bi, li) {
 function deleteCategory(bi) {
 	const [cat] = cats().splice(bi, 1);
 	commitApps();
-	showToast(t('apps.deleted', { title: cat.title }), t('apps.undo'), () => {
+	showToast(t('apps.deleted', { title: categoryTitle(cat) }), t('apps.undo'), () => {
 		cats().splice(Math.min(bi, cats().length), 0, cat);
 		commitApps();
 	});
@@ -313,7 +313,7 @@ function openAppSheet(bi = Math.min(lastAddCat, cats().length - 1), li) {
 		placeholder: t('apps.urlPlaceholder'), value: link ? link.url : '' });
 	const nameIn  = el('input', { class: 'lp-input', type: 'text', autocomplete: 'off', value: link ? link.label : '' });
 	const catSel  = el('select', { class: 'lp-input' },
-		...cats().map((c, i) => el('option', { value: i, text: c.title, selected: i === bi })));
+		...cats().map((c, i) => el('option', { value: i, text: categoryTitle(c), selected: i === bi })));
 	const art      = el('span', { class: 'lp-sheet-art' });
 	const artLabel = el('span', { class: 'lp-sheet-art-label' });
 	const head     = el('div', { class: 'lp-sheet-preview' }, art, artLabel);
@@ -371,14 +371,15 @@ function openAppSheet(bi = Math.min(lastAddCat, cats().length - 1), li) {
 function openCategorySheet(bi) {
 	const renaming = bi !== undefined;
 	const nameIn = el('input', { class: 'lp-input', type: 'text', autocomplete: 'off',
-		placeholder: t('apps.categoryName'), value: renaming ? cats()[bi].title : '' });
+		placeholder: t('apps.categoryName'), value: renaming ? categoryTitle(cats()[bi]) : '' });
 	const { ok } = showSheet({
 		title: t(renaming ? 'apps.renameCategory' : 'apps.newCategory'),
 		fields: [[t('apps.categoryName'), nameIn]],
 		primary: t(renaming ? 'apps.save' : 'apps.add'),
 		onSubmit: () => {
 			const title = nameIn.value.trim();
-			if (renaming) cats()[bi].title = title; else cats().push({ title, links: [] });
+			if (!renaming) cats().push({ title, links: [] });
+			else if (title !== categoryTitle(cats()[bi])) Object.assign(cats()[bi], { title, sample: '' });
 			closeSheet();
 			commitApps();
 			if (!renaming) revealInList($('allAppsScroll').querySelector('.lp-section:last-of-type'));

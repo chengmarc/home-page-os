@@ -125,6 +125,7 @@ window.WEBOS_CONFIG = {
       "blocks": [
         {
           "title": "Social",
+          "sample": "social",
           "links": [
             {
               "label": "Facebook",
@@ -162,6 +163,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Search & AI",
+          "sample": "search",
           "links": [
             {
               "label": "Google",
@@ -199,6 +201,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Video & Music",
+          "sample": "video",
           "links": [
             {
               "label": "YouTube",
@@ -244,6 +247,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Email & Messaging",
+          "sample": "messaging",
           "links": [
             {
               "label": "Gmail",
@@ -277,6 +281,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Productivity",
+          "sample": "productivity",
           "links": [
             {
               "label": "Google Drive",
@@ -318,6 +323,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "News",
+          "sample": "news",
           "links": [
             {
               "label": "Google News",
@@ -355,6 +361,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Shopping",
+          "sample": "shopping",
           "links": [
             {
               "label": "Amazon",
@@ -392,6 +399,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Learning & Reference",
+          "sample": "learning",
           "links": [
             {
               "label": "Google Scholar",
@@ -429,6 +437,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Developer",
+          "sample": "developer",
           "links": [
             {
               "label": "GitHub",
@@ -462,6 +471,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Finance",
+          "sample": "finance",
           "links": [
             {
               "label": "PayPal",
@@ -491,6 +501,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Utilities",
+          "sample": "utilities",
           "links": [
             {
               "label": "Google Translate",
@@ -520,6 +531,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Travel & Maps",
+          "sample": "travel",
           "links": [
             {
               "label": "Google Maps",
@@ -557,6 +569,7 @@ window.WEBOS_CONFIG = {
         },
         {
           "title": "Gaming",
+          "sample": "gaming",
           "links": [
             {
               "label": "Steam",
