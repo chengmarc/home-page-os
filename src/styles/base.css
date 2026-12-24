@@ -62,6 +62,12 @@
     --k-30: rgba(0,0,0,0.30);  --k-35: rgba(0,0,0,0.35);
     --k-45: rgba(0,0,0,0.45);  --k-55: rgba(0,0,0,0.55);  --k-85: rgba(0,0,0,0.85);
 
+    /* One corner for every large pane of glass: windows, sheets, the calendar
+       and the dock. 26px, as macOS 26 rounds a window with a toolbar. It is
+       also concentric with the dock's icons: their corner (15px) plus the
+       dock's padding (11px). */
+    --radius-glass: 26px;
+
     /* Frosted surfaces — Liquid Glass, as macOS 26 and 27 draw it */
     /* backdrop-filter blur is one of the most expensive things the compositor
        runs, and the dock is always on screen — cost scales with radius, so
@@ -141,7 +147,7 @@ body::after {
     -webkit-backdrop-filter: var(--blur-glass);
     border: 1px solid var(--w-50);
     color: var(--text);
-    border-radius: 14px;
+    border-radius: var(--radius-glass);
     box-shadow: 0 10px 36px var(--k-30), var(--glass-rim);
 }
 
@@ -183,7 +189,7 @@ body::after {
     backdrop-filter: var(--blur-panel);
     -webkit-backdrop-filter: var(--blur-panel);
     border: 1px solid var(--w-50);
-    border-radius: 16px;
+    border-radius: var(--radius-glass);
     color: var(--text);
     box-shadow: var(--shadow-window);
 }

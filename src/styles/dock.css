@@ -19,8 +19,7 @@
     backdrop-filter: var(--blur-dock);
     -webkit-backdrop-filter: var(--blur-dock);
     border: 1px solid var(--w-35);
-    /* Concentric with the icons inside: their corner plus the padding. */
-    border-radius: 26px;
+    border-radius: var(--radius-glass);
     --dock-shadow: 0 10px 32px var(--k-30), var(--glass-rim);
     box-shadow: var(--dock-shadow);
     z-index: 100;

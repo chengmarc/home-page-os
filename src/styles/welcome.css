@@ -16,7 +16,7 @@
 .welcome-card {
     width: 400px; max-width: 100%;
     padding: 28px 28px 22px;
-    border-radius: 16px;
+    border-radius: var(--radius-glass);
     background: var(--surface-window);
     backdrop-filter: var(--blur-panel);
     -webkit-backdrop-filter: var(--blur-panel);
