@@ -363,8 +363,15 @@ html:not(.shade-ready) .lp-tile:hover .icon-art { filter: var(--icon-shadow-lift
     transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
 }
 .lp-input::placeholder { color: var(--text-3); }
-.lp-input:focus { border-color: var(--accent); background: var(--control-bg-hover); box-shadow: 0 0 0 3px rgba(0,122,255,0.18); }
-select.lp-input { cursor: pointer; }
+.lp-input:focus { border-color: var(--accent); background-color: var(--control-bg-hover); box-shadow: 0 0 0 3px rgba(0,122,255,0.18); }
+/* Drawn by us, as Safari's own select ignores the padding and comes out
+   half the height of the fields above it. */
+select.lp-input {
+    appearance: none; -webkit-appearance: none;
+    padding-right: 28px;
+    background-image: var(--select-arrow); background-repeat: no-repeat; background-position: right 11px center;
+    cursor: pointer;
+}
 .lp-sheet-note { font-size: 0.76rem; line-height: 1.45; color: var(--text-3); }
 
 .lp-sheet-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }

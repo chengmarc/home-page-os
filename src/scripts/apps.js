@@ -425,11 +425,11 @@ function setupAllApps(isSyncOn, startsHere) {
 	});
 
 	// A pointerdown outside the open menu closes it, and the click it
-	// becomes does nothing else.
+	// becomes does nothing else. Set afresh on every pointerdown: a right-click
+	// becomes no click, and must not leave the next real one to be swallowed.
 	root.addEventListener('pointerdown', e => {
-		if ($('appMenu').classList.contains('open') && !e.target.closest('#appMenu')) {
-			closeAppMenu(); swallowClick = true;
-		}
+		swallowClick = $('appMenu').classList.contains('open') && !e.target.closest('#appMenu');
+		if (swallowClick) closeAppMenu();
 	}, true);
 	scroll.addEventListener('scroll', closeAppMenu, { passive: true });
 

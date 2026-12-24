@@ -44,7 +44,7 @@
     background: none;
     border: 1px solid var(--control-border);
     cursor: pointer;
-    transition: background 0.12s ease, color 0.12s ease;
+    transition: background 0.22s ease, color 0.22s ease;
 }
 .about-panel .about-tab + .about-tab { border-left: 0; }
 .about-panel .about-tab:first-child { border-radius: 8px 0 0 8px; }
@@ -55,10 +55,13 @@
 .about-panel .about-tab:focus-visible { outline: 2px solid var(--color-name); outline-offset: 2px; position: relative; }
 
 /* Both pages in one grid cell: the window is as tall as the taller page,
-   so it doesn't jump when the tab changes. The other page is inert. */
+   so it doesn't jump when the tab changes. The other page is inert. One
+   leaves before the next arrives, so the two never show through each other,
+   and each slides a little from its own tab's side. */
 .about-panel .about-pages { display: grid; padding: 30px 44px 34px; }
-.about-panel .about-page { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 28px; transition: opacity 0.14s ease; }
-.about-panel .about-page[inert] { visibility: hidden; opacity: 0; transition: opacity 0.14s ease, visibility 0s 0.14s; }
+.about-panel .about-page { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 28px; transition: opacity 0.24s ease 0.08s, translate 0.36s var(--ease-spring) 0.08s; }
+.about-panel .about-page[inert] { visibility: hidden; opacity: 0; translate: 14px; transition: opacity 0.1s ease, translate 0.1s ease, visibility 0s 0.1s; }
+.about-panel .about-page[inert]:first-child { translate: -14px; }
 
 /* The app: its icon beside its name, version and tagline, what's running,
    and the copyright, as on macOS's About This Mac. */

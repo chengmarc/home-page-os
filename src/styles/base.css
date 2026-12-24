@@ -24,7 +24,9 @@
 
 :root {
     /* ---- Design tokens --------------------------------------------- */
-    --font-sans: 'DM Sans', system-ui, sans-serif;
+    /* Zapf Dingbats draws ✦ ✕ ✓ on a Mac: Chrome falls back to it by itself,
+       but Safari takes them from system-ui, where they are much smaller. */
+    --font-sans: 'DM Sans', 'Zapf Dingbats', system-ui, sans-serif;
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Light appearance, the only one: macOS's label, fill and separator
@@ -55,6 +57,8 @@
 
     /* Black shadows / scrims (alpha scale) */
     --k-15: rgba(0,0,0,0.15);  --k-18: rgba(0,0,0,0.18);
+    /* The arrow of a <select> drawn by us */
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='1.5'/%3E%3C/svg%3E");
     --k-30: rgba(0,0,0,0.30);  --k-35: rgba(0,0,0,0.35);
     --k-45: rgba(0,0,0,0.45);  --k-55: rgba(0,0,0,0.55);  --k-85: rgba(0,0,0,0.85);
 

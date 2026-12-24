@@ -130,6 +130,12 @@ html:not(.shade-ready) .dock-icon:hover    .icon-art { filter: var(--icon-shadow
 .shade-ready .dock-icon:hover    .icon-art::before { opacity: 0; }
 .shade-ready .desktop-icon:hover .icon-art::after,
 .shade-ready .dock-icon:hover    .icon-art::after  { opacity: 1; visibility: inherit; transition: opacity 0.18s ease; }
+/* Safari only (nothing else knows that font): the edge keeps its filter on
+   hover. It repaints too little when a filter changes, and flickers; the
+   ambient shadow, an image, still deepens. */
+@supports (font: -apple-system-body) {
+    .shade-ready .icon-art .icon-edge { filter: var(--icon-edge) !important; transition: none; }
+}
 /* Colour plate = the favicon blown up and blurred until it is nearly
    flat. A milder blur leaves a smeared halo that frames the logo
    like a second tile. The filter runs before the scale, so on screen

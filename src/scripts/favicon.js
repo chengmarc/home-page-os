@@ -289,9 +289,13 @@ function iconArtShell() {
 // density, and the wide ambient shadow is set as --shade-<size> and
 // --shade-<size>-lift on the page: plain images, which cost next to nothing to
 // repaint. The tight part of the shadow stays live (icons.css says why).
-// .shade-ready on <html> switches every icon over at once. Until then, and in
-// a browser without canvas filters, the CSS filter draws it, so an icon looks
-// the same either way.
+// .shade-ready on <html> switches every icon over at once. Until then the CSS
+// filter draws it, so an icon looks the same either way.
+//
+// Safari has no canvas filters, and needs this the most: while a hover changes
+// the CSS filter it repaints only part of the wide shadow, which flickers. A
+// canvas's own shadows can stand in for drop-shadow(), so there they paint it
+// (castShade). The colour plate below has no such stand-in.
 const canPrepaint = (() => {
 	const c = document.createElement('canvas').getContext('2d');
 	if (!c || !('filter' in c)) return false;
@@ -349,6 +353,32 @@ function paintShadow(squircle, w, filter, edge, reach, dpr) {
 	return new Promise(res => lit.canvas.toBlob(b => res(b && URL.createObjectURL(b)), 'image/png'));
 }
 
+// The same image without canvas filters: the edge shadows cast one after the
+// other, as they stack in CSS, then the ambient one, the last in `filter`, on
+// its own. For that the shape is drawn a canvas's width off to the left, and
+// its shadow thrown back into view. A canvas shadow blurs half as much as
+// drop-shadow() for the same length, hence the 2.
+function castShade(squircle, w, filter, edge, reach, dpr) {
+	const [t, r, b, l] = reach;
+	const cw = Math.ceil((w + l + r) * dpr), ch = Math.ceil((w + t + b) * dpr);
+	const kx = cw / (w + l + r), ky = ch / (w + t + b);
+	const canvas = () => Object.assign(document.createElement('canvas'), { width: cw, height: ch }).getContext('2d');
+	const shadows = f => [...f.matchAll(/drop-shadow\((-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+([\d.]+)(?:px)?\s+((?:[^()]|\([^()]*\))+)\)/g)]
+		.map(([, x, y, blur, color]) => ({ x: x * kx, y: y * ky, blur: 2 * blur * kx, color }));
+	const cast = (from, { x, y, blur, color }, away = 0) => {
+		const c = canvas();
+		Object.assign(c, { shadowColor: color, shadowBlur: blur, shadowOffsetX: x + away, shadowOffsetY: y });
+		c.drawImage(from.canvas, -away, 0);
+		return c;
+	};
+	let shape = canvas();
+	shape.setTransform(kx * w / 100, 0, 0, ky * w / 100, kx * l, ky * t);
+	shape.fill(squircle);
+	for (const s of shadows(edge)) shape = cast(shape, s);
+	const shade = cast(shape, shadows(filter).at(-1), cw);
+	return new Promise(res => shade.canvas.toBlob(b => res(b && URL.createObjectURL(b)), 'image/png'));
+}
+
 // Paint both shadows, at rest and lifted, for every tile size, at the current
 // pixel density, unless they're painted at it already; then switch the page
 // over. Each image covers just the shadow's reach (--shade-inset,
@@ -359,7 +389,7 @@ function shadeIcons() {
 	const dpr = window.devicePixelRatio || 1;
 	if (dpr === shadedAt) return;
 	shadedAt = dpr;
-	try { paintShades(dpr); } catch (_) {}   // the CSS filters stay, as without canvas filters
+	try { paintShades(dpr); } catch (_) {}   // the CSS filters stay
 }
 function paintShades(dpr) {
 	const root = document.documentElement, css = v => getComputedStyle(root).getPropertyValue(v);
@@ -368,7 +398,7 @@ function paintShades(dpr) {
 	const states = [['', css('--icon-shadow'), css('--icon-edge')],
 	                ['-lift', css('--icon-shadow-lift'), css('--icon-edge-lift')]]
 		.map(([name, filter, edge]) => ({ name, filter, edge, reach: shadowReach(filter) }));
-	Promise.all(sizes.flatMap(w => states.map(st => paintShadow(squircle, w, st.filter, st.edge, st.reach, dpr))))
+	Promise.all(sizes.flatMap(w => states.map(st => (canPrepaint ? paintShadow : castShade)(squircle, w, st.filter, st.edge, st.reach, dpr))))
 		.then(urls => {
 			if (urls.some(u => !u) || shadedAt !== dpr) return;   // failed, or a newer density took over
 			states.forEach(st => root.style.setProperty(`--shade${st.name}-inset`, st.reach.map(v => -v + 'px').join(' ')));
@@ -381,10 +411,8 @@ function paintShades(dpr) {
 // A new pixel density — another screen, or the page zoomed — paints them
 // again, sharp at the new size. The media query says so; a zoom also resizes
 // the page, which covers a browser that doesn't.
-if (canPrepaint) {
-	shadeIcons();
-	window.addEventListener('resize', shadeIcons);
-}
+shadeIcons();
+window.addEventListener('resize', shadeIcons);
 
 // ─────────────────────────────────────────────────────────────────────
 // Pre-drawn colour plate

@@ -24,7 +24,7 @@
     --dock-shadow: 0 10px 32px var(--k-30), var(--glass-rim);
     box-shadow: var(--dock-shadow);
     z-index: 100;
-    user-select: none;
+    user-select: none; -webkit-user-select: none;
     overflow: visible;
 }
 
