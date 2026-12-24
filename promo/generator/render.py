@@ -81,7 +81,12 @@ SETTLE = 700       # ms: a window's spring-in animation, with room to spare
 # globals like `settings` itself.
 SETUP = """(() => {
     // The extension's APIs, as far as the page needs them for these captures.
-    window.chrome = { permissions: { request: () => Promise.resolve(false), contains: () => Promise.resolve(false) } };
+    // The bookmarks permission is granted, so Settings lists the folders to sync.
+    const folder = (id, title) => ({ id, title, children: [] });
+    window.chrome = {
+        permissions: { request: () => Promise.resolve(true), contains: () => Promise.resolve(true) },
+        bookmarks: { getTree: () => Promise.resolve([{ id: '0', title: '', children: [folder('1', 'Bookmarks bar'), folder('2', 'Other bookmarks')] }]) },
+    };
     // Stop the clock at 09:41 today.
     const RealDate = Date, FIXED = new RealDate().setHours(9, 41, 0, 0);
     window.Date = class extends RealDate {
