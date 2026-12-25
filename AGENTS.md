@@ -2,12 +2,20 @@
 
 ## Release status
 
-- **`2.1.0` was submitted on 2026-12-25** to Chrome Web Store, Edge Add-ons and Firefox Add-ons, and is awaiting review. It is not known to be live in any of them yet; ask the user.
+- **`2.1.0` was submitted on 2026-12-25** to Chrome Web Store, Edge Add-ons and Firefox Add-ons. It was live on Firefox that same day; Chrome and Edge are not known to be live yet; ask the user.
 - When `2.1.0` is live, update or remove this note (and the matching status line in `docs/RELEASING.md`) so the next agent does not carry stale status forward.
 - Keep the `version` in `packaging/manifest.json` and `#aboutVersion` in `src/index.html` in sync; `python packaging/build.py` fails if they differ.
 
 ## To do
 
+- **License, for the next release** (put off by the user on 2026-12-25). The repo is CC0 and says "free and open
+  source" (`LICENSE`, GitHub, the site's description and JSON-LD, awesome-chrome, awesome-startpage #59), but these say
+  "All rights reserved": the About window and the phone page's footer (`about.rights` in `i18n.js`, every language),
+  and the license field on Firefox Add-ons. Recommended, not decided: keep CC0 and change those three, since what was
+  published as CC0 stays so and awesome-startpage takes only open source. Also:
+  - `LICENSE` makes no exception for `src/wallpapers/`, which can't be released as CC0 (see "Risks" below).
+  - `src/fonts/` lacks DM Sans's license text, which the SIL OFL requires (Koi Pond has it: `OFL-DMSans.txt`).
+  - The README and `promo/listing/firefox.md` don't name the license.
 - **Awesome lists.** Checked on 2026-12-25. Nothing is submitted without the user's approval, and with no Claude
   attribution in the commits, PRs or issues, by the user's decision for Koi Pond.
   - Listed: xyNNN/awesome-chrome, under Productivity (#227, links updated in #346).
