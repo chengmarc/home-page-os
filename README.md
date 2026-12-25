@@ -8,7 +8,8 @@
 
   <h1>Home Page OS - Desktop in a Single HTML Page</h1>
   
-  <img src="docs/screenshots/screenshot-1-desktop.png">
+  <a href="https://www.youtube.com/watch?v=Iywpic9ch38"><img src="docs/screenshots/screenshot-1-desktop.png"></a><br>
+  <a href="https://www.youtube.com/watch?v=Iywpic9ch38">Watch it in a 30-second video</a>
   <img src="docs/screenshots/screenshot-2-apps.png">
   <img src="docs/screenshots/screenshot-3-settings.png">
   
