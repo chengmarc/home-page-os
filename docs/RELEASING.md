@@ -1,6 +1,6 @@
 # Releasing the browser extension
 
-> **Status:** `2.1.0` is unreleased — bumped in `packaging/manifest.json` and `src/index.html`, not yet uploaded to any store. Update this line when `2.1.0` is released.
+> **Status:** `2.1.0` was submitted to all three stores on 2026-12-25 and is awaiting review. Update this line when it is live.
 
 Packages the website as a **New Tab** extension for Chrome, Edge and Firefox. The extension ships the same `src/` (including `index.html`) as the site; these folders add the manifest, icons and store material.
 
@@ -15,7 +15,9 @@ promo/
   generator/        render.py renders every image below from the live page;
                     promo.html and portfolio.html lay out the designed ones
   listing/
-    LISTING.md      every store dashboard field, per store
+    chrome.md, edge.md, firefox.md
+                    every field of that store, by its dashboard's own pages
+    description.md  the description in each language, the same in all three
     PRIVACY.md      privacy policy (linked from the store listings)
   out/              the images uploaded by hand, by where each goes; not in git
     store/          what the three stores share: the screenshots at 1280x800,
@@ -63,4 +65,4 @@ pip install playwright && playwright install chromium
 python promo/generator/render.py              # --no-store: only the social preview and portfolio tile
 ```
 
-Listing text and privacy answers are in [`promo/listing/LISTING.md`](../promo/listing/LISTING.md); the images, screenshots included, are in `promo/out/store/`.
+Listing text and privacy answers are in [`promo/listing/`](../promo/listing/), a file per store; the images, screenshots included, are in `promo/out/store/`.
