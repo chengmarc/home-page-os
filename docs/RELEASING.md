@@ -13,7 +13,9 @@ packaging/
   icons/            16/32/48/128 px
 promo/
   generator/        render.py renders every image below from the live page;
-                    promo.html and portfolio.html lay out the designed ones
+                    promo.html and portfolio.html lay out the designed ones;
+                    video.py records the page in use, into promo/out/video/
+                    (not the video on YouTube, which is an earlier one)
   listing/
     chrome.md, edge.md, firefox.md
                     every field of that store, by its dashboard's own pages
