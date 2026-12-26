@@ -76,7 +76,7 @@
        does; it's a colour matrix in the same pass, so it costs little. */
     --blur-glass: blur(12px) saturate(150%);
     --blur-panel: blur(20px) saturate(150%);
-    --blur-dock:  blur(12px) saturate(150%);
+    --blur-dock:  blur(5px) saturate(150%);
     /* Light glass. A window is as clear as it can be while its grey notes
        (--text-2) keep 4.5:1 contrast, WCAG AA, over the darkest blurred
        wallpaper (Catalina's cliffs); any clearer and they drop below.
@@ -86,12 +86,16 @@
     --surface-popover: rgba(255,255,255,0.62);
     --surface-tooltip: rgba(250,250,252,0.86);
     --badge-bg:        rgba(10,10,10,0.82);
-    /* The rim: light catches the top edge and, fainter, the bottom one. */
-    --glass-rim: inset 0 1px 0 var(--w-55), inset 0 -1px 0 var(--w-20);
+    /* The rim (.glass::after and the rest, below): light from the top left
+       runs along the top and left edges, its reflection, fainter, along the
+       bottom and right, and it fades out at the two corners between. "to
+       bottom right" puts the 50% line through those corners on any shape. */
+    --glass-rim: linear-gradient(to bottom right,
+        var(--w-90), var(--w-62) 38%, var(--w-12) 50%, var(--w-35) 62%, var(--w-55));
     /* Window shadow, measured from macOS 26/27: about 30% just below the
        window, gone some 60px out, with a hairline to hold the edge. */
     --shadow-window: 0 0 0 0.5px var(--k-30), 0 2px 8px var(--k-15),
-                     0 22px 60px var(--k-35), inset 0 1px 0 var(--w-82);
+                     0 22px 60px var(--k-35);
 
     /* Accents */
     --tl-red:   #ff5f57;
@@ -145,10 +149,22 @@ body::after {
     background: var(--surface-popover);
     backdrop-filter: var(--blur-glass);
     -webkit-backdrop-filter: var(--blur-glass);
-    border: 1px solid var(--w-50);
     color: var(--text);
     border-radius: var(--radius-glass);
-    box-shadow: 0 10px 36px var(--k-30), var(--glass-rim);
+    box-shadow: 0 10px 36px var(--k-30);
+}
+
+/* The lit rim of every pane of glass: a gradient, masked to a thin ring. */
+.glass::after, .window-glass::after, .welcome-card::after, .dock::after {
+    content: '';
+    position: absolute; inset: 0;
+    padding: 1.2px;
+    border-radius: inherit;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
 }
 
 /* macOS traffic lights — glyphs reveal on hover over the cluster */
@@ -185,10 +201,10 @@ body::after {
    26/27 the title bar has no fill and no rule under it: the window is one
    sheet of glass. */
 .window-glass {
+    position: relative;
     background: var(--surface-window);
     backdrop-filter: var(--blur-panel);
     -webkit-backdrop-filter: var(--blur-panel);
-    border: 1px solid var(--w-50);
     border-radius: var(--radius-glass);
     color: var(--text);
     box-shadow: var(--shadow-window);

@@ -12,7 +12,8 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
 
 - 2.1.1 holds, since 2.1.0: the Apache 2.0 license (was CC0), the website as the extension's home page
   (`homepage_url`), the author's name always underlined in the About window, and the code and styling behind the phone
-  page's language links, which only the website shows.
+  page's language links, which only the website shows. Also the light on the glass's rim, which now falls from the top
+  left (`--glass-rim` in `styles/base.css`), and a dock with less blur, so the wallpaper's texture shows through.
 - Keep the `version` in `packaging/manifest.json` and `#aboutVersion` in `src/index.html` in sync;
   `python packaging/build.py` fails if they differ.
 
