@@ -1,6 +1,6 @@
 # Releasing the browser extension
 
-> **Status:** `2.1.1` is unreleased. `2.1.0` was submitted to all three stores on 2026-12-25 and is live on Firefox. Update this line when Chrome and Edge have it too.
+> **Status:** what is submitted, public and unreleased is in the table in [AGENTS.md](../AGENTS.md).
 
 Packages the website as a **New Tab** extension for Chrome, Edge and Firefox. The extension ships the same `src/` (including `index.html`) as the site; these folders add the manifest, icons and store material.
 
