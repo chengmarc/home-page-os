@@ -28,27 +28,27 @@ If the current version is already marked unreleased, don't bump again; add the c
 website, not a release: a change only there needs no bump. Never rebuild a released version's package from changed code
 under the same number.
 
-## License
-
-Settled by the user on 2026-12-26: `LICENSE` and `README.md` are final. Don't raise licensing, credits or the wallpapers
-again.
-
 ## To do
 
-- **Awesome lists.** Checked on 2026-12-25. Nothing is submitted without the user's approval, and with no Claude
-  attribution in the commits, PRs or issues, by the user's decision for Koi Pond.
-  - Listed: xyNNN/awesome-chrome, under Productivity (#227, links updated in #346).
-  - Listed under the old name: syxanash/awesome-web-desktops (2.1K stars, the best fit) still says "Bookmark OS"; its
-    links work. Asked for the new name on 2026-12-25, in a comment on our issue there, #135.
-  - Open since 2026-09-23: jnmcfly/awesome-startpage #59 (1.3K stars, slow, last merge 2026-10-19), under Static.
-    Redone as one commit on 2026-12-25.
-  - Maybe: crx8-com/awesome-firefox-extensions (new, no stars, run by an extension directory; one extension per PR).
-  - Skipped: gendotnew/firefox-extensions and awesome-soft/awesome-firefox-extensions (untouched since 2022 and 2019).
-    See Koi Pond's `AGENTS.md` for the Chrome lists skipped.
 - **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO direction" below. No changes made to the site yet.
 - **Outreach.** Find YouTubers and other content creators who might cover Home Page OS, and draft a message to each.
   The agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
   user's approval.
+
+## PRs
+
+To awesome lists. Checked on 2026-12-26; update the table when one changes. Nothing is submitted without the user's
+approval, and commits, PRs and issues there carry no Claude attribution, by the user's decision.
+
+| List                                | PR         | Status                                                 |
+| ----------------------------------- | ---------- | ------------------------------------------------------ |
+| xyNNN/awesome-chrome (Productivity) | #227, #346 | ✅ Merged                                               |
+| syxanash/awesome-web-desktops       | issue #135 | ✅ Listed, under the new name                           |
+| jnmcfly/awesome-startpage (Static)  | #59        | ⏳ Open since 2026-09-23; slow, last merge 2026-10-19   |
+| crx8-com/awesome-firefox-extensions | none       | 🤔 Maybe: new, no stars, run by an extension directory |
+
+- Skipped: gendotnew/firefox-extensions and awesome-soft/awesome-firefox-extensions (untouched since 2022 and 2019).
+  See Koi Pond's `AGENTS.md` for the Chrome lists skipped.
 
 ## SEO direction
 
