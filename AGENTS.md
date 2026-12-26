@@ -2,6 +2,9 @@
 
 ## Release status
 
+- **`2.1.1` is unreleased.** The version is bumped, but nothing has been submitted to a store. It holds, since
+  `2.1.0`: the website as the extension's home page (`homepage_url`), and the code and styling behind the phone page's
+  language links, which only the website shows.
 - **`2.1.0` was submitted on 2026-12-25** to Chrome Web Store, Edge Add-ons and Firefox Add-ons. It was live on Firefox that same day; Chrome and Edge are not known to be live yet; ask the user.
 - When `2.1.0` is live, update or remove this note (and the matching status line in `docs/RELEASING.md`) so the next agent does not carry stale status forward.
 - Keep the `version` in `packaging/manifest.json` and `#aboutVersion` in `src/index.html` in sync; `python packaging/build.py` fails if they differ.

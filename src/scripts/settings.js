@@ -88,6 +88,15 @@ function renderLanguageSelect() {
 	select.value = LANGUAGES[settings.language] ? settings.language : 'auto';
 }
 
+// The phone page's links to each language's page (the website only: build_site.py).
+// A saved language wins over the page's own, so following a link saves its language.
+function setupLanguageLinks() {
+	document.querySelectorAll('.landing-langs a').forEach(a => {
+		if (a.lang === LANG) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+		a.addEventListener('click', () => { settings.language = a.lang; saveSettings(); });
+	});
+}
+
 // ── Settings window ───────────────────────────────────────────────────
 function showSettings() {
 	renderWallpapers();
@@ -120,6 +129,7 @@ function setupSettings(onConfig) {
 		settings.language = e.target.value;
 		saveSettings(); applyLanguage(settings.language);
 	});
+	setupLanguageLinks();
 	onLanguageChange(() => { renderLanguageSelect(); renderWallpapers(); });
 
 	$('startViewSelect').addEventListener('change', e => {

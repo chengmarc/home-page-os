@@ -60,5 +60,9 @@
 .landing-badges a { display: block; border-radius: 10px; }
 .landing-badges img { display: block; height: 46px; width: auto; }
 
-.landing-foot { margin-top: 40px; font-size: .78rem; color: rgba(255, 255, 255, .45); }
+.landing-langs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 40px; font-size: .9rem; }
+.landing-langs a { padding-block: 6px; color: rgba(255, 255, 255, .74); text-decoration: none; }
+.landing-langs a[aria-current] { color: #fff; font-weight: 600; }
+
+.landing-foot { margin-top: 24px; font-size: .78rem; color: rgba(255, 255, 255, .45); }
 .landing-foot a { color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 2px; }

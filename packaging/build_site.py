@@ -16,7 +16,8 @@ under assets/:
 Each page is src/index.html with every data-i18n text and data-i18n-*
 attribute filled in from i18n.js, as i18n.js itself does in the browser, and
 a head of its own: <title> and description from meta.title and
-meta.description, canonical, hreflang links to every language, og:locale.
+meta.description, canonical, hreflang links to every language, og:locale;
+and the phone page's links to every language.
 <html data-page-lang> makes the page open in its language (browserLanguage in
 i18n.js) unless the visitor picked another in Settings. Every page finds its
 files through <base href="assets/"> (in a language's folder, "../assets/"),
@@ -63,6 +64,23 @@ def read_strings() -> dict:
     if not strings.get('en'):
         raise SystemExit('build_site.py: found no strings in src/scripts/i18n.js')
     return strings
+
+
+def read_names() -> dict:
+    """LANGUAGES from i18n.js: each language in its own name."""
+    js = (SRC / 'scripts' / 'i18n.js').read_text(encoding='utf-8')
+    line = re.search(r'^const LANGUAGES = \{(.*)\};$', js, re.M)
+    if not line:
+        raise SystemExit('build_site.py: found no LANGUAGES in src/scripts/i18n.js')
+    return dict(re.findall(r"'([\w-]+)': '([^']+)'", line.group(1)))
+
+
+def language_links(strings: dict, lang: str) -> str:
+    """The phone page's links to every language's page. English is /en/, not /: / opens in the browser's language.
+    Relative to assets/, where every page's links start (<base>)."""
+    names = read_names()
+    return ''.join(f'<a href="../{code}/" hreflang="{code}" lang="{code}"'
+                   + (' aria-current="page"' if code == lang else '') + f'>{names[code]}</a>' for code in strings)
 
 
 def url(lang: str) -> str:
@@ -127,6 +145,7 @@ def page(src_html: str, strings: dict, lang: str, at: str) -> str:
     sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{canonical}">' + alternates)
     sub(r'<meta property="og:type" content="website">', '<meta property="og:type" content="website">' + locales)
     sub(r'"inLanguage": "[^"]*"', f'"inLanguage": "{lang}"')
+    sub(r'(?<=data-i18n-aria="settings.languageTitle">)(?=</nav>)', language_links(strings, lang))
     return html
 
 

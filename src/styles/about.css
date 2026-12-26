@@ -81,8 +81,8 @@
 .about-panel .about-specs dt { font-weight: 600; color: var(--color-name); white-space: nowrap; }
 .about-panel .about-specs dd { color: var(--color-body); white-space: nowrap; }
 .about-panel .about-legal { margin-top: 12px; font-size: 0.72rem; color: var(--color-subtitle); }
-.about-panel .about-legal a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 2px; transition: color 0.15s ease, text-decoration-color 0.15s ease; }
-.about-panel .about-legal a:hover { color: var(--color-name); text-decoration-color: currentColor; }
+.about-panel .about-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; transition: color 0.15s ease; }
+.about-panel .about-legal a:hover { color: var(--color-name); }
 
 /* Where to get it: a small label over the store badges. */
 .about-panel .about-get { display: flex; flex-direction: column; gap: 14px; }
