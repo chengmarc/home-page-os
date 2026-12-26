@@ -92,10 +92,13 @@
        bottom right" puts the 50% line through those corners on any shape. */
     --glass-rim: linear-gradient(to bottom right,
         var(--w-90), var(--w-62) 38%, var(--w-12) 50%, var(--w-35) 62%, var(--w-55));
-    /* Window shadow, measured from macOS 26/27: about 30% just below the
-       window, gone some 60px out, with a hairline to hold the edge. */
-    --shadow-window: 0 0 0 0.5px var(--k-30), 0 2px 8px var(--k-15),
-                     0 22px 60px var(--k-35);
+    /* A window's rim is the same light, fainter: at full strength round so
+       large a pane it reads as a bevel, and the window as a thick slab. */
+    --glass-rim-window: linear-gradient(to bottom right,
+        var(--w-62), var(--w-35) 38%, var(--w-12) 50%, var(--w-15) 62%, var(--w-24));
+    /* Window shadow: one wide, soft shadow, and a hairline to hold the edge.
+       No tight shadow close to the edge, which would also look like thickness. */
+    --shadow-window: 0 0 0 0.5px rgba(0,0,0,0.20), 0 18px 50px rgba(0,0,0,0.28);
 
     /* Accents */
     --tl-red:   #ff5f57;
@@ -166,6 +169,7 @@ body::after {
             mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     pointer-events: none;
 }
+.window-glass::after, .welcome-card::after { padding: 1px; background: var(--glass-rim-window); }
 
 /* macOS traffic lights — glyphs reveal on hover over the cluster */
 .traffic-lights { display: flex; align-items: center; gap: 10px; margin-right: 10px; flex-shrink: 0; }

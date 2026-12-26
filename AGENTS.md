@@ -14,6 +14,7 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
   (`homepage_url`), the author's name always underlined in the About window, and the code and styling behind the phone
   page's language links, which only the website shows. Also the light on the glass's rim, which now falls from the top
   left (`--glass-rim` in `styles/base.css`), and a dock with less blur, so the wallpaper's texture shows through.
+  Windows look thinner: a fainter rim (`--glass-rim-window`) and a softer shadow without the tight one at the edge.
 - Keep the `version` in `packaging/manifest.json` and `#aboutVersion` in `src/index.html` in sync;
   `python packaging/build.py` fails if they differ.
 
