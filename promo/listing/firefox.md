@@ -32,6 +32,10 @@ Leave blank: optional, and anything here is shown publicly.
 
 https://home.chengmarc.com/
 
+### License
+
+Apache License 2.0
+
 ## Images
 
 ### Add-on icon (128x128)

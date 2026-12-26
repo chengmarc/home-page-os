@@ -10,9 +10,9 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
 | Edge Add-ons | 2.1.1, unreleased | 2.1.0 | 2.0.1 |
 | Firefox Add-ons | 2.1.1, unreleased | 2.1.0 | 2.1.0 |
 
-- 2.1.1 holds, since 2.1.0: the website as the extension's home page (`homepage_url`), the author's name always
-  underlined in the About window, and the code and styling behind the phone page's language links, which only the
-  website shows.
+- 2.1.1 holds, since 2.1.0: the Apache 2.0 license (was CC0), the website as the extension's home page
+  (`homepage_url`), the author's name always underlined in the About window, and the code and styling behind the phone
+  page's language links, which only the website shows.
 - Keep the `version` in `packaging/manifest.json` and `#aboutVersion` in `src/index.html` in sync;
   `python packaging/build.py` fails if they differ.
 
@@ -28,16 +28,13 @@ If the current version is already marked unreleased, don't bump again; add the c
 website, not a release: a change only there needs no bump. Never rebuild a released version's package from changed code
 under the same number.
 
+## License
+
+Settled by the user on 2026-12-26: `LICENSE` and `README.md` are final. Don't raise licensing, credits or the wallpapers
+again.
+
 ## To do
 
-- **License, for the next release** (put off by the user on 2026-12-25). The repo is CC0 and says "free and open
-  source" (`LICENSE`, GitHub, the site's description and JSON-LD, awesome-chrome, awesome-startpage #59), but these say
-  "All rights reserved": the About window and the phone page's footer (`about.rights` in `i18n.js`, every language),
-  and the license field on Firefox Add-ons. Recommended, not decided: keep CC0 and change those three, since what was
-  published as CC0 stays so and awesome-startpage takes only open source. Also:
-  - `LICENSE` makes no exception for `src/wallpapers/`, which can't be released as CC0 (see "Risks" below).
-  - `src/fonts/` lacks DM Sans's license text, which the SIL OFL requires (Koi Pond has it: `OFL-DMSans.txt`).
-  - The README and `promo/listing/firefox.md` don't name the license.
 - **Awesome lists.** Checked on 2026-12-25. Nothing is submitted without the user's approval, and with no Claude
   attribution in the commits, PRs or issues, by the user's decision for Koi Pond.
   - Listed: xyNNN/awesome-chrome, under Productivity (#227, links updated in #346).
@@ -127,5 +124,3 @@ Still open:
 
 - Say "macOS-style" or "inspired by macOS", never anything implying Apple made or endorses it ("macOS" is Apple's
   trademark; stores check this).
-- `src/wallpapers/` holds what look like Apple's own macOS wallpapers (El Capitan to Tahoe), which are copyrighted.
-  More exposure means more risk; the user decides what to do about them, and they should not be used in promotion.
