@@ -1,5 +1,5 @@
 dist/
 build/
 __pycache__/
-/promo/out/
+promo/out/
 .wrangler/

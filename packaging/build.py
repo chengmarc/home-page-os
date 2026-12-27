@@ -1,8 +1,8 @@
 """Package the site as a New Tab browser extension.
 
-The extension ships the exact same src/ (index.html included) as the website —
-this script only adds a manifest, its translations (_locales/) and icons, then
-zips one package per store:
+The extension ships the same src/ (index.html included) as the website, without
+site/, the website's own. This script only adds a manifest, its translations
+(_locales/) and icons, then zips one package per store:
 
     dist/home-page-os-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
     dist/home-page-os-firefox-<ver>.zip     Firefox Add-ons (AMO)
@@ -39,10 +39,10 @@ GECKO = {
     'data_collection_permissions': {'required': ['bookmarksInfo']},
 }
 
-# Files in src/ that only the website needs (build_site.py): search engines
-# and link previews read them from home.chengmarc.com, the phone landing page
-# shows screenshot.jpg, and a new tab page has no use for them.
-WEB_ONLY = {'robots.txt', 'og-image.jpg', 'screenshot.jpg'}
+# The folder in src/ that only the website needs (build_site.py): what search
+# engines, link previews, the phone landing page, the README and posts
+# elsewhere show. A new tab page has no use for it.
+WEB_ONLY = 'site'
 
 # Firefox opens new windows on the homepage, not the new tab page, so
 # chrome_url_overrides alone only covers new tabs. Pointing the homepage at the
@@ -73,7 +73,7 @@ def stage(target: str, manifest: dict) -> Path:
     # website's SEO title.
     html = (SRC / 'index.html').read_text(encoding='utf-8')
     html = re.sub(r'<title>.*?</title>', '<title>New Tab</title>', html, count=1)
-    shutil.copytree(SRC, out / 'src', ignore=lambda folder, names: WEB_ONLY & set(names) if Path(folder) == SRC else set())
+    shutil.copytree(SRC, out / 'src', ignore=lambda folder, names: {WEB_ONLY} if Path(folder) == SRC else set())
     (out / 'src' / 'index.html').write_text(html, encoding='utf-8')
 
     shutil.copytree(PACKAGING / 'icons', out / 'icons')

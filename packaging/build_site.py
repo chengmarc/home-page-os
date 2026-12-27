@@ -11,7 +11,7 @@ under assets/:
         zh-CN/  es/  ja/  de/  fr/  pt-BR/  ru/
         robots.txt          crawlers look for it at the root only
         sitemap.xml         every page with its alternates
-        assets/             styles/, scripts/, wallpapers/, images… as in src/
+        assets/             styles/, scripts/, wallpapers/, site/… as in src/
 
 Each page is src/index.html with every data-i18n text and data-i18n-*
 attribute filled in from i18n.js, as i18n.js itself does in the browser, and
@@ -40,8 +40,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = ROOT / 'dist' / 'site'
 ASSETS = SITE / 'assets'
-# Files that stay at the root of the site rather than under assets/.
-AT_ROOT = {'robots.txt'}
+# What goes elsewhere than under assets/: the page, written per language, and robots.txt, at the root.
+ROBOTS = SRC / 'site' / 'robots.txt'
+ELSEWHERE = {SRC / 'index.html', ROBOTS}
 ORIGIN = 'https://home.chengmarc.com'
 
 # Open Graph wants a territory with each language.
@@ -168,9 +169,8 @@ def main() -> None:
     src_html = (SRC / 'index.html').read_text(encoding='utf-8')
 
     shutil.rmtree(SITE, ignore_errors=True)
-    shutil.copytree(SRC, ASSETS, ignore=lambda folder, names: ({'index.html'} | AT_ROOT) & set(names) if Path(folder) == SRC else set())
-    for name in AT_ROOT:
-        shutil.copy2(SRC / name, SITE / name)
+    shutil.copytree(SRC, ASSETS, ignore=lambda folder, names: {n for n in names if Path(folder, n) in ELSEWHERE})
+    shutil.copy2(ROBOTS, SITE)
     pages = [('en', '')] + [(code, code) for code in strings]   # English twice: / and /en/
     for lang, at in pages:
         out = SITE / at / 'index.html'

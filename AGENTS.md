@@ -14,6 +14,7 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
   (`homepage_url`), the author's name always underlined in the About window, and the code and styling behind the phone
   page's language links, which only the website shows. Also the light on the glass's rim, which now falls from the top
   left (`--glass-rim` in `styles/base.css`), and a dock with less blur, so the wallpaper's texture shows through.
+  The store badges are `badges/chrome.svg` and so on, were `badges/badge-chrome.svg`.
   Windows look thinner: a fainter rim (`--glass-rim-window`) and a softer shadow without the tight one at the edge.
 - Keep the `version` in `packaging/manifest.json` and `#aboutVersion` in `src/index.html` in sync;
   `python packaging/build.py` fails if they differ.
@@ -32,7 +33,8 @@ under the same number.
 
 ## To do
 
-- **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO direction" below. No changes made to the site yet.
+- **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO direction"
+  below, with what's done and what's open.
 - **Outreach.** Find YouTubers and other content creators who might cover Home Page OS, and draft a message to each.
   The agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
   user's approval.
@@ -95,11 +97,10 @@ In order of priority:
 
 ### Found in the audit (2026-12-21)
 
-Fixed on 2026-12-21: the broken `og:image` and JSON-LD images (now `src/og-image.jpg`, written by
+Fixed on 2026-12-21: the broken `og:image` and JSON-LD images (now `src/site/social-preview.jpg`, written by
 `promo/generator/render.py`), `robots.txt` with a `Sitemap:` line, `sitemap.xml`, a descriptive `<title>` and
-description led by the macOS look, `og:site_name`, `alternateName`, the keywords tag removed. `robots.txt`,
-`sitemap.xml`, `og-image.jpg` and `screenshot.jpg` are web-only: `WEB_ONLY` in `packaging/build.py` keeps them out of
-the extension.
+description led by the macOS look, `og:site_name`, `alternateName`, the keywords tag removed. What only the website, the
+README and posts elsewhere need is in `src/site/`, which `packaging/build.py` leaves out of the extension.
 
 Also on 2026-12-21, by the user's decision: **on a phone, the website is a marketing page, not the app**
 (`styles/landing.css`, the `<main class="landing">` block in `index.html`, `landing.*` strings in `i18n.js`). Google
@@ -110,8 +111,8 @@ the page's only `<h1>`.
 Language pages (2026-12-21): the website is built, not served from `src/` directly. `packaging/build_site.py`
 builds `dist/site/` (not in git): a page per language (`/`, `/en/`, `/zh-CN/`, `/es/`…) with its words, `<title>`,
 description, canonical and `hreflang` already in the HTML, `robots.txt` and `sitemap.xml` at the root, and every
-other file of `src/` under `assets/` (the pages use a relative `<base href>`, so `dist/site/` also opens from disk). `src/` itself stays flat, shared by
-the extension and the site; the user considered and declined Koi Pond's `extension/` `shared/` `site/` split, since
+other file of `src/` under `assets/` (the pages use a relative `<base href>`, so `dist/site/` also opens from disk). Apart from `src/site/`, the website's
+own pictures and `robots.txt`, `src/` stays flat, shared by the extension and the site; the user considered and declined Koi Pond's `extension/` `shared/` `site/` split, since
 here both use the same page. `src/index.html` and `i18n.js` stay the single source (the user insisted on this);
 never commit generated pages. Page titles and descriptions are the `meta.title` and `meta.description` strings in
 `i18n.js`. `/en/` exists by the user's choice; its canonical is `/`. Workers Builds runs the script before deploying

@@ -1,0 +1,40 @@
+/* The look the designed images share (promo.html, portfolio.html): the app icon's gradient, and the desktop as a screen
+   with a window of the OS itself on it. */
+@font-face { font-family: 'DM Sans'; font-weight: 300 700; src: url('../../src/fonts/dm-sans-latin.woff2') format('woff2'); }
+* { margin: 0; box-sizing: border-box; }
+body { position: relative; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #fff; }
+
+/* Text in the app icon's gradient, lightened to read on the dark. */
+.brand { background: linear-gradient(90deg, #a79fff, #ff7cbc 55%, #ffb07a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* The desktop. */
+.screen { position: absolute; overflow: hidden; }
+.screen img { display: block; width: 100%; }
+
+/* The message, as a window of the OS itself: the window glass, rim, shadow
+   and traffic lights from styles/base.css, then the text and an arrow. On
+   two lines, so it can be big. Everything in it is sized from the text, so
+   each tile sets only its font size. It sits a little above the middle of
+   the desktop, where the eye takes the middle to be, between the menu bar
+   and the dock. */
+.pill {
+    position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+    display: inline-flex; align-items: center; gap: .55em;
+    padding: 1.36em .86em .73em 1.05em; border-radius: .73em;   /* the top padding is the title bar */
+    line-height: 1.12; text-align: center;
+    color: #1d1d1f; font-weight: 700; letter-spacing: -.005em;
+    white-space: nowrap;
+    background: rgba(248, 248, 250, .65);
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .5);
+    box-shadow: 0 0 0 .5px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .15),
+                0 14px 36px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+.lights { position: absolute; top: .5em; left: .55em; display: flex; gap: .35em; }
+.lights i { width: .5em; height: .5em; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18); }
+.lights i:nth-child(1) { background: #ff5f57; }
+.lights i:nth-child(2) { background: #febc2e; }
+.lights i:nth-child(3) { background: #28c840; }
+/* The arrow: a white arrow on a filled blue circle, in the system blue, as
+   macOS draws its filled symbols. */
+.arrow { width: 1.95em; height: 1.95em; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(10, 132, 255, .35)); }

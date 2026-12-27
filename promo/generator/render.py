@@ -1,7 +1,7 @@
 """Render every designed image of the extension from the live page, into
 promo/out/, by where each goes.
 
-    pip install playwright && playwright install chromium
+    pip install playwright pillow && playwright install chromium
     python promo/generator/render.py [--no-store]
 
 Writes, from src/index.html, the images the three stores share (none kept in git):
@@ -14,23 +14,20 @@ and the promo tiles, laid out by promo.html around a desktop captured here:
     promo/out/store/promo-1400x560.png   the marquee: the pitch, beside screenshot 1 with the same window
     promo/out/social-preview.png         GitHub's preview of the repository, uploaded in its
                                          Settings: the marquee's layout at 1280x640
-    src/og-image.jpg                     the same, as the site's link preview (og:image);
-                                         web only, the extension build leaves it out
-    src/screenshot.jpg                   screenshot 1 at 960x600, for the website's phone
-                                         landing page (web only too; needs Pillow)
 and portfolio.html's square tile for a job profile's portfolio:
     promo/out/portfolio.png              1080x1080, screenshot 1 with the same window
-and copies the screenshots into docs/screenshots/, which git keeps: the README
-shows them.
+and, into src/site/, which git keeps, what the README, the website and posts elsewhere show:
+    social-preview.jpg                   the social preview, as the site's link preview (og:image)
+    screenshots/1-desktop.jpg…           the screenshots; the first is also on the site's phone page
+    app-icon.png, badges/*.png           the icon and the store badges, for places that can't show SVG
 
-With --no-store, only the social preview and the portfolio tile, from the
-screenshot 1 in docs/screenshots/, in a few seconds.
+With --no-store, everything but the screenshots and the stores' tiles, in a few
+seconds, from the screenshot 1 already in promo/out/store/.
 
 Every capture starts from a fresh profile, in English, with the clock stopped
 at 09:41. The country chip shows, as it does by default, but with a made-up
 answer (the United States), so your own country never ends up in a store
-image. The
-page acts as the extension (its APIs stubbed), so Settings shows Browser Sync
+image. The page acts as the extension (its APIs stubbed), so Settings shows Browser Sync
 and the welcome window can appear. Site icons come from the network, as for a
 visitor; offline, the gray placeholder shows.
 
@@ -40,14 +37,16 @@ import base64
 import json
 import os
 import sys
+from io import BytesIO
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
 STORE = ROOT / 'promo' / 'out' / 'store'
-README_SHOTS = ROOT / 'docs' / 'screenshots'
+SITE = ROOT / 'src' / 'site'
 
 SCREENSHOT = (1280, 800)
 # (file, wallpaper id from settings.js, what's open)
@@ -173,14 +172,27 @@ def promo(browser, out, layout, size, desktop_png, jpeg=None):
     print('wrote ' + out)
 
 
-def site_screenshot(png):
-    """Screenshot 1 at 960x600 as src/screenshot.jpg, for the website's phone
-    landing page and its structured data (web only, like og-image.jpg)."""
-    from io import BytesIO
-    from PIL import Image
-    Image.open(BytesIO(png)).convert('RGB').resize((960, 600), Image.LANCZOS).save(
-        ROOT / 'src' / 'screenshot.jpg', quality=80, optimize=True, progressive=True)
-    print('wrote src/screenshot.jpg')
+def site_screenshot(name, png):
+    """A screenshot as a JPEG in src/site/screenshots/: screenshot-1-desktop.png is 1-desktop.jpg."""
+    out = SITE / 'screenshots' / (Path(name).stem.removeprefix('screenshot-') + '.jpg')
+    Image.open(BytesIO(png)).convert('RGB').save(out, quality=82, optimize=True, progressive=True)
+    print('wrote ' + out.relative_to(ROOT).as_posix())
+
+
+def site_png(browser, svg, height):
+    """An SVG of src/ as a PNG in src/site/, `height` pixels tall."""
+    page = browser.new_page()
+    page.goto((ROOT / 'src' / svg).as_uri())
+    ratio = page.evaluate('(b => b.width / b.height)(document.documentElement.viewBox.baseVal)')
+    width = round(height * ratio)
+    page.set_viewport_size({'width': width, 'height': height})
+    source = 'data:image/svg+xml;base64,' + base64.b64encode((ROOT / 'src' / svg).read_bytes()).decode()
+    page.goto('about:blank')
+    page.set_content(f'<body style="margin:0"><img src="{source}" width="{width}" height="{height}" style="display:block"></body>')
+    out = (SITE / svg).with_suffix('.png')
+    page.screenshot(path=str(out), omit_background=True)
+    page.close()
+    print('wrote ' + out.relative_to(ROOT).as_posix())
 
 
 def page_shot(browser, out, page_name, size):
@@ -200,24 +212,26 @@ def main():
     no_store = '--no-store' in sys.argv[1:]
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
+        first = STORE / SHOTS[0][0]
         if no_store:
-            shots = {'screenshot-1-desktop.png': (README_SHOTS / 'screenshot-1-desktop.png').read_bytes()}
+            if not first.is_file():
+                raise SystemExit(f'No {first.relative_to(ROOT).as_posix()} yet: run render.py without --no-store once.')
         else:
-            shots = {}
             STORE.mkdir(parents=True, exist_ok=True)
-            README_SHOTS.mkdir(parents=True, exist_ok=True)
             for name, wallpaper, open_ in SHOTS:
-                shots[name] = capture(browser, SCREENSHOT, wallpaper, open_)
-                (STORE / name).write_bytes(shots[name])
-                (README_SHOTS / name).write_bytes(shots[name])
-                print('wrote promo/out/store/' + name + ', docs/screenshots/' + name)
-            site_screenshot(shots['screenshot-1-desktop.png'])
+                png = capture(browser, SCREENSHOT, wallpaper, open_)
+                (STORE / name).write_bytes(png)
+                print('wrote promo/out/store/' + name)
+                site_screenshot(name, png)
             tile_desktop = capture(browser, TILE_DESKTOP, 'high-sierra', show_country=False)
             promo(browser, 'promo/out/store/promo-440x280.png', 'small', (440, 280), tile_desktop)
-            promo(browser, 'promo/out/store/promo-1400x560.png', 'marquee', (1400, 560), shots['screenshot-1-desktop.png'])
-        promo(browser, 'promo/out/social-preview.png', 'social', (1280, 640), shots['screenshot-1-desktop.png'],
-              jpeg='src/og-image.jpg')
+            promo(browser, 'promo/out/store/promo-1400x560.png', 'marquee', (1400, 560), first.read_bytes())
+        promo(browser, 'promo/out/social-preview.png', 'social', (1280, 640), first.read_bytes(),
+              jpeg='src/site/social-preview.jpg')
         page_shot(browser, 'promo/out/portfolio.png', 'portfolio.html', (1080, 1080))
+        site_png(browser, 'app-icon.svg', 180)
+        for badge in ('chrome', 'firefox', 'edge'):
+            site_png(browser, f'badges/{badge}.svg', 50)
         browser.close()
 
 
