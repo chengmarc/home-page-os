@@ -19,7 +19,6 @@ and portfolio.html's square tile for a job profile's portfolio:
 and, into src/site/, which git keeps, what the README, the website and posts elsewhere show:
     social-preview.jpg                   the social preview, as the site's link preview (og:image)
     screenshots/1-desktop.jpg…           the screenshots; the first is also on the site's phone page
-    app-icon.png, badges/*.png           the icon and the store badges, for places that can't show SVG
 
 With --no-store, everything but the screenshots and the stores' tiles, in a few
 seconds, from the screenshot 1 already in promo/out/store/.
@@ -179,22 +178,6 @@ def site_screenshot(name, png):
     print('wrote ' + out.relative_to(ROOT).as_posix())
 
 
-def site_png(browser, svg, height):
-    """An SVG of src/ as a PNG in src/site/, `height` pixels tall."""
-    page = browser.new_page()
-    page.goto((ROOT / 'src' / svg).as_uri())
-    ratio = page.evaluate('(b => b.width / b.height)(document.documentElement.viewBox.baseVal)')
-    width = round(height * ratio)
-    page.set_viewport_size({'width': width, 'height': height})
-    source = 'data:image/svg+xml;base64,' + base64.b64encode((ROOT / 'src' / svg).read_bytes()).decode()
-    page.goto('about:blank')
-    page.set_content(f'<body style="margin:0"><img src="{source}" width="{width}" height="{height}" style="display:block"></body>')
-    out = (SITE / svg).with_suffix('.png')
-    page.screenshot(path=str(out), omit_background=True)
-    page.close()
-    print('wrote ' + out.relative_to(ROOT).as_posix())
-
-
 def page_shot(browser, out, page_name, size):
     """A page beside this script at `size`, saved at `out` (relative to the repository)."""
     width, height = size
@@ -229,9 +212,6 @@ def main():
         promo(browser, 'promo/out/social-preview.png', 'social', (1280, 640), first.read_bytes(),
               jpeg='src/site/social-preview.jpg')
         page_shot(browser, 'promo/out/portfolio.png', 'portfolio.html', (1080, 1080))
-        site_png(browser, 'app-icon.svg', 180)
-        for badge in ('chrome', 'firefox', 'edge'):
-            site_png(browser, f'badges/{badge}.svg', 50)
         browser.close()
 
 
