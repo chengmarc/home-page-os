@@ -16,8 +16,19 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
   left (`--glass-rim` in `styles/base.css`), and a dock with less blur, so the wallpaper's texture shows through.
   The store badges are `badges/chrome.svg` and so on, were `badges/badge-chrome.svg`.
   Windows look thinner: a fainter rim (`--glass-rim-window`) and a softer shadow without the tight one at the edge.
-- Keep the `version` in `packaging/manifest.json` and `#aboutVersion` in `src/index.html` in sync;
-  `python packaging/build.py` fails if they differ.
+
+## To release
+
+1. Set the version in `packaging/manifest.json` and in `#aboutVersion` in `src/index.html`, then run
+   `python packaging/build.py`.
+2. Try `build/chrome/` (Load unpacked) and the Firefox zip (`about:debugging`, Load Temporary Add-on) in a new tab.
+3. If the look changed, run `python promo/generator/render.py`, and commit what it changes in `src/site/`.
+4. Upload the zips in `dist/`: the Chrome one to Chrome and Edge, the Firefox one to Firefox. Each store's fields are in
+   `promo/listing/`, the images in `promo/out/store/`.
+5. Update the table above.
+
+A push to main publishes the website. Everything in `src/site/` is then at `https://home.chengmarc.com/assets/site/`, for
+posts elsewhere.
 
 ## When the release package changes
 
