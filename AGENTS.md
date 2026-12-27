@@ -15,6 +15,7 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
   page's language links, which only the website shows. Also the light on the glass's rim, which now falls from the top
   left (`--glass-rim` in `styles/base.css`), and a dock with less blur, so the wallpaper's texture shows through.
   The store badges are `badges/chrome.svg` and so on, were `badges/badge-chrome.svg`.
+  The website opens with the About window on every load; the extension doesn't.
   Windows look thinner: a fainter rim (`--glass-rim-window`) and a softer shadow without the tight one at the edge.
 
 ## To release

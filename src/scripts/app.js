@@ -48,6 +48,8 @@ setupAboutPanel();
 setupSettings(applyConfig);
 setupSync(applyConfig, firstRun);
 [$('allAppsScroll'), $('settingsBody')].forEach(attachScrollbar);
+// Every visit to the website opens with About; not a new tab in the extension, nor the page opened from disk.
+if (!EXT_API && location.protocol.startsWith('http')) openWindow('about');
 if (settings.startView === 'allApps') openAllApps();   // under the boot splash, so it's there when that lifts
 
 // ─────────────────────────────────────────────────────────────────────
