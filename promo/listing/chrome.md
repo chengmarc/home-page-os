@@ -26,8 +26,8 @@ packaging/icons/icon-128.png
 
 ```text
 promo/out/store/<language>/screenshot-1-desktop.png
-promo/out/store/<language>/screenshot-2-apps.png
-promo/out/store/<language>/screenshot-3-welcome.png
+promo/out/store/<language>/screenshot-2-welcome.png
+promo/out/store/<language>/screenshot-3-apps.png
 ```
 
 Each language into its own listing: `en`, `es`, `fr`, `pt-BR`, `de`, `ru`, `zh-CN`, `ja`. The English ones also go in as the global

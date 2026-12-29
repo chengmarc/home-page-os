@@ -7,8 +7,8 @@ promo/out/, by where each goes.
 Writes, from src/index.html, the images for the three stores (none kept in git). The screenshots, in each language
 of src/scripts/i18n.js, with the page in that language (<language> is en, es, fr…):
     promo/out/store/<language>/screenshot-1-desktop.png    1280x800, High Sierra, the desktop
-    promo/out/store/<language>/screenshot-2-apps.png       1280x800, Tahoe, All Apps open
-    promo/out/store/<language>/screenshot-3-welcome.png    1280x800, El Capitan, the welcome window: keep in sync?
+    promo/out/store/<language>/screenshot-2-welcome.png    1280x800, El Capitan, the welcome window: keep in sync?
+    promo/out/store/<language>/screenshot-3-apps.png       1280x800, Tahoe, All Apps open
 and the promo tiles, in English, laid out by promo.html around a desktop captured here:
     promo/out/store/promo-440x280.png    the store's search tile: the whole desktop, on
                                          High Sierra, with the "Synced" window
@@ -53,8 +53,8 @@ SCREENSHOT = (1280, 800)
 # (file, wallpaper id from settings.js, what's open)
 SHOTS = [
     ('screenshot-1-desktop.png',  'high-sierra', None),
-    ('screenshot-2-apps.png',     'tahoe',       'apps'),
-    ('screenshot-3-welcome.png',  'el-capitan',  'welcome'),
+    ('screenshot-2-welcome.png',  'el-capitan',  'welcome'),
+    ('screenshot-3-apps.png',     'tahoe',       'apps'),
 ]
 
 # The search tile's desktop: the sample desktop on High Sierra, captured at the

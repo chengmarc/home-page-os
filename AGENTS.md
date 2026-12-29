@@ -30,7 +30,7 @@ A version moves from left to right. Checked on 2026-12-29; update the table at e
 4. Upload the zips in `dist/`: the Chrome one to Chrome and Edge, the Firefox one to Firefox. Each store's fields are in
    `promo/listing/`, the images in `promo/out/store/`. Chrome and Edge take screenshots per language
    (`promo/out/store/<language>/`); Firefox takes one set, with captions per language. Before uploading, check that
-   every language's screenshot 2 has the same site icons: they come from the network, and a slow one is swapped for another.
+   every language's screenshot 3 has the same site icons: they come from the network, and a slow one is swapped for another.
 5. Update the table above.
 
 A push to main publishes the website. Everything in `src/site/` is then at `https://home.chengmarc.com/assets/site/`, for

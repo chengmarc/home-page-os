@@ -9,8 +9,8 @@
   <h1>Home Page OS - Desktop in a Single HTML Page</h1>
 
   <a href="https://www.youtube.com/watch?v=Iywpic9ch38"><img src="src/site/screenshots/1-desktop.jpg"></a>
-  <img src="src/site/screenshots/2-apps.jpg">
-  <img src="src/site/screenshots/3-welcome.jpg">
+  <img src="src/site/screenshots/2-welcome.jpg">
+  <img src="src/site/screenshots/3-apps.jpg">
 
 </div>
 
