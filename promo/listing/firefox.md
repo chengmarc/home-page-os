@@ -1,10 +1,25 @@
 # Firefox Add-ons
 
+Firefox reads a package's languages only when the add-on is first created, and this one was created without any, so a new
+version changes no words here. `python3 promo/firefox_listing.py` shows what would change in the name, summary,
+description and captions, in every language; with `--send` it fills them in.
+
 ## Describe Add-on
 
 ### Name
 
-`appName` in `packaging/_locales/<language>/messages.json`, each language into its own listing.
+`appName` in `packaging/_locales/<language>/messages.json`, each language into its own listing. Firefox takes 50
+characters at most, so these languages have a shorter one here:
+
+#### Shorter names
+
+```text
+es-ES = Home Page OS: tus marcadores en un escritorio
+fr = Home Page OS : vos favoris sur un bureau
+pt-BR = Home Page OS: seus favoritos na área de trabalho
+de = Home Page OS: Lesezeichen-Desktop im neuen Tab
+ru = Home Page OS: рабочий стол для закладок
+```
 
 ### Add-on URL
 
@@ -46,9 +61,9 @@ packaging/icons/icon-128.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/en/screenshot-1-desktop.png
-promo/out/store/en/screenshot-2-welcome.png
-promo/out/store/en/screenshot-3-apps.png
+promo/out/store/en/screenshot-1-en.png
+promo/out/store/en/screenshot-2-en.png
+promo/out/store/en/screenshot-3-en.png
 ```
 
 One set for every language: Firefox can't localize the pictures, only their captions.

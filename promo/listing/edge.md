@@ -42,6 +42,9 @@ promo/out/store/logo-300x300.png
 
 ### Small promotional tile (440x280)
 
+Edge takes both tiles per language (Chrome doesn't). By the user's choice they stay in English: Duplicate copies one to
+every language.
+
 ```text
 promo/out/store/promo-440x280.png
 ```
@@ -49,9 +52,9 @@ promo/out/store/promo-440x280.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/<language>/screenshot-1-desktop.png
-promo/out/store/<language>/screenshot-2-welcome.png
-promo/out/store/<language>/screenshot-3-apps.png
+promo/out/store/<language>/screenshot-1-<language>.png
+promo/out/store/<language>/screenshot-2-<language>.png
+promo/out/store/<language>/screenshot-3-<language>.png
 ```
 
 Each language into its own listing: `en`, `es`, `fr`, `pt-BR`, `de`, `ru`, `zh-CN`, `ja`.

@@ -6,9 +6,9 @@ promo/out/, by where each goes.
 
 Writes, from src/index.html, the images for the three stores (none kept in git). The screenshots, in each language
 of src/scripts/i18n.js, with the page in that language (<language> is en, es, fr…):
-    promo/out/store/<language>/screenshot-1-desktop.png    1280x800, High Sierra, the desktop
-    promo/out/store/<language>/screenshot-2-welcome.png    1280x800, El Capitan, the welcome window: keep in sync?
-    promo/out/store/<language>/screenshot-3-apps.png       1280x800, Tahoe, All Apps open
+    promo/out/store/<language>/screenshot-1-<language>.png    1280x800, High Sierra, the desktop
+    promo/out/store/<language>/screenshot-2-<language>.png    1280x800, El Capitan, the welcome window: keep in sync?
+    promo/out/store/<language>/screenshot-3-<language>.png    1280x800, Tahoe, All Apps open
 and the promo tiles, in English, laid out by promo.html around a desktop captured here:
     promo/out/store/promo-440x280.png    the store's search tile: the whole desktop, on
                                          High Sierra, with the "Synced" window
@@ -50,11 +50,11 @@ STORE = ROOT / 'promo' / 'out' / 'store'
 SITE = ROOT / 'src' / 'site'
 
 SCREENSHOT = (1280, 800)
-# (file, wallpaper id from settings.js, what's open)
+# In the stores' order: (the name in src/site/screenshots/, wallpaper id from settings.js, what's open)
 SHOTS = [
-    ('screenshot-1-desktop.png',  'high-sierra', None),
-    ('screenshot-2-welcome.png',  'el-capitan',  'welcome'),
-    ('screenshot-3-apps.png',     'tahoe',       'apps'),
+    ('1-desktop', 'high-sierra', None),
+    ('2-welcome', 'el-capitan',  'welcome'),
+    ('3-apps',    'tahoe',       'apps'),
 ]
 
 # The search tile's desktop: the sample desktop on High Sierra, captured at the
@@ -187,8 +187,8 @@ def promo(browser, out, layout, size, desktop_png, jpeg=None):
 
 
 def site_screenshot(name, png):
-    """A screenshot as a JPEG in src/site/screenshots/: screenshot-1-desktop.png is 1-desktop.jpg."""
-    out = SITE / 'screenshots' / (Path(name).stem.removeprefix('screenshot-') + '.jpg')
+    """A screenshot as a JPEG in src/site/screenshots/, such as 1-desktop.jpg."""
+    out = SITE / 'screenshots' / f'{name}.jpg'
     Image.open(BytesIO(png)).convert('RGB').save(out, quality=82, optimize=True, progressive=True)
     print('wrote ' + out.relative_to(ROOT).as_posix())
 
@@ -210,16 +210,21 @@ def launch(p):
     return p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
 
 
+def store_file(n, lang):
+    """Where a screenshot goes: its name says its language, so no two are alike once out of their folders."""
+    return STORE / lang / f'screenshot-{n}-{lang}.png'
+
+
 def screenshots(lang):
     """The store screenshots in `lang`, in a browser of its own; the English ones also go to src/site/."""
-    out = STORE / lang
-    out.mkdir(parents=True, exist_ok=True)
+    (STORE / lang).mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = launch(p)
-        for name, wallpaper, open_ in SHOTS:
+        for n, (name, wallpaper, open_) in enumerate(SHOTS, 1):
             png = capture(browser, SCREENSHOT, wallpaper, open_, lang=lang)
-            (out / name).write_bytes(png)
-            print(f'wrote promo/out/store/{lang}/{name}', flush=True)
+            out = store_file(n, lang)
+            out.write_bytes(png)
+            print('wrote ' + out.relative_to(ROOT).as_posix(), flush=True)
             if lang == 'en':
                 site_screenshot(name, png)
         browser.close()
@@ -227,7 +232,7 @@ def screenshots(lang):
 
 def main():
     no_store = '--no-store' in sys.argv[1:]
-    first = STORE / 'en' / SHOTS[0][0]
+    first = store_file(1, 'en')
     if not no_store:
         with ProcessPoolExecutor(WORKERS) as pool:
             list(pool.map(screenshots, LANGUAGES))

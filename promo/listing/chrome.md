@@ -25,9 +25,9 @@ packaging/icons/icon-128.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/<language>/screenshot-1-desktop.png
-promo/out/store/<language>/screenshot-2-welcome.png
-promo/out/store/<language>/screenshot-3-apps.png
+promo/out/store/<language>/screenshot-1-<language>.png
+promo/out/store/<language>/screenshot-2-<language>.png
+promo/out/store/<language>/screenshot-3-<language>.png
 ```
 
 Each language into its own listing: `en`, `es`, `fr`, `pt-BR`, `de`, `ru`, `zh-CN`, `ja`. The English ones also go in as the global
