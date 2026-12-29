@@ -6,9 +6,9 @@ A version moves from left to right. Checked on 2026-12-29; update the table at e
 
 | Store | 📁 In this folder | 📤 Submitted | 🌍 Public |
 |---|---|---|---|
-| Chrome Web Store | 2.1.1, unreleased | 2.1.0 | 2.1.0 |
-| Edge Add-ons | 2.1.1, unreleased | 2.1.0 | 2.0.1 |
-| Firefox Add-ons | 2.1.1, unreleased | 2.1.0 | 2.1.0 |
+| Chrome Web Store | 2.1.1 | 2.1.1 | 2.1.0 |
+| Edge Add-ons | 2.1.1 | 2.1.1 | 2.0.1 |
+| Firefox Add-ons | 2.1.1 | 2.1.1 | 2.1.1 |
 
 - 2.1.1 holds, since 2.1.0: the Apache 2.0 license (was CC0), the website as the extension's home page
   (`homepage_url`), the author's name always underlined in the About window, and the code and styling behind the phone
