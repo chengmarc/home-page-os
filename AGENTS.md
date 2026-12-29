@@ -2,7 +2,7 @@
 
 ## Release status
 
-A version moves from left to right. Checked on 2026-12-26; update the table at every step.
+A version moves from left to right. Checked on 2026-12-29; update the table at every step.
 
 | Store | 📁 In this folder | 📤 Submitted | 🌍 Public |
 |---|---|---|---|
@@ -17,6 +17,9 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
   The store badges are `badges/chrome.svg` and so on, were `badges/badge-chrome.svg`.
   The website opens with the About window on every load; the extension doesn't.
   Windows look thinner: a fainter rim (`--glass-rim-window`) and a softer shadow without the tight one at the edge.
+  The words in every language but English, and the store summaries, rewritten to read as native, not as translated
+  English; the languages in the user's order, in Settings too. The store name says what it is, in each language
+  (`appName`; no "macOS" in it, Apple's trademark); `short_name` stays Home Page OS.
 
 ## To release
 
@@ -25,7 +28,9 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
 2. Try `build/chrome/` (Load unpacked) and the Firefox zip (`about:debugging`, Load Temporary Add-on) in a new tab.
 3. If the look changed, run `python promo/generator/render.py`, and commit what it changes in `src/site/`.
 4. Upload the zips in `dist/`: the Chrome one to Chrome and Edge, the Firefox one to Firefox. Each store's fields are in
-   `promo/listing/`, the images in `promo/out/store/`.
+   `promo/listing/`, the images in `promo/out/store/`. Chrome and Edge take screenshots per language
+   (`promo/out/store/<language>/`); Firefox takes one set, with captions per language. Before uploading, check that
+   every language's screenshot 2 has the same site icons: they come from the network, and a slow one is swapped for another.
 5. Update the table above.
 
 A push to main publishes the website. Everything in `src/site/` is then at `https://home.chengmarc.com/assets/site/`, for
@@ -43,6 +48,11 @@ If the current version is already marked unreleased, don't bump again; add the c
 website, not a release: a change only there needs no bump. Never rebuild a released version's package from changed code
 under the same number.
 
+## Order of languages
+
+Wherever they are listed: English, Spanish, French, Portuguese, German, Russian, Chinese, Japanese (the user's order, as
+in Koi Pond). Settings, the website's links and the sitemap follow `src/scripts/i18n.js`.
+
 ## To do
 
 - **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO direction"
@@ -53,7 +63,7 @@ under the same number.
 
 ## PRs
 
-To awesome lists. Checked on 2026-12-26; update the table when one changes. Nothing is submitted without the user's
+To awesome lists. Checked on 2026-12-29; update the table when one changes. Nothing is submitted without the user's
 approval, and commits, PRs and issues there carry no Claude attribution, by the user's decision.
 
 | List                                | PR         | Status                                                 |
@@ -80,7 +90,8 @@ In order of priority:
    hundreds of others), so do not compete there head-on.
 2. **A whole OS in one HTML page.** The secondary angle. It speaks to developers and tinkerers, who share and link
    on their own, which is how discovery without outreach happens.
-3. **Privacy: no account, nothing leaves the browser.** Third. Many small no-account new tab extensions already say
+3. **Privacy: no account, everything saved in the browser.** Never "nothing leaves the browser": links' addresses go to
+   icon services (`promo/listing/PRIVACY.md`). Third. Many small no-account new tab extensions already say
    this, so it supports the other two rather than standing alone.
 
 ### Competitors (as of 2026-12)
@@ -121,7 +132,7 @@ narrow extension window keeps the icon grid (`html.is-ext`, set in `util.js`). "
 the page's only `<h1>`.
 
 Language pages (2026-12-21): the website is built, not served from `src/` directly. `packaging/build_site.py`
-builds `dist/site/` (not in git): a page per language (`/`, `/en/`, `/zh-CN/`, `/es/`…) with its words, `<title>`,
+builds `dist/site/` (not in git): a page per language (`/`, `/en/`, `/es/`, `/fr/`…) with its words, `<title>`,
 description, canonical and `hreflang` already in the HTML, `robots.txt` and `sitemap.xml` at the root, and every
 other file of `src/` under `assets/` (the pages use a relative `<base href>`, so `dist/site/` also opens from disk). Apart from `src/site/`, the website's
 own pictures and `robots.txt`, `src/` stays flat, shared by the extension and the site; the user considered and declined Koi Pond's `extension/` `shared/` `site/` split, since

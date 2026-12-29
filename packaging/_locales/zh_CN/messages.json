@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Home Page OS",
-    "description": "The extension's name; a brand, the same in every language."
+    "message": "Home Page OS：新标签页上的书签桌面",
+    "description": "The store name: the brand, then what it is; at most 75 characters."
   },
   "appDescription": {
-    "message": "你唯一需要的主页。从浏览器同步书签，在每个新标签页上排成桌面的样子。无需账号。",
+    "message": "主页，有这一个就够了。书签从浏览器同步过来，每个新标签页都是一张整整齐齐的桌面。无需注册。",
     "description": "The store summary and the extensions page's description; at most 132 characters."
   }
 }

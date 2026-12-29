@@ -10,7 +10,7 @@
 
   <a href="https://www.youtube.com/watch?v=Iywpic9ch38"><img src="src/site/screenshots/1-desktop.jpg"></a>
   <img src="src/site/screenshots/2-apps.jpg">
-  <img src="src/site/screenshots/3-settings.jpg">
+  <img src="src/site/screenshots/3-welcome.jpg">
 
 </div>
 
@@ -28,7 +28,7 @@ A macOS-style desktop on every new tab, where your bookmarks are apps.
 - **Follows your bookmarks.** Folders become app categories, links become icons.
 - **One HTML page.** No framework, no server.
 - **Private.** No account. Your desktop is stored in your browser.
-- **In eight languages:** English, 简体中文, Español, 日本語, Deutsch, Français, Português, Русский.
+- **In eight languages:** English, Español, Français, Português, Deutsch, Русский, 简体中文, 日本語.
 
 ## License
 

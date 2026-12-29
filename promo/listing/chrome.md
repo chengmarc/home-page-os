@@ -25,10 +25,13 @@ packaging/icons/icon-128.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/screenshot-1-desktop.png
-promo/out/store/screenshot-2-apps.png
-promo/out/store/screenshot-3-settings.png
+promo/out/store/<language>/screenshot-1-desktop.png
+promo/out/store/<language>/screenshot-2-apps.png
+promo/out/store/<language>/screenshot-3-welcome.png
 ```
+
+Each language into its own listing: `en`, `es`, `fr`, `pt-BR`, `de`, `ru`, `zh-CN`, `ja`. The English ones also go in as the global
+screenshots, for every other language. The promo tiles can't be localized.
 
 ### Small promo tile (440x280)
 
@@ -69,7 +72,7 @@ Replaces the new tab page with a desktop built from, and kept in sync with, the 
 ### Permission justification
 
 ```text
-`bookmarks` — optional, requested at runtime. Read when the user clicks Settings → Browser Sync → Sync Now, or, if they turn on Settings → Browser Sync → Always sync with browser, each time the new tab page opens and whenever a bookmark changes, to rebuild the new tab desktop and folders from their Bookmarks bar, or from another bookmarks folder they choose in Settings. Also read to list their folders in that setting. Bookmarks are read only, never changed, and never leave the browser.
+`bookmarks` — optional, requested at runtime. Read when the user clicks Settings → Browser Sync → Sync Now, or, if they turn on Settings → Browser Sync → Always sync with browser, each time the new tab page opens and whenever a bookmark changes, to rebuild the new tab desktop and folders from their Bookmarks bar, or from another bookmarks folder they choose in Settings. Also read to list their folders in that setting. Bookmarks are read only, never changed, and saved only in the browser; to show each link's icon, its address is sent to icon services (Google's favicon service, icon.horse), as the privacy policy says.
 ```
 
 ### Privacy policy URL

@@ -4,11 +4,12 @@ promo/out/, by where each goes.
     pip install playwright pillow && playwright install chromium
     python promo/generator/render.py [--no-store]
 
-Writes, from src/index.html, the images the three stores share (none kept in git):
-    promo/out/store/screenshot-1-desktop.png    1280x800, High Sierra, the desktop
-    promo/out/store/screenshot-2-apps.png       1280x800, Tahoe, All Apps open
-    promo/out/store/screenshot-3-settings.png   1280x800, El Capitan, Settings open
-and the promo tiles, laid out by promo.html around a desktop captured here:
+Writes, from src/index.html, the images for the three stores (none kept in git). The screenshots, in each language
+of src/scripts/i18n.js, with the page in that language (<language> is en, es, fr…):
+    promo/out/store/<language>/screenshot-1-desktop.png    1280x800, High Sierra, the desktop
+    promo/out/store/<language>/screenshot-2-apps.png       1280x800, Tahoe, All Apps open
+    promo/out/store/<language>/screenshot-3-welcome.png    1280x800, El Capitan, the welcome window: keep in sync?
+and the promo tiles, in English, laid out by promo.html around a desktop captured here:
     promo/out/store/promo-440x280.png    the store's search tile: the whole desktop, on
                                          High Sierra, with the "Synced" window
     promo/out/store/promo-1400x560.png   the marquee: the pitch, beside screenshot 1 with the same window
@@ -18,14 +19,14 @@ and portfolio.html's square tile for a job profile's portfolio:
     promo/out/portfolio.png              1080x1080, screenshot 1 with the same window
 and, into src/site/, which git keeps, what the README, the website and posts elsewhere show:
     social-preview.jpg                   the social preview, as the site's link preview (og:image)
-    screenshots/1-desktop.jpg…           the screenshots; the first is also on the site's phone page
+    screenshots/1-desktop.jpg…           the English screenshots; the first is also on the site's phone page
 
 With --no-store, everything but the screenshots and the stores' tiles, in a few
-seconds, from the screenshot 1 already in promo/out/store/.
+seconds, from the screenshot 1 already in promo/out/store/en/.
 
-Every capture starts from a fresh profile, in English, with the clock stopped
+Every capture starts from a fresh profile, with the clock stopped
 at 09:41. The country chip shows, as it does by default, but with a made-up
-answer (the United States), so your own country never ends up in a store
+answer (LANGUAGES; the United States in English), so your own country never ends up in a store
 image. The page acts as the extension (its APIs stubbed), so Settings shows Browser Sync
 and the welcome window can appear. Site icons come from the network, as for a
 visitor; offline, the gray placeholder shows.
@@ -36,6 +37,7 @@ import base64
 import json
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from io import BytesIO
 from pathlib import Path
 
@@ -52,7 +54,7 @@ SCREENSHOT = (1280, 800)
 SHOTS = [
     ('screenshot-1-desktop.png',  'high-sierra', None),
     ('screenshot-2-apps.png',     'tahoe',       'apps'),
-    ('screenshot-3-settings.png', 'el-capitan',  'settings'),
+    ('screenshot-3-welcome.png',  'el-capitan',  'welcome'),
 ]
 
 # The search tile's desktop: the sample desktop on High Sierra, captured at the
@@ -62,8 +64,19 @@ SHOTS = [
 # the menu bar.
 TILE_DESKTOP = (1144, 728)
 
-# What the location service answers in the captures, instead of the truth.
-FAKE_PLACE = {'success': True, 'country': 'United States', 'country_code': 'US'}
+# Each language of the page: the browser's locale, the country the location service answers with in the captures,
+# instead of the truth, and what the browser calls its two bookmarks folders, in Settings.
+LANGUAGES = {
+    'en':    ('en-US', 'US', 'Bookmarks bar', 'Other bookmarks'),
+    'es':    ('es-ES', 'ES', 'Barra de marcadores', 'Otros marcadores'),
+    'fr':    ('fr-FR', 'FR', 'Barre de favoris', 'Autres favoris'),
+    'pt-BR': ('pt-BR', 'BR', 'Barra de favoritos', 'Outros favoritos'),
+    'de':    ('de-DE', 'DE', 'Lesezeichenleiste', 'Weitere Lesezeichen'),
+    'ru':    ('ru-RU', 'RU', 'Панель закладок', 'Другие закладки'),
+    'zh-CN': ('zh-CN', 'CN', '书签栏', '其他书签'),
+    'ja':    ('ja-JP', 'JP', 'ブックマーク バー', 'その他のブックマーク'),
+}
+WORKERS = 4        # languages captured at a time, each in a browser of its own
 
 # Where the page keeps its settings and desktop (SETTINGS_STORE in settings.js,
 # STORE in state.js); the captures seed both before the page loads.
@@ -80,10 +93,11 @@ SETTLE = 700       # ms: a window's spring-in animation, with room to spare
 SETUP = """(() => {
     // The extension's APIs, as far as the page needs them for these captures.
     // The bookmarks permission is granted, so Settings lists the folders to sync.
+    const seed = %s;
     const folder = (id, title) => ({ id, title, children: [] });
     window.chrome = {
         permissions: { request: () => Promise.resolve(true), contains: () => Promise.resolve(true) },
-        bookmarks: { getTree: () => Promise.resolve([{ id: '0', title: '', children: [folder('1', 'Bookmarks bar'), folder('2', 'Other bookmarks')] }]) },
+        bookmarks: { getTree: () => Promise.resolve([{ id: '0', title: '', children: [folder('1', seed.folders[0]), folder('2', seed.folders[1])] }]) },
     };
     // Stop the clock at 09:41 today.
     const RealDate = Date, FIXED = new RealDate().setHours(9, 41, 0, 0);
@@ -91,7 +105,6 @@ SETUP = """(() => {
         constructor(...a) { super(...(a.length ? a : [FIXED])); }
         static now() { return FIXED; }
     };
-    const seed = %s;
     localStorage.setItem(seed.settingsKey, JSON.stringify(seed.settings));
     if (seed.state) localStorage.setItem(seed.stateKey, JSON.stringify(seed.state));
 })();"""
@@ -99,27 +112,29 @@ SETUP = """(() => {
 # What this script takes for granted about the page. Each check returns true,
 # or what has changed; a capture stops on the first page that fails one, so
 # a renamed key or id can't quietly produce images of the wrong thing.
-CHECKS = """([settingsKey, stateKey, wallpaper]) => [
+CHECKS = """([settingsKey, stateKey, wallpaper, languages]) => [
     SETTINGS_STORE === settingsKey || `settings.js stores settings under ${SETTINGS_STORE}, not ${settingsKey}`,
     STORE === stateKey || `state.js stores the desktop under ${STORE}, not ${stateKey}`,
     WALLPAPERS.some(w => w.id === wallpaper) || `settings.js has no wallpaper "${wallpaper}"`,
+    Object.keys(LANGUAGES).join() === languages.join() || `i18n.js speaks ${Object.keys(LANGUAGES)}, not ${languages}`,
     !!document.getElementById('welcome') || 'src/index.html has no #welcome window',
     typeof openWindow === 'function' || 'windows.js has no openWindow()',
     typeof openAllApps === 'function' || 'apps.js has no openAllApps()',
 ].filter(r => r !== true)"""
 
 
-def capture(browser, size, wallpaper, open_=None, state=None, show_country=True):
-    """The page at `size`, as PNG bytes. `state` replaces the sample desktop."""
+def capture(browser, size, wallpaper, open_=None, state=None, show_country=True, lang='en'):
+    """The page at `size`, in `lang`, as PNG bytes. `state` replaces the sample desktop."""
     width, height = size
-    page = browser.new_page(viewport={'width': width, 'height': height}, locale='en-US')
+    locale, country, *folders = LANGUAGES[lang]
+    page = browser.new_page(viewport={'width': width, 'height': height}, locale=locale)
     page.add_init_script(SETUP % json.dumps({
-        'settings': {'wallpaper': wallpaper, 'language': 'en', 'showLocation': show_country, 'autoSync': False},
-        'state': state, 'settingsKey': SETTINGS_KEY, 'stateKey': STATE_KEY,
+        'settings': {'wallpaper': wallpaper, 'language': lang, 'showLocation': show_country, 'autoSync': False},
+        'state': state, 'settingsKey': SETTINGS_KEY, 'stateKey': STATE_KEY, 'folders': folders,
     }))
-    page.route('https://ipwho.is/**', lambda r: r.fulfill(json=FAKE_PLACE))
+    page.route('https://ipwho.is/**', lambda r: r.fulfill(json={'success': True, 'country_code': country}))
     page.goto((ROOT / 'src' / 'index.html').as_uri())
-    changed = page.evaluate(CHECKS, [SETTINGS_KEY, STATE_KEY, wallpaper])
+    changed = page.evaluate(CHECKS, [SETTINGS_KEY, STATE_KEY, wallpaper, list(LANGUAGES)])
     if changed:
         raise SystemExit('render.py no longer matches the page:\n  ' + '\n  '.join(changed))
     page.wait_for_timeout(BOOT)
@@ -191,21 +206,37 @@ def page_shot(browser, out, page_name, size):
     print('wrote ' + out)
 
 
+def launch(p):
+    return p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
+
+
+def screenshots(lang):
+    """The store screenshots in `lang`, in a browser of its own; the English ones also go to src/site/."""
+    out = STORE / lang
+    out.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        browser = launch(p)
+        for name, wallpaper, open_ in SHOTS:
+            png = capture(browser, SCREENSHOT, wallpaper, open_, lang=lang)
+            (out / name).write_bytes(png)
+            print(f'wrote promo/out/store/{lang}/{name}', flush=True)
+            if lang == 'en':
+                site_screenshot(name, png)
+        browser.close()
+
+
 def main():
     no_store = '--no-store' in sys.argv[1:]
+    first = STORE / 'en' / SHOTS[0][0]
+    if not no_store:
+        with ProcessPoolExecutor(WORKERS) as pool:
+            list(pool.map(screenshots, LANGUAGES))
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
-        first = STORE / SHOTS[0][0]
+        browser = launch(p)
         if no_store:
             if not first.is_file():
                 raise SystemExit(f'No {first.relative_to(ROOT).as_posix()} yet: run render.py without --no-store once.')
         else:
-            STORE.mkdir(parents=True, exist_ok=True)
-            for name, wallpaper, open_ in SHOTS:
-                png = capture(browser, SCREENSHOT, wallpaper, open_)
-                (STORE / name).write_bytes(png)
-                print('wrote promo/out/store/' + name)
-                site_screenshot(name, png)
             tile_desktop = capture(browser, TILE_DESKTOP, 'high-sierra', show_country=False)
             promo(browser, 'promo/out/store/promo-440x280.png', 'small', (440, 280), tile_desktop)
             promo(browser, 'promo/out/store/promo-1400x560.png', 'marquee', (1400, 560), first.read_bytes())

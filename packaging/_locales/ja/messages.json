@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Home Page OS",
-    "description": "The extension's name; a brand, the same in every language."
+    "message": "Home Page OS：新しいタブを、ブックマークのデスクトップに",
+    "description": "The store name: the brand, then what it is; at most 75 characters."
   },
   "appDescription": {
-    "message": "必要なホームページはこれひとつ。ブラウザのブックマークを同期して、新しいタブをデスクトップのように並べます。アカウント不要。",
+    "message": "ホームページは、これひとつで。ブラウザのブックマークを同期して、新しいタブをデスクトップに変えます。アカウント登録は不要です。",
     "description": "The store summary and the extensions page's description; at most 132 characters."
   }
 }

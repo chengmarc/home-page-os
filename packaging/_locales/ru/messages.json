@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Home Page OS",
-    "description": "The extension's name; a brand, the same in every language."
+    "message": "Home Page OS: рабочий стол для закладок в новой вкладке",
+    "description": "The store name: the brand, then what it is; at most 75 characters."
   },
   "appDescription": {
-    "message": "Единственная стартовая страница, которая вам нужна: закладки из браузера как рабочий стол в каждой новой вкладке. Без аккаунта.",
+    "message": "Единственная стартовая страница, которая вам нужна: закладки из браузера на рабочем столе в каждой новой вкладке. Без аккаунта.",
     "description": "The store summary and the extensions page's description; at most 132 characters."
   }
 }

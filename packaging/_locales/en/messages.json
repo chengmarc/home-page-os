@@ -1,7 +1,7 @@
 {
   "appName": {
-    "message": "Home Page OS",
-    "description": "The extension's name; a brand, the same in every language."
+    "message": "Home Page OS: New Tab Desktop for Your Bookmarks",
+    "description": "The store name: the brand, then what it is; at most 75 characters."
   },
   "appDescription": {
     "message": "The only home page you need. Your bookmarks, synced from your browser, laid out as a desktop on every new tab. No account needed.",

@@ -41,6 +41,8 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .landing-title { margin-top: 6px; font-size: 2.2rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; }
+/* Japanese lines break between phrases, not inside words. */
+:lang(ja) .landing-title { word-break: auto-phrase; }
 .landing-lead { margin-top: 16px; font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, .74); text-wrap: pretty; }
 
 .landing-shot {

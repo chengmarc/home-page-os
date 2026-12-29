@@ -1,10 +1,10 @@
 {
   "appName": {
-    "message": "Home Page OS",
-    "description": "The extension's name; a brand, the same in every language."
+    "message": "Home Page OS : un bureau pour vos favoris, à chaque nouvel onglet",
+    "description": "The store name: the brand, then what it is; at most 75 characters."
   },
   "appDescription": {
-    "message": "La seule page d’accueil qu’il vous faut : vos favoris, synchronisés avec le navigateur, en bureau dans chaque onglet. Sans compte.",
+    "message": "La seule page d’accueil qu’il vous faut : vos favoris, synchronisés et rangés sur un bureau, à chaque nouvel onglet. Sans compte.",
     "description": "The store summary and the extensions page's description; at most 132 characters."
   }
 }

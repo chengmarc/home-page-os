@@ -8,7 +8,7 @@ under assets/:
     dist/site/
         index.html          /: English, and the page for every other language (x-default)
         en/index.html       /en/: English again; its canonical is /
-        zh-CN/  es/  ja/  de/  fr/  pt-BR/  ru/
+        es/  fr/  pt-BR/  de/  ru/  zh-CN/  ja/
         robots.txt          crawlers look for it at the root only
         sitemap.xml         every page with its alternates
         assets/             styles/, scripts/, wallpapers/, site/… as in src/
@@ -46,8 +46,8 @@ ELSEWHERE = {SRC / 'index.html', ROBOTS}
 ORIGIN = 'https://home.chengmarc.com'
 
 # Open Graph wants a territory with each language.
-OG_LOCALE = {'en': 'en_US', 'zh-CN': 'zh_CN', 'es': 'es_ES', 'ja': 'ja_JP', 'de': 'de_DE',
-             'fr': 'fr_FR', 'pt-BR': 'pt_BR', 'ru': 'ru_RU'}
+OG_LOCALE = {'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR', 'pt-BR': 'pt_BR',
+             'de': 'de_DE', 'ru': 'ru_RU', 'zh-CN': 'zh_CN', 'ja': 'ja_JP'}
 
 
 def read_strings() -> dict:

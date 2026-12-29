@@ -49,10 +49,12 @@ promo/out/store/promo-440x280.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/screenshot-1-desktop.png
-promo/out/store/screenshot-2-apps.png
-promo/out/store/screenshot-3-settings.png
+promo/out/store/<language>/screenshot-1-desktop.png
+promo/out/store/<language>/screenshot-2-apps.png
+promo/out/store/<language>/screenshot-3-welcome.png
 ```
+
+Each language into its own listing: `en`, `es`, `fr`, `pt-BR`, `de`, `ru`, `zh-CN`, `ja`.
 
 ### Large promotional tile (1400x560)
 
@@ -74,28 +76,10 @@ Each language has its own, in its store listing: at most 7 terms, 30 characters 
 new tab · start page · bookmarks · bookmark manager · bookmark sync · speed dial · macos desktop
 ```
 
-#### 简体中文
-
-```text
-新标签页 · 起始页 · 书签 · 书签管理 · 书签同步 · 快速拨号 · macOS 桌面
-```
-
 #### Español
 
 ```text
 nueva pestaña · página de inicio · marcadores · gestor de marcadores · favoritos · acceso rápido · escritorio macos
-```
-
-#### 日本語
-
-```text
-新しいタブ · スタートページ · ブックマーク · ブックマーク管理 · お気に入り · スピードダイヤル · macOS デスクトップ
-```
-
-#### Deutsch
-
-```text
-neuer Tab · Startseite · Lesezeichen · Lesezeichen verwalten · Favoriten · Schnellwahl · macOS Schreibtisch
 ```
 
 #### Français
@@ -110,8 +94,26 @@ nouvel onglet · page d’accueil · favoris · gestionnaire de favoris · marqu
 nova aba · página inicial · favoritos · gerenciador de favoritos · marcadores · acesso rápido · área de trabalho macos
 ```
 
+#### Deutsch
+
+```text
+neuer Tab · Startseite · Lesezeichen · Lesezeichen verwalten · Favoriten · Schnellwahl · macOS Schreibtisch
+```
+
 #### Русский
 
 ```text
 новая вкладка · стартовая страница · закладки · менеджер закладок · избранное · быстрый доступ · рабочий стол macos
+```
+
+#### 简体中文
+
+```text
+新标签页 · 起始页 · 书签 · 书签管理 · 书签同步 · 快速拨号 · macOS 桌面
+```
+
+#### 日本語
+
+```text
+新しいタブ · スタートページ · ブックマーク · ブックマーク管理 · お気に入り · スピードダイヤル · macOS デスクトップ
 ```
