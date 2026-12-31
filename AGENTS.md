@@ -2,11 +2,11 @@
 
 ## Release status
 
-A version moves from left to right. Checked on 2026-12-29; update the table at every step.
+A version moves from left to right. Checked on 2026-12-31; update the table at every step.
 
 | Store | 📁 In this folder | 📤 Submitted | 🌍 Public |
 |---|---|---|---|
-| Chrome Web Store | 2.1.1 | 2.1.1 | 2.1.0 |
+| Chrome Web Store | 2.1.1 | 2.1.1 | 2.1.1 |
 | Edge Add-ons | 2.1.1 | 2.1.1 | 2.0.1 |
 | Firefox Add-ons | 2.1.1 | 2.1.1 | 2.1.1 |
 
@@ -63,7 +63,7 @@ in Koi Pond). Settings, the website's links and the sitemap follow `src/scripts/
 
 ## PRs
 
-To awesome lists. Checked on 2026-12-29; update the table when one changes. Nothing is submitted without the user's
+To awesome lists. Checked on 2026-12-31; update the table when one changes. Nothing is submitted without the user's
 approval, and commits, PRs and issues there carry no Claude attribution, by the user's decision.
 
 | List                                | PR         | Status                                                 |
