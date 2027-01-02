@@ -23,8 +23,6 @@ The website (home.chengmarc.com) isn't part of a release: every push to main pub
 
 ## To do
 
-- **SEO.** Ask the user whether Search Console is set up for `home.chengmarc.com`. And `WebApplication` in the page's
-  JSON-LD has no `aggregateRating` or `review`, which Google requires for a software rich result.
 - **Outreach.** Find YouTubers and other content creators who might cover Home Page OS, and draft a message to each.
   The agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
   user's approval.
@@ -113,7 +111,9 @@ In order of priority:
   mass-made "X vs Y" and "alternatives" pages. Its May 2026 guide on optimizing for AI features says it is "still SEO"
   and that making many pages for query variants is a violation.
 - **Skip:** `llms.txt` (Google ignores it; large studies found no effect on AI citations), FAQ markup (FAQ rich
-  results ended May 2026), the keywords meta tag, made-up or self-serving ratings.
-- **Measure, then change.** Once Search Console is set up, decide from its query data rather than guessing.
+  results ended May 2026), the keywords meta tag, and star ratings in the page's structured data: Google
+  doesn't allow copying them from the stores, and ours has none of its own to show.
+- **Measure, then change.** Search Console is set up for `home.chengmarc.com`: decide from its query data rather than guessing.
+  Only the user can see it, so ask them for it.
 - **The user's story is theirs to write.** The agent may shape and polish it but must not invent it. Uses: a short
   "why I built this" on the page, and a build write-up on making an OS in one HTML file.
