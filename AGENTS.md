@@ -4,22 +4,32 @@
 
 A version moves from left to right. Checked on 2026-12-31; update the table at every step.
 
-| Store | 📁 In this folder | 📤 Submitted | 🌍 Public |
-|---|---|---|---|
-| Chrome Web Store | 2.1.1 | 2.1.1 | 2.1.1 |
-| Edge Add-ons | 2.1.1 | 2.1.1 | 2.0.1 |
-| Firefox Add-ons | 2.1.1 | 2.1.1 | 2.1.1 |
+| Store            | 📁 In this folder | 📤 Submitted | 🌍 Public |
+| ---------------- | ----------------- | ------------ | --------- |
+| Chrome Web Store | 2.1.1             | 2.1.1        | 2.1.1     |
+| Edge Add-ons     | 2.1.1             | 2.1.1        | 2.0.1     |
+| Firefox Add-ons  | 2.1.1             | 2.1.1        | 2.1.1     |
 
-- 2.1.1 holds, since 2.1.0: the Apache 2.0 license (was CC0), the website as the extension's home page
-  (`homepage_url`), the author's name always underlined in the About window, and the code and styling behind the phone
-  page's language links, which only the website shows. Also the light on the glass's rim, which now falls from the top
-  left (`--glass-rim` in `styles/base.css`), and a dock with less blur, so the wallpaper's texture shows through.
-  The store badges are `badges/chrome.svg` and so on, were `badges/badge-chrome.svg`.
-  The website opens with the About window on every load; the extension doesn't.
-  Windows look thinner: a fainter rim (`--glass-rim-window`) and a softer shadow without the tight one at the edge.
-  The words in every language but English, and the store summaries, rewritten to read as native, not as translated
-  English; the languages in the user's order, in Settings too. The store name says what it is, in each language
-  (`appName`; no "macOS" in it, Apple's trademark); `short_name` stays Home Page OS.
+**Before changing what ships in `dist/`** (the extension zips), look at the version in this folder:
+
+- **Released or submitted anywhere:** bump it in `packaging/manifest.json` and in `#aboutVersion` in `src/index.html`, and
+  mark the new one as unreleased in the table.
+- **Marked unreleased:** don't bump again; add the change to its notes.
+
+Never rebuild a released version's package from changed code under the same number.
+
+The website (home.chengmarc.com) isn't part of a release: every push to main publishes it. But it shares
+`src/` with the extension, so a change there counts as one to what ships, unless it's in `src/site/`.
+
+## To do
+
+- **SEO.** Ask the user whether Search Console is set up for `home.chengmarc.com`. And `WebApplication` in the page's
+  JSON-LD has no `aggregateRating` or `review`, which Google requires for a software rich result.
+- **Outreach.** Find YouTubers and other content creators who might cover Home Page OS, and draft a message to each.
+  The agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
+  user's approval.
+- **Awesome lists.** [awesome-lists.md](promo/awesome-lists.md) has our PRs and what each is waiting for. Nothing is submitted
+  without the user's approval, and nothing there carries Claude attribution, by the user's decision.
 
 ## To release
 
@@ -31,56 +41,46 @@ A version moves from left to right. Checked on 2026-12-31; update the table at e
    `promo/listing/`, the images in `promo/out/store/`. Chrome and Edge take screenshots per language
    (`promo/out/store/<language>/`); Firefox takes one set, with captions per language. Before uploading, check that
    every language's screenshot 3 has the same site icons: they come from the network, and a slow one is swapped for another.
-5. Update the table above.
+5. Update the table at the top.
 
-A push to main publishes the website. Everything in `src/site/` is then at `https://home.chengmarc.com/assets/site/`, for
-posts elsewhere.
+## Where things are
 
-## When the release package changes
+| Folder                                  | What's in it                                                                            | Careful                                                                                                                   |
+| --------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `src/`                                  | The page, which is both the extension and the website                                   | Flat on purpose: the user declined splitting it into `extension/`, `shared/` and `site/`, as both use the same page        |
+| `src/index.html`, `src/scripts/i18n.js` | The page, and every word on it in each language                                         | The only source, by the user's decision: never commit a generated page                                                    |
+| `src/site/`                             | What only the website, the README and posts elsewhere need                              | Left out of the extension. Posts can show its files, at `https://home.chengmarc.com/assets/site/`: moving one breaks them |
+| `packaging/`                            | The manifest, the builds, and the store name and summary in each language (`_locales/`) |                                                                                                                           |
+| `promo/listing/`                        | Each store's fields and texts                                                           | `PRIVACY.md` can't move: the listings link to it                                                                          |
+| `promo/generator/`                      | What draws the images and the video                                                     |                                                                                                                           |
+| `promo/out/`                            | What's uploaded by hand                                                                 | Not in git: `render.py` makes the images again                                                                            |
 
-If a change alters what ships in `dist/` (the extension zips) and the current version has already been
-released or submitted to a store:
+Files made by a script, and by which one, are listed in `.gitattributes`: never edit those by hand.
 
-1. Bump the version, in `packaging/manifest.json` and `#aboutVersion` in `src/index.html`.
-2. Mark the new version as unreleased, in the table above.
+## How the website works
 
-If the current version is already marked unreleased, don't bump again; add the change to its notes. `dist/site/` is the
-website, not a release: a change only there needs no bump. Never rebuild a released version's package from changed code
-under the same number.
+`packaging/build_site.py` builds `dist/site/`, a page for each language; the top of the script says how. Decided:
 
-## Order of languages
+- **On a phone it's a marketing page, not the app, by the user's decision (2026-12-21):** `styles/landing.css`, the
+  `<main class="landing">` block in `index.html`, and the `landing.*` words in `i18n.js`.
+  "Home Page OS" there is the page's only `<h1>`, and Google indexes the phone view.
+- **The extension never shows that page:** a narrow window keeps the icon grid (`html.is-ext`, set in `util.js`).
+- **The website opens with the About window on every load;** the extension doesn't.
+- **`/en/` exists by the user's choice;** its canonical is `/`.
 
-Wherever they are listed: English, Spanish, French, Portuguese, German, Russian, Chinese, Japanese (the user's order, as
-in Koi Pond). Settings, the website's links and the sitemap follow `src/scripts/i18n.js`.
+## Names and words
 
-## To do
-
-- **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO direction"
-  below, with what's done and what's open.
-- **Outreach.** Find YouTubers and other content creators who might cover Home Page OS, and draft a message to each.
-  The agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
-  user's approval.
-
-## PRs
-
-To awesome lists. Checked on 2026-12-31; update the table when one changes. Nothing is submitted without the user's
-approval, and commits, PRs and issues there carry no Claude attribution, by the user's decision.
-
-| List                                | PR         | Status                                                 |
-| ----------------------------------- | ---------- | ------------------------------------------------------ |
-| xyNNN/awesome-chrome (Productivity) | #227, #346 | ✅ Merged                                               |
-| syxanash/awesome-web-desktops       | issue #135 | ✅ Listed, under the new name                           |
-| jnmcfly/awesome-startpage (Static)  | #59        | ⏳ Open since 2026-09-23; slow, last merge 2026-10-19   |
-| crx8-com/awesome-firefox-extensions | none       | 🤔 Maybe: new, no stars, run by an extension directory |
-
-- Skipped: gendotnew/firefox-extensions and awesome-soft/awesome-firefox-extensions (untouched since 2022 and 2019).
-  See Koi Pond's `AGENTS.md` for the Chrome lists skipped.
+- Say "macOS-style" or "inspired by macOS", never anything implying Apple made or endorses it ("macOS" is Apple's
+  trademark; stores check this).
+- **The store name** says what it is, in each language (`appName` in `packaging/_locales/`), with no "macOS" in it.
+  `short_name` stays Home Page OS.
+- **Languages** are always listed in the user's order: English, Spanish, French, Portuguese, German,
+  Russian, Chinese, Japanese. Settings, the website's links and the sitemap follow `src/scripts/i18n.js`.
 
 ## SEO direction
 
-Agreed with the user on 2026-12-21 after research into Google's 2025–2026 guidance and what similar projects do. Read
-this before any SEO work, so the next session does not redo the research. The user prefers discussing direction over a
-fixed checklist of steps.
+Aim for organic discovery without outreach, as agreed with the user after research into Google's guidance and similar
+projects. Read this before any SEO work. The user prefers discussing direction over a fixed checklist.
 
 ### Positioning
 
@@ -117,36 +117,3 @@ In order of priority:
 - **Measure, then change.** Once Search Console is set up, decide from its query data rather than guessing.
 - **The user's story is theirs to write.** The agent may shape and polish it but must not invent it. Uses: a short
   "why I built this" on the page, and a build write-up on making an OS in one HTML file.
-
-### Found in the audit (2026-12-21)
-
-Fixed on 2026-12-21: the broken `og:image` and JSON-LD images (now `src/site/social-preview.jpg`, written by
-`promo/generator/render.py`), `robots.txt` with a `Sitemap:` line, `sitemap.xml`, a descriptive `<title>` and
-description led by the macOS look, `og:site_name`, `alternateName`, the keywords tag removed. What only the website, the
-README and posts elsewhere need is in `src/site/`, which `packaging/build.py` leaves out of the extension.
-
-Also on 2026-12-21, by the user's decision: **on a phone, the website is a marketing page, not the app**
-(`styles/landing.css`, the `<main class="landing">` block in `index.html`, `landing.*` strings in `i18n.js`). Google
-indexes the phone view, which until then showed only the sample bookmarks' names. The extension never shows it: a
-narrow extension window keeps the icon grid (`html.is-ext`, set in `util.js`). "Home Page OS" in the landing page is
-the page's only `<h1>`.
-
-Language pages (2026-12-21): the website is built, not served from `src/` directly. `packaging/build_site.py`
-builds `dist/site/` (not in git): a page per language (`/`, `/en/`, `/es/`, `/fr/`…) with its words, `<title>`,
-description, canonical and `hreflang` already in the HTML, `robots.txt` and `sitemap.xml` at the root, and every
-other file of `src/` under `assets/` (the pages use a relative `<base href>`, so `dist/site/` also opens from disk). Apart from `src/site/`, the website's
-own pictures and `robots.txt`, `src/` stays flat, shared by the extension and the site; the user considered and declined Koi Pond's `extension/` `shared/` `site/` split, since
-here both use the same page. `src/index.html` and `i18n.js` stay the single source (the user insisted on this);
-never commit generated pages. Page titles and descriptions are the `meta.title` and `meta.description` strings in
-`i18n.js`. `/en/` exists by the user's choice; its canonical is `/`. Workers Builds runs the script before deploying
-(build command `python3 packaging/build_site.py`).
-
-Still open:
-
-- `WebApplication` JSON-LD has no `aggregateRating` or `review`, which Google requires for a software rich result.
-- Search Console is not known to be set up for `home.chengmarc.com`; ask the user.
-
-### Risks to settle before pushing the macOS angle
-
-- Say "macOS-style" or "inspired by macOS", never anything implying Apple made or endorses it ("macOS" is Apple's
-  trademark; stores check this).
